@@ -536,6 +536,7 @@ export component ExtensionsView inherits Rectangle {
                     spacing: Space.s3;
 
                     HorizontalLayout {
+                        height: Size.ext-icon-large;
                         padding-left: Space.s4;
                         padding-right: Space.s3;
                         spacing: Space.s3;
@@ -551,6 +552,7 @@ export component ExtensionsView inherits Rectangle {
                             Title {
                                 text: root.current.title;
                                 wrap: word-wrap;
+                                max-height: 40px;
                             }
                             Caption {
                                 text: (root.current.version != "" ? "v" + root.current.version + " · " : "") + root.current.author;
@@ -570,21 +572,26 @@ export component ExtensionsView inherits Rectangle {
                         }
                     }
 
-                    if root.current.description != "": HorizontalLayout {
+                    HorizontalLayout {
+                        height: 56px;
                         padding-left: Space.s4;
                         padding-right: Space.s4;
                         Text {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            height: 100%;
                             text: root.current.description;
                             font-family: Type.ui;
                             font-size: Type.body;
                             color: Palette.text-secondary;
+                            vertical-alignment: top;
                             wrap: word-wrap;
                             overflow: elide;
-                            max-height: 72px;
                         }
                     }
 
                     HorizontalLayout {
+                        height: Size.control;
                         padding-left: Space.s4;
                         padding-right: Space.s3;
                         spacing: Space.s2;
@@ -619,6 +626,7 @@ export component ExtensionsView inherits Rectangle {
                     Separator { }
 
                     HorizontalLayout {
+                        height: Size.control-small;
                         padding-left: Space.s4;
                         padding-right: Space.s3;
                         spacing: Space.s2;
