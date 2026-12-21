@@ -1,0 +1,300 @@
+import { Palette as StdPalette } from "std-widgets.slint";
+import { Palette, Type, Overlay, Platform, System } from "tokens.slint";
+import { SulaqShell, SessionItemData } from "shell.slint";
+import { PacketRowData, PacketDetailData, ExcludeItemData } from "traffic.slint";
+import { HistoryItem, ScheduleRowData, ExpressionCheck } from "repeats.slint";
+import { RuleRowData, RuleHeaderSuggestion } from "rules.slint";
+import { InstalledExtData, StoreExtData, LogLineData } from "extensions.slint";
+import { SessionRowData, RevokedRowData } from "settings.slint";
+import { HeaderRowData } from "tools.slint";
+import { DebugView } from "debug.slint";
+
+export {
+    Palette,
+    Type,
+    Overlay,
+    Platform,
+    System,
+    PacketRowData,
+    PacketDetailData,
+    ExcludeItemData,
+    SessionItemData,
+    HistoryItem,
+    RuleRowData,
+    RuleHeaderSuggestion,
+    ScheduleRowData,
+    ExpressionCheck,
+    InstalledExtData,
+    StoreExtData,
+    LogLineData,
+    SessionRowData,
+    RevokedRowData,
+    HeaderRowData,
+}
+
+export component MainWindow inherits Window {
+    title: "Sulaq (Debug)";
+    icon: @image-url("../assets/icon.png");
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 960px;
+    min-height: 600px;
+    no-frame: Platform.system != System.macos;
+    background: Palette.base;
+    default-font-family: Type.ui;
+
+    property <bool> dark-scheme: Palette.dark;
+    changed dark-scheme => { StdPalette.color-scheme = root.dark-scheme ? ColorScheme.dark : ColorScheme.light; }
+    init => { StdPalette.color-scheme = Palette.dark ? ColorScheme.dark : ColorScheme.light; }
+
+    in property <string> app-version <=> shell.app-version;
+    in property <string> update-version <=> shell.update-version;
+    in property <bool> update-offered <=> shell.update-offered;
+    in-out property <bool> update-check <=> shell.update-check;
+    callback open-update <=> shell.open-update;
+    callback update-check-changed <=> shell.update-check-changed;
+    in property <bool> window-maximized <=> shell.window-maximized;
+    in-out property <int> active-tab <=> shell.active-tab;
+    in-out property <bool> sidebar-open <=> shell.sidebar-open;
+    in property <[string]> client-options <=> shell.client-options;
+    in-out property <int> client-index <=> shell.client-index;
+    in property <[string]> hotel-options <=> shell.hotel-options;
+    in-out property <int> hotel-index <=> shell.hotel-index;
+    in property <bool> custom-hotel-visible <=> shell.custom-hotel-visible;
+    in-out property <string> custom-hotel <=> shell.custom-hotel;
+    in property <bool> proxy-running <=> shell.proxy-running;
+    in property <bool> session-connected <=> shell.session-connected;
+    in property <string> status-primary <=> shell.status-primary;
+    in property <string> status-version <=> shell.status-version;
+    in-out property <string> connect-error <=> shell.connect-error;
+    in property <int> wait-elapsed <=> shell.wait-elapsed;
+    in-out property <string> notice-text <=> shell.notice-text;
+    in-out property <int> notice-kind <=> shell.notice-kind;
+    in-out property <int> notice-tab <=> shell.notice-tab;
+
+    in property <int> ext-badge <=> shell.ext-badge;
+    in property <int> rules-active <=> shell.rules-active;
+    in property <int> schedules-active <=> shell.schedules-active;
+    in property <bool> catalog-verified <=> shell.catalog-verified;
+    in property <string> catalog-version <=> shell.catalog-version;
+    in property <int> catalog-entries <=> shell.catalog-entries;
+    in property <bool> catalog-loading <=> shell.catalog-loading;
+    in property <int> confirmed-headers <=> shell.confirmed-headers;
+    in property <int> revoked-count <=> shell.revoked-count;
+    in property <int> extension-port <=> shell.extension-port;
+    in property <string> pac-url <=> shell.pac-url;
+
+    in property <[PacketRowData]> packet-rows <=> shell.packet-rows;
+    in property <PacketDetailData> packet-detail <=> shell.packet-detail;
+    in property <int> selected-seq <=> shell.selected-seq;
+    in-out property <int> selected-index <=> shell.selected-index;
+    in property <int> incoming-count <=> shell.incoming-count;
+    in property <int> outgoing-count <=> shell.outgoing-count;
+    in property <int> blocked-count <=> shell.blocked-count;
+    in property <int> stored-count <=> shell.stored-count;
+    in property <[ExcludeItemData]> exclude-items <=> shell.exclude-items;
+    in-out property <string> filter-query <=> shell.filter-query;
+    in-out property <int> filter-dir <=> shell.filter-dir;
+    in-out property <bool> filter-blocked <=> shell.filter-blocked;
+    in-out property <bool> filter-edited <=> shell.filter-edited;
+    in-out property <bool> auto-scroll <=> shell.auto-scroll;
+    in-out property <int> inspector-tab <=> shell.inspector-tab;
+    in-out property <int> packet-view <=> shell.packet-view;
+    in-out property <bool> packet-wrap <=> shell.packet-wrap;
+    in property <[SessionItemData]> session-items <=> shell.session-items;
+    in property <[SessionItemData]> session-overflow <=> shell.session-overflow;
+    in property <int> session-count <=> shell.session-count;
+    in-out property <int> active-slot <=> shell.active-slot;
+    in-out property <int> close-pending <=> shell.close-pending;
+    in property <string> close-pending-name <=> shell.close-pending-name;
+    in property <bool> close-pending-live <=> shell.close-pending-live;
+    callback active-slot-changed <=> shell.active-slot-changed;
+    callback new-session <=> shell.new-session;
+    callback close-session <=> shell.close-session;
+    callback close-session-confirmed <=> shell.close-session-confirmed;
+    callback cycle-session <=> shell.cycle-session;
+    callback connect-error-dismissed <=> shell.connect-error-dismissed;
+    in-out property <bool> inspector-open <=> shell.inspector-open;
+    in-out property <length> inspector-width <=> shell.inspector-width;
+
+    in-out property <int> inject-dir <=> shell.inject-dir;
+    in property <int> inject-auto-dir <=> shell.inject-auto-dir;
+    in-out property <string> inject-expr <=> shell.inject-expr;
+    in property <string> inject-validation <=> shell.inject-validation;
+    in property <bool> inject-valid <=> shell.inject-valid;
+    in-out property <string> inject-feedback <=> shell.inject-feedback;
+    in property <[HistoryItem]> inject-history <=> shell.inject-history;
+
+    in property <[RuleRowData]> rules <=> shell.rules;
+    in property <[RuleHeaderSuggestion]> rule-header-suggestions <=> shell.rule-header-suggestions;
+    in-out property <int> rule-dir <=> shell.rule-dir;
+    in-out property <string> rule-header <=> shell.rule-header;
+    in-out property <int> rule-kind <=> shell.rule-kind;
+    in-out property <string> rule-find <=> shell.rule-find;
+    in-out property <string> rule-replace <=> shell.rule-replace;
+    in-out property <int> rule-editing-id <=> shell.rule-editing-id;
+    in-out property <string> rule-error <=> shell.rule-error;
+
+    in property <[ScheduleRowData]> schedules <=> shell.schedules;
+    in-out property <string> sched-label <=> shell.sched-label;
+    in-out property <int> sched-dir <=> shell.sched-dir;
+    in-out property <string> sched-expr <=> shell.sched-expr;
+    in-out property <string> sched-interval <=> shell.sched-interval;
+    in-out property <bool> schedule-dialog-open <=> shell.schedule-dialog-open;
+
+    in property <[InstalledExtData]> installed-exts <=> shell.installed-exts;
+    in property <[StoreExtData]> store-exts <=> shell.store-exts;
+    in property <[LogLineData]> ext-logs <=> shell.ext-logs;
+    in property <string> ext-log-text <=> shell.ext-log-text;
+    in property <bool> store-loading <=> shell.store-loading;
+    in property <bool> store-stale <=> shell.store-stale;
+    in property <string> store-error <=> shell.store-error;
+    in property <string> ext-busy-key <=> shell.ext-busy-key;
+    in-out property <string> ext-action-error <=> shell.ext-action-error;
+    in-out property <int> ext-subtab <=> shell.ext-subtab;
+    in-out property <string> store-query <=> shell.store-query;
+    in-out property <bool> store-compatible-only <=> shell.store-compatible-only;
+    in-out property <bool> logs-open <=> shell.logs-open;
+    in-out property <string> log-filter <=> shell.log-filter;
+    in-out property <int> ext-selected <=> shell.ext-selected;
+    in property <string> extension-ports <=> shell.extension-ports;
+
+    in-out property <int> proxy-mode <=> shell.proxy-mode;
+    in-out property <int> language-index <=> shell.language-index;
+    in-out property <int> theme-mode <=> shell.theme-mode;
+    in-out property <bool> keep-on-top <=> shell.keep-on-top;
+    always-on-top: root.keep-on-top;
+    in-out property <bool> always-admin <=> shell.always-admin;
+    in-out property <string> tool-int <=> shell.tool-int;
+    in-out property <string> tool-int-bytes <=> shell.tool-int-bytes;
+    in-out property <string> tool-short <=> shell.tool-short;
+    in-out property <string> tool-short-bytes <=> shell.tool-short-bytes;
+    in-out property <string> tool-packet <=> shell.tool-packet;
+    in-out property <string> tool-expression <=> shell.tool-expression;
+    in-out property <int> tools-tab <=> shell.tools-tab;
+    in property <bool> ca-installed <=> shell.ca-installed;
+    in property <string> ca-message <=> shell.ca-message;
+    in property <bool> ca-required-prompt <=> shell.ca-required-prompt;
+    in property <bool> ca-busy <=> shell.ca-busy;
+    in-out property <bool> runtime-prompt-open <=> shell.runtime-prompt-open;
+    in property <string> runtime-prompt-title <=> shell.runtime-prompt-title;
+    in property <string> runtime-prompt-detail <=> shell.runtime-prompt-detail;
+    in property <string> runtime-prompt-action <=> shell.runtime-prompt-action;
+    in property <string> runtime-prompt-url <=> shell.runtime-prompt-url;
+    in-out property <bool> socks-enabled <=> shell.socks-enabled;
+    in-out property <string> socks-host <=> shell.socks-host;
+    in-out property <string> socks-port <=> shell.socks-port;
+    in-out property <string> socks-user <=> shell.socks-user;
+    in-out property <string> socks-pass <=> shell.socks-pass;
+    in-out property <string> api-url <=> shell.api-url;
+    in-out property <bool> use-custom-server <=> shell.use-custom-server;
+    in-out property <bool> use-sulek <=> shell.use-sulek;
+    in property <string> api-message <=> shell.api-message;
+    in property <[RevokedRowData]> revoked-headers <=> shell.revoked-headers;
+    in property <[HeaderRowData]> catalog-rows <=> shell.catalog-rows;
+    in-out property <string> header-query <=> shell.header-query;
+    in-out property <int> header-dir <=> shell.header-dir;
+    in property <[SessionRowData]> sessions <=> shell.sessions;
+
+    in property <int> debug-stored-packets <=> dbg.stored-packets;
+    in property <int> debug-ring-capacity <=> dbg.ring-capacity;
+    in property <string> debug-ring-memory <=> dbg.ring-memory;
+    in property <string> debug-last-seed <=> dbg.last-seed-info;
+    in-out property <string> debug-seed-count <=> dbg.seed-count;
+
+    callback window-drag <=> shell.window-drag;
+    callback window-resize <=> shell.window-resize;
+    callback window-minimize <=> shell.window-minimize;
+    callback window-toggle-maximized <=> shell.window-toggle-maximized;
+    callback window-close <=> shell.window-close;
+
+    callback client-changed <=> shell.client-changed;
+    callback hotel-changed <=> shell.hotel-changed;
+    callback toggle-proxy <=> shell.toggle-proxy;
+
+    callback filter-changed <=> shell.filter-changed;
+    callback select-packet <=> shell.select-packet;
+    callback close-inspector <=> shell.close-inspector;
+    callback clear-log <=> shell.clear-log;
+    callback export-packets <=> shell.export-packets;
+    callback import-packets <=> shell.import-packets;
+    callback copy-detail <=> shell.copy-detail;
+    callback inject-detail <=> shell.inject-detail;
+    callback resend-detail <=> shell.resend-detail;
+    callback hide-header <=> shell.hide-header;
+    callback add-exclude <=> shell.add-exclude;
+    callback remove-exclude <=> shell.remove-exclude;
+    callback clear-excludes <=> shell.clear-excludes;
+    callback block-detail <=> shell.block-detail;
+    callback packet-view-changed <=> shell.packet-view-changed;
+    callback packet-wrap-changed <=> shell.packet-wrap-changed;
+
+    callback validate-inject <=> shell.validate-inject;
+    callback send-inject <=> shell.send-inject;
+    callback send-inject-to <=> shell.send-inject-to;
+    callback pick-history <=> shell.pick-history;
+    pure callback check-expression <=> shell.check-expression;
+    pure callback describe-header <=> shell.describe-header;
+
+    callback add-rule <=> shell.add-rule;
+    callback cancel-rule-edit <=> shell.cancel-rule-edit;
+    callback edit-rule <=> shell.edit-rule;
+    callback toggle-rule <=> shell.toggle-rule;
+    callback remove-rule <=> shell.remove-rule;
+    callback toggle-all-rules <=> shell.toggle-all-rules;
+    callback clear-rules <=> shell.clear-rules;
+    callback rule-header-search <=> shell.rule-header-search;
+
+    callback add-schedule <=> shell.add-schedule;
+    callback toggle-schedule <=> shell.toggle-schedule;
+    callback remove-schedule <=> shell.remove-schedule;
+    callback save-schedules <=> shell.save-schedules;
+    callback load-schedules <=> shell.load-schedules;
+
+    callback open-store <=> shell.open-store;
+    callback refresh-store <=> shell.refresh-store;
+    callback store-filter-changed <=> shell.store-filter-changed;
+    callback open-ext-folder <=> shell.open-ext-folder;
+    callback open-ext-dir <=> shell.open-ext-dir;
+    callback open-url <=> shell.open-url;
+    in property <[string]> store-categories <=> shell.store-categories;
+    in-out property <int> store-category <=> shell.store-category;
+    in-out property <int> store-sort <=> shell.store-sort;
+    callback install-ext-file <=> shell.install-ext-file;
+    callback leave-ext <=> shell.leave-ext;
+    callback header-search-changed <=> shell.header-search-changed;
+    callback start-ext <=> shell.start-ext;
+    callback stop-ext <=> shell.stop-ext;
+    callback restart-ext <=> shell.restart-ext;
+    callback uninstall-ext <=> shell.uninstall-ext;
+    callback click-ext <=> shell.click-ext;
+    callback install-store-ext <=> shell.install-store-ext;
+    callback update-store-ext <=> shell.update-store-ext;
+    callback filter-logs <=> shell.filter-logs;
+    callback copy-ext-logs <=> shell.copy-ext-logs;
+
+    callback mode-changed <=> shell.mode-changed;
+    callback copy-pac <=> shell.copy-pac;
+    callback install-ca <=> shell.install-ca;
+    callback remove-ca <=> shell.remove-ca;
+    callback ca-accept <=> shell.ca-accept;
+    callback ca-decline <=> shell.ca-decline;
+    callback save-api-url <=> shell.save-api-url;
+    callback use-custom-server-changed <=> shell.use-custom-server-changed;
+    callback use-sulek-changed <=> shell.use-sulek-changed;
+    callback language-changed <=> shell.language-changed;
+    callback theme-mode-changed <=> shell.theme-mode-changed;
+    callback keep-on-top-changed <=> shell.keep-on-top-changed;
+    callback always-admin-changed <=> shell.always-admin-changed;
+    callback tool-edited <=> shell.tool-edited;
+
+    callback debug-refresh <=> dbg.refresh;
+    callback debug-seed <=> dbg.seed-packets;
+
+    shell := SulaqShell {
+        width: parent.width;
+        height: parent.height;
+
+        dbg := DebugView { }
+    }
+}

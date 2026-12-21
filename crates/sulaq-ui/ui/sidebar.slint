@@ -1,0 +1,413 @@
+import { Palette, Type, Space, Radius, Size, Format, Motion } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Select, Body, Caption, Icon, Spinner, HintArea } from "components.slint";
+
+export struct SessionItemData {
+    slot: int,
+    port: int,
+    live: bool,
+    state: int,
+    client: string,
+    account: string,
+    host: string,
+}
+
+
+export component SessionItem inherits Rectangle {
+    in property <int> number;
+    in property <string> label;
+    in property <string> hint;
+    in property <int> state: 0;
+    in property <bool> active: false;
+    in property <bool> collapsed: false;
+    in property <bool> closable: false;
+    callback clicked();
+    callback close();
+
+    property <bool> live: root.state == 2;
+    property <length> close-zone: 28px;
+    property <bool> show-close: root.closable && !root.collapsed && touch.has-hover;
+    property <bool> close-hovered: root.show-close && touch.mouse-x > root.width - root.close-zone;
+
+    height: Size.nav-item;
+    border-radius: Radius.control;
+    accessible-role: tab;
+    accessible-label: root.hint;
+    accessible-item-selected: root.active;
+    accessible-action-default => { root.clicked(); }
+    background: root.active ? Palette.base-active : touch.pressed && !root.close-hovered ? Palette.base-active : touch.has-hover ? Palette.base-hover : transparent;
+    animate background { duration: Motion.fast; easing: ease-out; }
+
+    HorizontalLayout {
+        padding-left: root.collapsed ? (Size.sidebar-collapsed - Space.s2 * 2 - 18px) / 2 : Space.s2 - 1px;
+        padding-right: root.collapsed ? 0px : 6px;
+        spacing: 9px;
+
+        Rectangle {
+            width: 18px;
+            height: 18px;
+            y: (parent.height - self.height) / 2;
+
+            if root.number >= 1 && root.number <= 9: Icon {
+                size: 18px;
+                x: 0;
+                y: 0;
+                source: root.number == 1 ? @image-url("icons/num-1.svg") :
+                    root.number == 2 ? @image-url("icons/num-2.svg") :
+                    root.number == 3 ? @image-url("icons/num-3.svg") :
+                    root.number == 4 ? @image-url("icons/num-4.svg") :
+                    root.number == 5 ? @image-url("icons/num-5.svg") :
+                    root.number == 6 ? @image-url("icons/num-6.svg") :
+                    root.number == 7 ? @image-url("icons/num-7.svg") :
+                    root.number == 8 ? @image-url("icons/num-8.svg") :
+                    @image-url("icons/num-9.svg");
+                colorize: root.active ? Palette.text : root.live ? Palette.text-secondary : Palette.text-tertiary;
+            }
+            if root.number < 1 || root.number > 9: Rectangle {
+                width: 18px;
+                height: 18px;
+                border-radius: 5px;
+                border-width: 1px;
+                border-color: root.active ? Palette.text : Palette.raised-line;
+                background: transparent;
+
+                Text {
+                    text: root.number;
+                    font-family: Type.ui;
+                    font-size: 10px;
+                    font-weight: Type.semibold;
+                    color: root.active ? Palette.text : root.live ? Palette.text-secondary : Palette.text-tertiary;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        if !root.collapsed: Text {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            text: root.label;
+            font-family: Type.ui;
+            font-size: Type.body;
+            font-weight: root.active ? Type.medium : Type.regular;
+            color: root.live ? (root.active ? Palette.text : Palette.text-secondary) : root.active ? Palette.text-secondary : Palette.text-tertiary;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if !root.collapsed: Rectangle {
+            width: 22px;
+
+            if root.show-close: Rectangle {
+                x: parent.width - self.width + 2px;
+                y: (parent.height - self.height) / 2;
+                width: 22px;
+                height: 22px;
+                border-radius: Radius.small;
+                background: root.close-hovered ? (touch.pressed ? Palette.field-pressed : Palette.field-hover) : transparent;
+
+                Icon {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    size: 12px;
+                    source: @image-url("icons/x.svg");
+                    colorize: root.close-hovered ? Palette.text : Palette.text-secondary;
+                }
+            }
+            if !root.show-close && root.state == 1 && root.active: Spinner {
+                x: parent.width - self.width - 2px;
+                y: (parent.height - self.height) / 2;
+            }
+            if !root.show-close && root.state == 1 && !root.active: Icon {
+                x: parent.width - self.width - 2px;
+                y: (parent.height - self.height) / 2;
+                size: Size.icon-small;
+                source: @image-url("icons/circle-notch.svg");
+                colorize: Palette.text-secondary;
+            }
+            if !root.show-close && root.state == 3: Icon {
+                x: parent.width - self.width - 2px;
+                y: (parent.height - self.height) / 2;
+                size: Size.icon-small;
+                source: @image-url("icons/warning-circle.svg");
+                colorize: Palette.danger;
+            }
+        }
+    }
+
+    touch := HintArea {
+        hint: root.close-hovered ? @tr("Close session") : root.hint;
+        side: 2;
+        mouse-cursor: MouseCursor.pointer;
+        clicked => {
+            if root.close-hovered {
+                root.close();
+            } else {
+                root.clicked();
+            }
+        }
+    }
+}
+
+
+export component ConnectionBlock inherits VerticalLayout {
+    in property <bool> collapsed: false;
+    in property <[string]> client-options;
+    in-out property <int> client-index;
+    in property <[string]> hotel-options;
+    in-out property <int> hotel-index;
+    in property <bool> custom-hotel-visible;
+    in-out property <string> custom-hotel;
+    in property <bool> proxy-running;
+    in property <bool> session-connected;
+    in property <string> status-primary;
+    in property <string> status-version;
+    in-out property <string> connect-error;
+    in property <int> wait-elapsed;
+    callback client-changed(int);
+    callback hotel-changed(int);
+    callback toggle-proxy();
+    callback error-dismissed();
+
+    property <bool> waiting: root.proxy-running && !root.session-connected;
+    property <bool> failed: !root.proxy-running && root.connect-error != "";
+    property <bool> idle: !root.session-connected && !root.waiting && !root.failed;
+    property <length> picks: (root.client-options.length > 1 ? Size.control + Space.s2 : 0px) + Size.control + (root.custom-hotel-visible ? Size.control + Space.s2 : 0px);
+    property <length> region: root.idle ? root.picks :
+        root.waiting ? (root.custom-hotel-visible ? Size.control + 18px : Size.control) :
+        root.session-connected ? (Size.control + 8px) :
+        (Size.control * 2 + Space.s2);
+    property <int> waited: 0;
+    property <bool> target-missing: root.custom-hotel-visible && root.custom-hotel == "";
+    property <string> hotel-name: root.custom-hotel-visible && root.custom-hotel != "" ? root.custom-hotel :
+        root.hotel-index >= 0 && root.hotel-index < root.hotel-options.length ? root.hotel-options[root.hotel-index] : "";
+
+    changed waiting => { root.waited = root.wait-elapsed; }
+    changed wait-elapsed => { root.waited = root.wait-elapsed; }
+
+    vertical-stretch: 0;
+
+    Timer {
+        interval: 1s;
+        running: root.waiting;
+        triggered => { root.waited += 1; }
+    }
+
+    if root.collapsed: HorizontalLayout {
+        alignment: center;
+        Rectangle {
+            width: Size.nav-item + Space.s1;
+            height: Size.nav-item + Space.s1;
+            border-radius: Radius.control;
+            background: root.idle ? (touch.pressed ? Palette.solid-pressed : touch.has-hover ? Palette.solid-hover : Palette.solid) :
+                root.failed ? (touch.has-hover ? Palette.danger-hover : Palette.danger-soft) :
+                touch.pressed ? Palette.base-active : touch.has-hover ? Palette.base-hover : Palette.base-active;
+            animate background { duration: Motion.fast; easing: ease-out; }
+
+            if root.waiting: Spinner {
+                size: Size.icon;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                colorize: Palette.text;
+            }
+            if !root.waiting: Icon {
+                size: 16px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                source: root.session-connected ? @image-url("icons/stop.svg") : root.failed ? @image-url("icons/warning-circle.svg") : @image-url("icons/play-bold.svg");
+                colorize: root.idle ? Palette.on-solid : root.failed ? Palette.danger : Palette.text;
+            }
+
+            touch := HintArea {
+                hint: root.session-connected ? @tr("Connected to {}. Click to disconnect.", root.status-primary) :
+                    root.waiting ? @tr("Waiting for the client. Click to cancel.") :
+                    root.failed ? @tr("Connection failed: {}", root.connect-error) : @tr("Connect");
+                side: 2;
+                mouse-cursor: MouseCursor.pointer;
+                clicked => { root.toggle-proxy(); }
+            }
+        }
+    }
+
+    if !root.collapsed: VerticalLayout {
+        spacing: Space.s2;
+
+        HorizontalLayout {
+            spacing: Space.s2;
+
+            if root.idle: Button {
+                fill: true;
+                on-base: true;
+                kind: ButtonKind.primary;
+                label: @tr("Connect");
+                enabled: !root.target-missing;
+                clicked => { root.toggle-proxy(); }
+            }
+            if root.failed: IconButton {
+                on-base: true;
+                icon: @image-url("icons/pencil-simple.svg");
+                hint: @tr("Change client or hotel");
+                clicked => {
+                    root.connect-error = "";
+                    root.error-dismissed();
+                }
+            }
+            if root.failed: Button {
+                fill: true;
+                on-base: true;
+                kind: ButtonKind.primary;
+                label: @tr("Try again");
+                enabled: !root.target-missing;
+                clicked => { root.toggle-proxy(); }
+            }
+            if root.waiting: Button {
+                fill: true;
+                on-base: true;
+                label: @tr("Cancel");
+                clicked => { root.toggle-proxy(); }
+            }
+            if root.session-connected: Button {
+                fill: true;
+                on-base: true;
+                label: @tr("Disconnect");
+                clicked => { root.toggle-proxy(); }
+            }
+        }
+
+        Rectangle {
+            height: root.region;
+            clip: true;
+            animate height { duration: Motion.fast; easing: ease-out; }
+
+            if root.idle: VerticalLayout {
+                alignment: start;
+                spacing: Space.s2;
+
+                if root.client-options.length > 1: Select {
+                    fill: true;
+                    on-base: true;
+                    has-icon: true;
+                    icon: @image-url("icons/terminal-window.svg");
+                    hint: @tr("Client");
+                    options: root.client-options;
+                    current <=> root.client-index;
+                    changed(index) => { root.client-changed(index); }
+                }
+                Select {
+                    fill: true;
+                    on-base: true;
+                    has-icon: true;
+                    icon: @image-url("icons/globe-simple.svg");
+                    hint: @tr("Hotel");
+                    options: root.hotel-options;
+                    current <=> root.hotel-index;
+                    changed(index) => { root.hotel-changed(index); }
+                }
+                if root.custom-hotel-visible: TextField {
+                    on-base: true;
+                    mono: true;
+                    text <=> root.custom-hotel;
+                    placeholder: "host:port";
+                    accepted => {
+                        if !root.target-missing {
+                            root.toggle-proxy();
+                        }
+                    }
+                }
+            }
+
+            if root.waiting: VerticalLayout {
+                alignment: start;
+                spacing: 2px;
+
+                HorizontalLayout {
+                    height: Size.control;
+                    padding-left: Space.s2;
+                    padding-right: Space.s2;
+                    spacing: Space.s2;
+                    Spinner {
+                        size: Size.icon;
+                        y: (parent.height - self.height) / 2;
+                        colorize: Palette.text;
+                    }
+                    Body {
+                        horizontal-stretch: 1;
+                        text: @tr("Waiting");
+                        font-weight: Type.medium;
+                    }
+                    Caption {
+                        text: Format.clock(root.waited);
+                        color: Palette.text-tertiary;
+                    }
+                }
+                if root.custom-hotel-visible: HorizontalLayout {
+                    padding-left: Space.s2;
+                    padding-right: Space.s2;
+                    Caption {
+                        text: root.hotel-name;
+                        color: Palette.text-tertiary;
+                    }
+                }
+            }
+
+            if root.session-connected: VerticalLayout {
+                alignment: start;
+                spacing: 2px;
+                padding-left: Space.s2;
+                padding-right: Space.s1;
+
+                Text {
+                    height: 18px;
+                    text: root.status-primary;
+                    font-family: Type.ui;
+                    font-size: Type.body;
+                    font-weight: Type.semibold;
+                    color: Palette.text;
+                    overflow: elide;
+                    vertical-alignment: center;
+                }
+                Caption {
+                    text: root.status-version != "" ? @tr("Connected") + " · " + root.status-version : @tr("Connected");
+                    color: Palette.text-tertiary;
+                }
+            }
+
+            if root.failed: VerticalLayout {
+                alignment: start;
+                spacing: 2px;
+                padding-left: Space.s2;
+                padding-right: Space.s1;
+
+                HorizontalLayout {
+                    height: 18px;
+                    spacing: 6px;
+                    Icon {
+                        size: Size.icon-small;
+                        y: (parent.height - self.height) / 2;
+                        source: @image-url("icons/warning-circle.svg");
+                        colorize: Palette.danger;
+                    }
+                    Body {
+                        horizontal-stretch: 1;
+                        text: @tr("Failed");
+                        font-weight: Type.medium;
+                        color: Palette.danger;
+                    }
+                }
+                error-text := Text {
+                    text: root.connect-error;
+                    font-family: Type.ui;
+                    font-size: Type.caption;
+                    color: Palette.text-secondary;
+                    wrap: word-wrap;
+                    overflow: elide;
+                    height: root.region - 20px;
+                    vertical-alignment: top;
+
+                    HintArea {
+                        hint: error-text.preferred-height > error-text.height ? root.connect-error : "";
+                        side: 2;
+                    }
+                }
+            }
+        }
+    }
+}
+

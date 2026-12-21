@@ -1,0 +1,169 @@
+import { Palette, Type, Space, Size } from "tokens.slint";
+import { IconButton, Editor, Segmented, MenuSurface, MenuItem, MenuSeparator, Caption, Title, Icon, EmptyState } from "components.slint";
+
+export struct PacketDetailData {
+    visible: bool,
+    seq: int,
+    incoming: bool,
+    header-id: int,
+    name: string,
+    size: int,
+    structure: string,
+    expression: string,
+    display: string,
+    hex: string,
+}
+
+
+export component Inspector inherits Rectangle {
+    in property <PacketDetailData> detail;
+    in-out property <int> tab: 0;
+    callback copy(int);
+    callback compose();
+    callback resend();
+    callback hide-header(int);
+    callback block();
+    callback create-rule();
+
+    property <int> segment: root.tab == 3 ? 1 : root.tab == 2 ? 2 : root.tab == 1 ? 3 : 0;
+    property <bool> placeholder: (root.tab == 0 && root.detail.expression == "") || (root.tab == 3 && root.detail.structure == "");
+    property <string> body: root.tab == 3 ? (root.detail.structure != "" ? root.detail.structure : @tr("No structure known for this packet.")) :
+        root.tab == 2 ? root.detail.hex :
+        root.tab == 1 ? root.detail.display :
+        root.detail.expression != "" ? root.detail.expression : @tr("No expression for this packet.");
+    property <bool> copied: false;
+
+    background: Palette.content;
+
+    Timer {
+        interval: 1400ms;
+        running: root.copied;
+        triggered => { root.copied = false; }
+    }
+
+    if !root.detail.visible: EmptyState {
+        width: 100%;
+        height: 100%;
+        icon: @image-url("icons/cursor-click.svg");
+        title: @tr("No packet selected");
+        detail: @tr("Select a packet to see its expression, structure and bytes. Use ↑ and ↓ to move through the list.");
+        max-text: 260px;
+    }
+
+    if root.detail.visible: VerticalLayout {
+        padding-top: Space.s3;
+        spacing: Space.s3;
+
+        VerticalLayout {
+            padding-left: Space.s4;
+            padding-right: Space.s2;
+            spacing: 2px;
+
+            HorizontalLayout {
+                spacing: Space.s2;
+                Icon {
+                    y: (parent.height - self.height) / 2;
+                    source: root.detail.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+                    colorize: root.detail.incoming ? Palette.incoming : Palette.outgoing;
+                }
+                Title {
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    text: root.detail.name != "" ? root.detail.name : @tr("Unknown");
+                    color: root.detail.name != "" ? Palette.text : Palette.text-secondary;
+                }
+                IconButton {
+                    icon: root.copied ? @image-url("icons/check.svg") : @image-url("icons/copy.svg");
+                    hint: root.copied ? @tr("Copied") : @tr("Copy view");
+                    clicked => {
+                        root.copy(root.tab);
+                        root.copied = true;
+                    }
+                }
+                IconButton {
+                    icon: @image-url("icons/paper-plane-tilt.svg");
+                    hint: @tr("Edit in composer (Enter)");
+                    clicked => { root.compose(); }
+                }
+                IconButton {
+                    icon: @image-url("icons/dots-three.svg");
+                    hint: @tr("More actions");
+                    clicked => { actions.show(); }
+                }
+            }
+            Caption {
+                text: (root.detail.incoming ? @tr("To client") : @tr("To server")) + " · #" + root.detail.header-id + " · " + @tr("{n} byte" | "{n} bytes" % root.detail.size);
+                color: Palette.text-tertiary;
+            }
+        }
+
+        HorizontalLayout {
+            padding-left: Space.s4;
+            padding-right: Space.s4;
+            Segmented {
+                fill: true;
+                small: true;
+                segment-min: 0px;
+                options: [@tr("Expression"), @tr("Structure"), "Hex", @tr("Raw")];
+                current: root.segment;
+                changed(index) => {
+                    root.tab = index == 1 ? 3 : index == 2 ? 2 : index == 3 ? 1 : 0;
+                    root.copied = false;
+                }
+            }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            Editor {
+                x: Space.s1;
+                width: parent.width - Space.s1 * 2;
+                height: parent.height;
+                framed: false;
+                read-only: true;
+                wrap: root.tab != 2;
+                mono: !root.placeholder;
+                pad-x: Space.s3;
+                pad-y: 0px;
+                font-size: Type.caption;
+                ink: root.placeholder ? Palette.text-tertiary : Palette.text;
+                text: root.body;
+            }
+        }
+    }
+
+    actions := PopupWindow {
+        x: root.width - Size.menu - Space.s2;
+        y: Space.s3 + Size.control + Space.s1;
+        width: Size.menu;
+
+        MenuSurface {
+            MenuItem {
+                label: @tr("Resend");
+                has-icon: true;
+                icon: @image-url("icons/arrow-clockwise.svg");
+                clicked => { root.resend(); }
+            }
+            MenuSeparator { }
+            MenuItem {
+                label: @tr("Hide header");
+                has-icon: true;
+                icon: @image-url("icons/eye-slash.svg");
+                clicked => { root.hide-header(root.detail.header-id); }
+            }
+            MenuItem {
+                label: @tr("Block header");
+                has-icon: true;
+                icon: @image-url("icons/prohibit.svg");
+                clicked => { root.block(); }
+            }
+            MenuItem {
+                label: @tr("Create rule …");
+                has-icon: true;
+                icon: @image-url("icons/list-checks.svg");
+                clicked => { root.create-rule(); }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,422 @@
+import { ListView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Motion } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Editor, MenuSurface, MenuHeading, Body, Caption, Mono, Icon, HintArea } from "components.slint";
+import { HistoryItem } from "repeats.slint";
+
+component SmartSendButton inherits Rectangle {
+    in property <bool> ready: false;
+    in property <int> auto-dir: -1;
+    in property <bool> sent-flash: false;
+    in property <string> hint-text;
+    callback send(int);
+
+    property <bool> single: root.auto-dir >= 0;
+    property <bool> incoming: root.auto-dir == 1;
+    property <color> single-tint: root.incoming ? Palette.incoming : Palette.outgoing;
+
+    width: root.single ? 118px : 158px;
+    height: Size.control;
+    border-radius: Radius.control;
+    clip: true;
+    border-width: root.single ? 0px : 1px;
+    border-color: root.ready ? Palette.raised-line : Palette.line;
+    background: root.single ? (
+        !root.ready ? Palette.field :
+        single-touch.pressed ? root.single-tint.darker(0.18) :
+        single-touch.has-hover ? root.single-tint.brighter(0.12) :
+        root.single-tint
+    ) : Palette.field;
+    opacity: root.ready ? 1.0 : 0.48;
+
+    animate width { duration: Motion.normal; easing: ease-out; }
+    animate background { duration: Motion.normal; easing: ease-out; }
+    animate border-color { duration: Motion.fast; easing: ease-out; }
+    animate opacity { duration: Motion.fast; easing: ease-out; }
+
+    if root.single: HorizontalLayout {
+        padding-left: Space.s3;
+        padding-right: Space.s3;
+        spacing: 6px;
+        alignment: center;
+
+        Icon {
+            size: 13px;
+            y: (parent.height - self.height) / 2;
+            source: root.sent-flash ? @image-url("icons/check.svg") :
+                root.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+            colorize: root.ready ? #ffffff : Palette.text-tertiary;
+        }
+        Text {
+            text: root.sent-flash ? @tr("Sent") :
+                root.incoming ? @tr("To client") : @tr("To server");
+            font-family: Type.ui;
+            font-size: Type.body;
+            font-weight: Type.semibold;
+            color: root.ready ? #ffffff : Palette.text-tertiary;
+            vertical-alignment: center;
+        }
+    }
+
+    single-touch := HintArea {
+        visible: root.single;
+        enabled: root.single && root.ready;
+        hint: root.hint-text;
+        side: 1;
+        mouse-cursor: root.ready ? MouseCursor.pointer : MouseCursor.default;
+        clicked => { root.send(root.auto-dir); }
+    }
+
+    if !root.single: HorizontalLayout {
+        width: 100%;
+        height: 100%;
+        spacing: 0px;
+
+        srv := Rectangle {
+            horizontal-stretch: 1;
+            background: !root.ready ? transparent :
+                srv-touch.pressed ? Palette.outgoing.darker(0.16) :
+                srv-touch.has-hover ? Palette.outgoing :
+                transparent;
+            animate background { duration: Motion.fast; easing: ease-out; }
+
+            HorizontalLayout {
+                padding-left: Space.s2;
+                padding-right: Space.s2;
+                spacing: 4px;
+                alignment: center;
+
+                Icon {
+                    size: 12px;
+                    y: (parent.height - self.height) / 2;
+                    source: @image-url("icons/arrow-up-right.svg");
+                    colorize: root.ready && srv-touch.has-hover ? #ffffff : Palette.outgoing;
+                    animate colorize { duration: Motion.fast; easing: ease-out; }
+                }
+                Text {
+                    text: @tr("Server");
+                    font-family: Type.ui;
+                    font-size: Type.caption;
+                    font-weight: Type.semibold;
+                    color: root.ready && srv-touch.has-hover ? #ffffff : Palette.text;
+                    vertical-alignment: center;
+                    animate color { duration: Motion.fast; easing: ease-out; }
+                }
+            }
+
+            srv-touch := HintArea {
+                enabled: root.ready;
+                hint: root.ready ? @tr("Send to server") : root.hint-text;
+                side: 1;
+                mouse-cursor: root.ready ? MouseCursor.pointer : MouseCursor.default;
+                clicked => { root.send(0); }
+            }
+        }
+
+        Rectangle {
+            width: 1px;
+            background: Palette.raised-line;
+        }
+
+        cli := Rectangle {
+            horizontal-stretch: 1;
+            background: !root.ready ? transparent :
+                cli-touch.pressed ? Palette.incoming.darker(0.16) :
+                cli-touch.has-hover ? Palette.incoming :
+                transparent;
+            animate background { duration: Motion.fast; easing: ease-out; }
+
+            HorizontalLayout {
+                padding-left: Space.s2;
+                padding-right: Space.s2;
+                spacing: 4px;
+                alignment: center;
+
+                Icon {
+                    size: 12px;
+                    y: (parent.height - self.height) / 2;
+                    source: @image-url("icons/arrow-down-left.svg");
+                    colorize: root.ready && cli-touch.has-hover ? #ffffff : Palette.incoming;
+                    animate colorize { duration: Motion.fast; easing: ease-out; }
+                }
+                Text {
+                    text: @tr("Client");
+                    font-family: Type.ui;
+                    font-size: Type.caption;
+                    font-weight: Type.semibold;
+                    color: root.ready && cli-touch.has-hover ? #ffffff : Palette.text;
+                    vertical-alignment: center;
+                    animate color { duration: Motion.fast; easing: ease-out; }
+                }
+            }
+
+            cli-touch := HintArea {
+                enabled: root.ready;
+                hint: root.ready ? @tr("Send to client") : root.hint-text;
+                side: 1;
+                mouse-cursor: root.ready ? MouseCursor.pointer : MouseCursor.default;
+                clicked => { root.send(1); }
+            }
+        }
+    }
+}
+
+
+export component Composer inherits Rectangle {
+    in property <bool> connected: false;
+    in-out property <string> expression;
+    in-out property <int> direction: 0;
+    in property <int> auto-dir: -1;
+    in property <string> validation;
+    in property <bool> valid: true;
+    in-out property <string> feedback;
+    in property <[HistoryItem]> history;
+    in property <int> repeats-active: 0;
+    in-out property <string> interval;
+    callback validate();
+    callback send(int);
+    callback pick-history(int);
+    callback start-repeat(int);
+    out property <bool> editing: editor.has-focus;
+
+    property <int> effective-dir: root.auto-dir >= 0 ? root.auto-dir : root.direction;
+    property <bool> ready: root.connected && root.expression != "" && root.valid;
+    property <bool> invalid-expr: root.expression != "" && !root.valid;
+    property <bool> sent-flash: false;
+    in property <int> session;
+    property <int> history-index: -1;
+    property <string> draft;
+    property <int> draft-direction;
+    property <length> editor-height: max(Size.control, min(editor.text-height, 5 * 17px + 12px));
+
+    public function focus-editor() {
+        editor.focus-input();
+        editor.move-to-end();
+    }
+
+    function fire-to(dir: int) {
+        if root.ready {
+            root.history-index = -1;
+            root.direction = dir;
+            root.sent-flash = true;
+            root.send(dir);
+        }
+    }
+
+    function fire() {
+        root.fire-to(root.effective-dir);
+    }
+
+    changed session => {
+        root.history-index = -1;
+        root.draft = "";
+    }
+
+    Timer {
+        interval: 650ms;
+        running: root.sent-flash;
+        triggered => { root.sent-flash = false; }
+    }
+
+    height: root.editor-height + Space.s2 * 2 + 1px;
+    background: Palette.content;
+
+    Rectangle {
+        height: 1px;
+        y: 0;
+        background: Palette.line;
+    }
+
+    HorizontalLayout {
+        padding-left: Space.s3;
+        padding-right: Space.s3;
+        padding-top: Space.s2 + 1px;
+        padding-bottom: Space.s2;
+        spacing: Space.s2;
+
+        editor := Editor {
+            horizontal-stretch: 1;
+            min-width: 160px;
+            height: root.editor-height;
+            enter-sends: true;
+            wrap-placeholder: false;
+            invalid: root.invalid-expr;
+            mono: true;
+            placeholder: @tr("Send a packet, e.g. {}", "{out:Chat}{s:\"Hello\"}{i:0}{i:-1}");
+            text <=> root.expression;
+            edited => {
+                root.feedback = "";
+                root.history-index = -1;
+                root.validate();
+            }
+            submitted => { root.fire(); }
+            history(step) => {
+                if root.history.length == 0 {
+                    return;
+                }
+                if step > 0 {
+                    if root.history-index < 0 {
+                        root.draft = root.expression;
+                        root.draft-direction = root.direction;
+                    }
+                    root.history-index = min(root.history.length - 1, root.history-index + 1);
+                    root.pick-history(root.history-index);
+                } else if root.history-index >= 0 {
+                    root.history-index -= 1;
+                    if root.history-index < 0 {
+                        root.expression = root.draft;
+                        root.direction = root.draft-direction;
+                        root.validate();
+                    } else {
+                        root.pick-history(root.history-index);
+                    }
+                }
+                editor.move-to-end();
+            }
+        }
+
+        VerticalLayout {
+            alignment: end;
+            horizontal-stretch: 0;
+            HorizontalLayout {
+                spacing: Space.s1;
+                IconButton {
+                    icon: @image-url("icons/clock-counter-clockwise.svg");
+                    hint: @tr("History (↑)");
+                    hint-side: 1;
+                    enabled: root.history.length > 0;
+                    clicked => { history-menu.show(); }
+                }
+                IconButton {
+                    icon: @image-url("icons/repeat.svg");
+                    hint: root.repeats-active > 0 ? @tr("Repeat … ({} running)", root.repeats-active) : @tr("Repeat …");
+                    hint-side: 1;
+                    active: root.repeats-active > 0;
+                    clicked => { repeat-menu.show(); }
+                }
+                Rectangle { width: 2px; }
+                SmartSendButton {
+                    ready: root.ready;
+                    auto-dir: root.auto-dir;
+                    sent-flash: root.sent-flash;
+                    hint-text: !root.connected ? @tr("Connect first to send packets.") : root.expression == "" ? "" : !root.valid ? root.validation : @tr("Send (Enter). Shift+Enter adds a line.");
+                    send(dir) => { root.fire-to(dir); }
+                }
+            }
+        }
+    }
+
+    history-menu := PopupWindow {
+        x: max(Space.s2, root.width - 460px - Space.s3);
+        y: -min(root.history.length, 10) * Size.control - Size.control - Space.s3 - Space.s1;
+        width: 460px;
+        height: min(root.history.length, 10) * Size.control + Size.control + Space.s2 + 2px;
+
+        MenuSurface {
+            MenuHeading { text: @tr("Sent recently"); }
+            ListView {
+                height: min(root.history.length, 10) * Size.control;
+                for item[index] in root.history: Rectangle {
+                    height: Size.control;
+                    border-radius: Radius.small;
+                    background: hover.has-hover ? Palette.menu-hover : transparent;
+
+                    HorizontalLayout {
+                        padding-left: Space.s2;
+                        padding-right: Space.s2;
+                        spacing: Space.s2;
+                        Icon {
+                            size: 12px;
+                            y: (parent.height - self.height) / 2;
+                            source: item.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+                            colorize: item.incoming ? Palette.incoming : Palette.outgoing;
+                        }
+                        Mono {
+                            horizontal-stretch: 1;
+                            text: item.expression;
+                        }
+                    }
+
+                    hover := TouchArea {
+                        mouse-cursor: MouseCursor.pointer;
+                        clicked => {
+                            if root.history-index < 0 {
+                                root.draft = root.expression;
+                                root.draft-direction = root.direction;
+                            }
+                            root.history-index = index;
+                            root.pick-history(index);
+                            history-menu.close();
+                            root.focus-editor();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    repeat-menu := PopupWindow {
+        x: max(Space.s2, root.width - 320px - Space.s3);
+        y: -186px;
+        width: 320px;
+        height: 178px;
+        close-policy: PopupClosePolicy.close-on-click-outside;
+
+        MenuSurface {
+            pad: Space.s4;
+
+            VerticalLayout {
+                spacing: Space.s3;
+                Body {
+                    text: @tr("Repeat this packet");
+                    font-weight: Type.semibold;
+                }
+                HorizontalLayout {
+                    spacing: Space.s2;
+                    Body {
+                        horizontal-stretch: 0;
+                        text: @tr("Every");
+                        color: Palette.text-secondary;
+                    }
+                    interval-field := TextField {
+                        width: 120px;
+                        mono: true;
+                        text <=> root.interval;
+                        placeholder: "1000";
+                        suffix: "ms";
+                        accepted => {
+                            if root.ready {
+                                root.start-repeat(root.effective-dir);
+                                repeat-menu.close();
+                            }
+                        }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                }
+                Caption {
+                    text: @tr("Add an offset with +, e.g. 1000+250.");
+                    color: Palette.text-tertiary;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Space.s2;
+                    Button {
+                        label: @tr("Cancel");
+                        kind: ButtonKind.ghost;
+                        clicked => { repeat-menu.close(); }
+                    }
+                    Button {
+                        label: @tr("Start");
+                        kind: ButtonKind.primary;
+                        enabled: root.ready && root.interval != "";
+                        clicked => {
+                            root.start-repeat(root.effective-dir);
+                            repeat-menu.close();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,139 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      step:
+        description: Version step once the current version has been built
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  SULAQ_PROD_KEY_ID: ${{ vars.SULAQ_PROD_KEY_ID }}
+  SULAQ_PROD_PUBLIC_KEY: ${{ vars.SULAQ_PROD_PUBLIC_KEY }}
+  SULAQ_UPDATE_REPO: ${{ vars.SULAQ_UPDATE_REPO || github.repository }}
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      number: ${{ steps.next.outputs.number }}
+      commit: ${{ steps.next.outputs.commit }}
+    steps:
+      - name: Only branches are built
+        if: github.ref_type != 'branch'
+        run: |
+          echo "start the build on a branch, not on $GITHUB_REF" >&2
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - id: next
+        name: Next version
+        env:
+          STEP: ${{ inputs.step }}
+        run: |
+          number="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          found=0
+          git ls-remote --exit-code --tags origin "refs/tags/v$number" > /dev/null || found=$?
+          if [ "$found" = 0 ]; then
+            number="$(bash scripts/bump.sh "$STEP")"
+            git config user.name "$GITHUB_ACTOR"
+            git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+            git commit -q -am "Version $number"
+            git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          elif [ "$found" != 2 ]; then
+            echo "the tags of the repository could not be read" >&2
+            exit 1
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version $number" >> "$GITHUB_STEP_SUMMARY"
+
+  package:
+    name: ${{ matrix.name }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+          - name: linux-x86_64
+            os: ubuntu-22.04
+          - name: macos-universal
+            os: macos-latest
+            targets: aarch64-apple-darwin,x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.commit }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets }}
+      - name: Linux build packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libx11-dev libxcb1-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - name: Package for Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/release.ps1
+      - name: Package for Linux
+        if: runner.os == 'Linux'
+        run: bash scripts/release.sh
+      - name: Package for macOS
+        if: runner.os == 'macOS'
+        run: bash scripts/release.sh --universal
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sulaq-${{ matrix.name }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: draft release
+    needs: [version, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Tag the commit and attach the packages to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.version.outputs.number }}
+          COMMIT: ${{ needs.version.outputs.commit }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /dev/null 2>&1; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$COMMIT" > /dev/null
+          fi
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "$TAG" --draft --verify-tag --generate-notes

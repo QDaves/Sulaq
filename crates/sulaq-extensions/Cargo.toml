@@ -1,0 +1,29 @@
+[package]
+name = "sulaq-extensions"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+debug-tools = ["sulaq-packet/debug-tools", "sulaq-headers/debug-tools"]
+
+[dependencies]
+rand = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sulaq-headers = { workspace = true }
+sulaq-packet = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+zip = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true

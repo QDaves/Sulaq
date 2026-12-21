@@ -1,0 +1,10 @@
+import { NavItem } from "../components.slint";
+
+export component DebugNavItem inherits NavItem {
+    label: "Debug";
+    icon: @image-url("../icons/bug.svg");
+}
+
+export global BuildTag {
+    out property <string> suffix: " · Debug";
+}

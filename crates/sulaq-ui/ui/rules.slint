@@ -1,0 +1,469 @@
+import { ListView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Format } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Segmented, Switch, Toolbar, ViewTitle, Body, Caption, Mono, Icon, EmptyState, InfoBar } from "components.slint";
+import { ExpressionCheck } from "repeats.slint";
+
+export struct RuleRowData {
+    id: int,
+    enabled: bool,
+    kind-code: int,
+    kind-label: string,
+    dir-label: string,
+    dir-tone: string,
+    target: string,
+    scope: string,
+    replacement: string,
+    hits: int,
+}
+
+export struct RuleHeaderSuggestion {
+    header-id: int,
+    name: string,
+    incoming: bool,
+}
+
+component RuleRow inherits Rectangle {
+    in property <RuleRowData> rule;
+    in property <bool> editing: false;
+    callback toggled(bool);
+    callback edit-clicked();
+    callback removed();
+
+    property <color> ink: root.rule.enabled ? Palette.text : Palette.text-secondary;
+
+    height: Size.list-row + 4px;
+    background: root.editing ? Palette.select : hover.has-hover ? Palette.hover : transparent;
+
+    hover := TouchArea {
+        double-clicked => { root.edit-clicked(); }
+    }
+
+    Rectangle {
+        x: Space.s4;
+        y: parent.height - 1px;
+        width: parent.width - Space.s4 * 2;
+        height: 1px;
+        background: Palette.line;
+    }
+
+    HorizontalLayout {
+        padding-left: Space.s4;
+        padding-right: Space.s3;
+        spacing: Space.s3;
+
+        Switch {
+            y: (parent.height - self.height) / 2;
+            on: root.rule.enabled;
+            hint: root.rule.enabled ? @tr("Turn rule off") : @tr("Turn rule on");
+            toggled(value) => { root.toggled(value); }
+        }
+
+        Icon {
+            size: 12px;
+            y: (parent.height - self.height) / 2;
+            source: root.rule.dir-tone == "in" ? @image-url("icons/arrow-down-left.svg") :
+                root.rule.dir-tone == "out" ? @image-url("icons/arrow-up-right.svg") :
+                @image-url("icons/arrows-left-right.svg");
+            colorize: !root.rule.enabled ? Palette.text-tertiary :
+                root.rule.dir-tone == "in" ? Palette.incoming :
+                root.rule.dir-tone == "out" ? Palette.outgoing :
+                Palette.text-tertiary;
+        }
+
+        Rectangle {
+            width: 72px;
+            height: 20px;
+            y: (parent.height - self.height) / 2;
+            border-radius: Radius.small;
+            background: Palette.field;
+
+            Text {
+                text: root.rule.kind-label;
+                font-family: Type.ui;
+                font-size: 11px;
+                font-weight: Type.medium;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                color: root.rule.enabled ? Palette.text-secondary : Palette.text-tertiary;
+            }
+        }
+
+        HorizontalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            spacing: Space.s2;
+
+            Mono {
+                horizontal-stretch: 1;
+                min-width: 0px;
+                text: root.rule.target;
+                color: root.ink;
+            }
+            if root.rule.scope != "": Rectangle {
+                horizontal-stretch: 0;
+                width: scope-txt.preferred-width + 10px;
+                height: 18px;
+                y: (parent.height - self.height) / 2;
+                border-radius: Radius.small;
+                background: Palette.field;
+                scope-txt := Mono {
+                    x: 5px;
+                    width: self.preferred-width;
+                    height: parent.height;
+                    text: root.rule.scope;
+                    color: Palette.text-tertiary;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        if root.rule.kind-code != 0: Icon {
+            size: 12px;
+            y: (parent.height - self.height) / 2;
+            source: @image-url("icons/arrows-left-right.svg");
+            colorize: Palette.text-tertiary;
+        }
+
+        if root.rule.kind-code != 0: Mono {
+            horizontal-stretch: 1.1;
+            min-width: 0px;
+            text: root.rule.replacement;
+            color: root.ink;
+        }
+
+        Caption {
+            horizontal-stretch: 0;
+            min-width: 72px;
+            text: @tr("{n} hit" | "{n} hits" % root.rule.hits);
+            color: root.rule.hits > 0 ? Palette.text-secondary : Palette.text-tertiary;
+            horizontal-alignment: right;
+        }
+
+        HorizontalLayout {
+            horizontal-stretch: 0;
+            spacing: 2px;
+
+            IconButton {
+                y: (parent.height - self.height) / 2;
+                icon: @image-url("icons/pencil-simple.svg");
+                hint: @tr("Edit rule");
+                clicked => { root.edit-clicked(); }
+            }
+            IconButton {
+                y: (parent.height - self.height) / 2;
+                icon: @image-url("icons/trash.svg");
+                hint: @tr("Delete rule");
+                clicked => { root.removed(); }
+            }
+        }
+    }
+}
+
+export component RulesView inherits Rectangle {
+    in property <[RuleRowData]> rules;
+    in property <int> active-count: 0;
+    in property <string> notice-text;
+    in property <int> notice-kind: 0;
+    in property <bool> catalog-loaded: false;
+    in property <[RuleHeaderSuggestion]> header-suggestions;
+
+    in-out property <int> draft-kind: 0;
+    in-out property <int> draft-dir: 0;
+    in-out property <string> draft-header;
+    in-out property <string> draft-find;
+    in-out property <string> draft-replace;
+    in-out property <int> editing-id: 0;
+    in property <string> error;
+
+    property <bool> suggestions-open: false;
+
+    pure callback describe-header(string, int) -> string;
+    pure callback check-expression(string) -> ExpressionCheck;
+    callback header-query-changed(string, int);
+    callback submit-rule();
+    callback cancel-edit();
+    callback edit-rule(int);
+    callback toggle-rule(int, bool);
+    callback remove-rule(int);
+    callback toggle-all-rules(bool);
+    callback clear-rules();
+    callback dismiss-notice();
+
+    property <string> resolved: root.draft-header == "" || root.draft-header == "*" ? "" : root.describe-header(root.draft-header, root.draft-dir);
+    property <ExpressionCheck> expr-check: root.draft-kind == 1 && root.draft-replace != "" ? root.check-expression(root.draft-replace) : { valid: true, message: "", direction: -1 };
+    property <string> expr-problem: root.draft-kind == 1 && root.draft-replace != "" && !root.expr-check.valid ? (root.expr-check.message != "" ? root.expr-check.message : @tr("Invalid packet expression.")) : "";
+    property <bool> find-int-bad: root.draft-kind == 4 && root.draft-find != "" && !root.draft-find.is-float();
+    property <bool> repl-int-bad: root.draft-kind == 4 && root.draft-replace != "" && !root.draft-replace.is-float();
+    property <bool> same-values: (root.draft-kind == 2 || root.draft-kind == 3 || root.draft-kind == 4) && root.draft-find != "" && root.draft-find == root.draft-replace;
+    property <bool> ready: root.draft-kind == 0 ? true :
+        root.draft-kind == 1 ? (root.draft-header != "" && root.draft-header != "*" && root.draft-replace != "" && root.expr-problem == "") :
+        root.draft-kind == 4 ? (root.draft-find != "" && root.draft-replace != "" && !root.find-int-bad && !root.repl-int-bad && !root.same-values) :
+        (root.draft-find != "" && !root.same-values);
+    property <string> live-error: root.error != "" ? root.error :
+        root.expr-problem != "" ? root.expr-problem :
+        (root.find-int-bad || root.repl-int-bad) ? @tr("Both values must be whole numbers.") :
+        root.same-values ? @tr("Find and replacement cannot be identical.") : "";
+
+    function try-submit() {
+        if root.ready {
+            root.suggestions-open = false;
+            root.submit-rule();
+        }
+    }
+
+    function on-header-edited(value: string) {
+        if root.catalog-loaded && value != "" && value != "*" {
+            root.header-query-changed(value, root.draft-dir);
+            root.suggestions-open = true;
+        } else {
+            root.suggestions-open = false;
+        }
+    }
+
+    function pick-suggestion(item: RuleHeaderSuggestion) {
+        root.draft-header = item.name != "" ? item.name : "" + item.header-id;
+        root.draft-dir = item.incoming ? 1 : 2;
+        root.suggestions-open = false;
+    }
+
+    background: Palette.content;
+
+    VerticalLayout {
+        Toolbar {
+            ViewTitle {
+                title: @tr("Rules");
+                detail: root.rules.length == 0 ? "" : @tr("{} of {} active", root.active-count, root.rules.length);
+            }
+            Rectangle { horizontal-stretch: 1; }
+            if root.rules.length > 0: Button {
+                kind: ButtonKind.ghost;
+                label: root.active-count > 0 ? @tr("Pause all") : @tr("Enable all");
+                clicked => { root.toggle-all-rules(root.active-count == 0); }
+            }
+            if root.rules.length > 0: IconButton {
+                icon: @image-url("icons/trash.svg");
+                hint: @tr("Clear all rules");
+                clicked => { root.clear-rules(); }
+            }
+        }
+
+        if root.notice-text != "": HorizontalLayout {
+            padding-left: Space.s4;
+            padding-right: Space.s4;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: root.notice-kind;
+                text: root.notice-text;
+                closed => { root.dismiss-notice(); }
+            }
+        }
+
+        Rectangle {
+            background: root.editing-id > 0 ? Palette.hover : transparent;
+
+            VerticalLayout {
+                padding-left: Space.s4;
+                padding-right: Space.s4;
+                padding-top: Space.s3;
+                padding-bottom: Space.s3;
+                spacing: Space.s2;
+
+                HorizontalLayout {
+                    spacing: Space.s2;
+
+                    Segmented {
+                        options: [@tr("Block"), @tr("Packet"), @tr("String"), @tr("Substring"), @tr("Int")];
+                        current <=> root.draft-kind;
+                        changed => { root.suggestions-open = false; }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Segmented {
+                        options: [@tr("All"), @tr("Incoming"), @tr("Outgoing")];
+                        current <=> root.draft-dir;
+                    }
+                }
+
+                HorizontalLayout {
+                    spacing: Space.s2;
+
+                    if root.draft-kind == 0: TextField {
+                        horizontal-stretch: 1;
+                        mono: true;
+                        text <=> root.draft-header;
+                        placeholder: @tr("Header ID or name");
+                        edited(value) => { root.on-header-edited(value); }
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.draft-kind == 1: TextField {
+                        width: 195px;
+                        mono: true;
+                        text <=> root.draft-header;
+                        placeholder: @tr("Header ID or name");
+                        edited(value) => { root.on-header-edited(value); }
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.draft-kind == 1: Icon {
+                        size: 12px;
+                        y: (parent.height - self.height) / 2;
+                        source: @image-url("icons/arrows-left-right.svg");
+                        colorize: Palette.text-tertiary;
+                    }
+
+                    if root.draft-kind == 1: TextField {
+                        horizontal-stretch: 1;
+                        mono: true;
+                        text <=> root.draft-replace;
+                        placeholder: @tr("Replacement packet, e.g. {{out:Chat}}{{s:\"hi\"}}{{i:0}}{{i:-1}}");
+                        invalid: root.expr-problem != "";
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.draft-kind >= 2: TextField {
+                        horizontal-stretch: 1;
+                        mono: true;
+                        text <=> root.draft-find;
+                        placeholder: root.draft-kind == 4 ? @tr("Find integer") :
+                            root.draft-kind == 3 ? @tr("Find substring") : @tr("Find exact string");
+                        invalid: root.find-int-bad || root.same-values;
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.draft-kind >= 2: Icon {
+                        size: 12px;
+                        y: (parent.height - self.height) / 2;
+                        source: @image-url("icons/arrows-left-right.svg");
+                        colorize: Palette.text-tertiary;
+                    }
+
+                    if root.draft-kind >= 2: TextField {
+                        horizontal-stretch: 1;
+                        mono: true;
+                        text <=> root.draft-replace;
+                        placeholder: root.draft-kind == 4 ? @tr("Replace integer") : @tr("Replace with");
+                        invalid: root.repl-int-bad || root.same-values;
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.draft-kind >= 2: TextField {
+                        width: 148px;
+                        mono: true;
+                        text <=> root.draft-header;
+                        placeholder: @tr("Header");
+                        edited(value) => { root.on-header-edited(value); }
+                        accepted => { root.try-submit(); }
+                    }
+
+                    if root.editing-id > 0: Button {
+                        label: @tr("Cancel");
+                        kind: ButtonKind.ghost;
+                        clicked => {
+                            root.suggestions-open = false;
+                            root.cancel-edit();
+                        }
+                    }
+
+                    Button {
+                        kind: ButtonKind.primary;
+                        has-icon: true;
+                        icon: root.editing-id > 0 ? @image-url("icons/check.svg") : @image-url("icons/plus.svg");
+                        label: root.editing-id > 0 ? @tr("Save") : @tr("Add");
+                        enabled: root.ready;
+                        clicked => { root.try-submit(); }
+                    }
+                }
+
+                if root.catalog-loaded && root.suggestions-open && root.header-suggestions.length > 0: Rectangle {
+                    border-radius: Radius.panel;
+                    background: Palette.raised;
+                    border-width: 1px;
+                    border-color: Palette.raised-line;
+                    clip: true;
+
+                    VerticalLayout {
+                        padding-top: Space.s1;
+                        padding-bottom: Space.s1;
+
+                        for item in root.header-suggestions: Rectangle {
+                            height: 28px;
+                            background: sug-touch.has-hover ? Palette.menu-hover : transparent;
+
+                            sug-touch := TouchArea {
+                                mouse-cursor: MouseCursor.pointer;
+                                clicked => { root.pick-suggestion(item); }
+                            }
+
+                            HorizontalLayout {
+                                padding-left: Space.s3;
+                                padding-right: Space.s3;
+                                spacing: Space.s2;
+
+                                Icon {
+                                    size: 12px;
+                                    y: (parent.height - self.height) / 2;
+                                    source: item.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+                                    colorize: item.incoming ? Palette.incoming : Palette.outgoing;
+                                }
+                                Body {
+                                    horizontal-stretch: 1;
+                                    text: item.name != "" ? item.name : "#" + item.header-id;
+                                    color: Palette.text;
+                                }
+                                Mono {
+                                    horizontal-stretch: 0;
+                                    text: "#" + item.header-id;
+                                    color: Palette.text-tertiary;
+                                    font-size: Type.caption;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if root.live-error != "" || (root.resolved != "" && !root.suggestions-open): HorizontalLayout {
+                    spacing: 6px;
+                    if root.live-error != "": Icon {
+                        size: Size.icon-small;
+                        y: (parent.height - self.height) / 2;
+                        source: @image-url("icons/warning-circle.svg");
+                        colorize: Palette.danger;
+                    }
+                    Caption {
+                        horizontal-stretch: 1;
+                        text: root.live-error != "" ? root.live-error : root.resolved;
+                        color: root.live-error != "" ? Palette.danger : Palette.text-secondary;
+                    }
+                }
+            }
+
+            Rectangle {
+                y: parent.height - 1px;
+                width: parent.width;
+                height: 1px;
+                background: Palette.line;
+            }
+        }
+
+        if root.rules.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: @image-url("icons/list-checks.svg");
+            title: @tr("No rules");
+            detail: @tr("Block packets, replace full packets, swap exact strings, substrings, or integers live before they reach the client or server.");
+        }
+
+        if root.rules.length > 0: ListView {
+            vertical-stretch: 1;
+            for rule in root.rules: RuleRow {
+                rule: rule;
+                editing: rule.id == root.editing-id;
+                toggled(value) => { root.toggle-rule(rule.id, value); }
+                edit-clicked => {
+                    root.suggestions-open = false;
+                    root.edit-rule(rule.id);
+                }
+                removed => { root.remove-rule(rule.id); }
+            }
+        }
+    }
+}

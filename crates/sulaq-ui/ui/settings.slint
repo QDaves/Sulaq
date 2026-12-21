@@ -1,0 +1,300 @@
+import { ScrollView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Format, Platform } from "tokens.slint";
+import { Button, ButtonKind, TextField, Segmented, Switch, Body, Caption, Mono, Icon, Spinner, SettingGroup, SettingRow, SettingBlock } from "components.slint";
+
+export struct RevokedRowData {
+    dir: string,
+    header-id: int,
+    name: string,
+    structure: string,
+}
+
+export struct SessionRowData {
+    client: string,
+    endpoint: string,
+    version: string,
+}
+
+export component SettingsView inherits Rectangle {
+    in property <bool> proxy-running: false;
+    in property <string> app-version;
+    in property <string> build-suffix;
+    in property <bool> update-offered: false;
+    in-out property <bool> update-check: true;
+    callback update-check-changed(bool);
+    in property <string> extension-ports;
+    in-out property <int> proxy-mode: 0;
+    in property <string> pac-url;
+    in property <bool> ca-installed: false;
+    in property <string> ca-message;
+    in property <bool> ca-busy: false;
+
+    in-out property <bool> socks-enabled: false;
+    in-out property <string> socks-host;
+    in-out property <string> socks-port;
+    in-out property <string> socks-user;
+    in-out property <string> socks-pass;
+
+    in-out property <string> api-url;
+    in-out property <bool> use-custom-server: false;
+    in-out property <bool> use-sulek: false;
+    in property <string> api-message;
+    in property <bool> catalog-verified: false;
+    in property <string> catalog-version;
+    in property <int> catalog-entries: 0;
+    in property <int> confirmed-headers: 0;
+
+    in-out property <bool> always-admin: false;
+    in-out property <int> theme-mode: 0;
+
+    callback mode-changed(int);
+    callback copy-pac();
+    callback install-ca();
+    callback remove-ca();
+    callback save-api-url();
+    callback use-custom-server-changed(bool);
+    callback use-sulek-changed(bool);
+    callback always-admin-changed(bool);
+    callback theme-mode-changed(int);
+
+    property <bool> has-catalog: root.catalog-entries > 0 && root.catalog-version != "" && root.catalog-version != "pending";
+
+    background: Palette.content;
+
+    ScrollView {
+        width: parent.width;
+        height: parent.height;
+
+        HorizontalLayout {
+            alignment: center;
+            padding-top: Space.s6;
+            padding-bottom: Space.s10;
+            padding-left: Space.s6;
+            padding-right: Space.s6;
+
+            VerticalLayout {
+                width: min(Size.column, root.width - Space.s6 * 2);
+                spacing: Space.s6;
+                alignment: start;
+
+                Text {
+                    text: @tr("Settings");
+                    font-family: Type.display;
+                    font-size: Type.headline;
+                    font-weight: Type.semibold;
+                    color: Palette.text;
+                }
+
+                SettingGroup {
+                    title: @tr("General");
+                    SettingRow {
+                        label: @tr("Appearance");
+                        last: !root.update-offered;
+                        Segmented {
+                            options: [@tr("System"), @tr("Light"), @tr("Dark")];
+                            current <=> root.theme-mode;
+                            changed(index) => { root.theme-mode-changed(index); }
+                        }
+                    }
+                    if root.update-offered: SettingRow {
+                        label: @tr("Look for new versions");
+                        detail: @tr("Asks GitHub for the newest release when Sulaq starts and a few times a day.");
+                        last: true;
+                        Switch {
+                            on <=> root.update-check;
+                            toggled(value) => { root.update-check-changed(value); }
+                        }
+                    }
+                }
+
+                if Platform.hosts-file || root.pac-url != "": SettingGroup {
+                    title: @tr("Connection");
+                    detail: Platform.hosts-file && root.proxy-running ? @tr("Disconnect to change these settings.") : "";
+                    if Platform.hosts-file: SettingRow {
+                        label: @tr("Interception");
+                        detail: @tr("The hosts file needs admin rights, the proxy works without.");
+                        last: root.pac-url == "";
+                        Segmented {
+                            options: [@tr("Hosts file"), @tr("Proxy")];
+                            current <=> root.proxy-mode;
+                            enabled: !root.proxy-running;
+                            changed(index) => { root.mode-changed(index); }
+                        }
+                    }
+                    if root.pac-url != "": SettingRow {
+                        label: @tr("PAC address");
+                        detail: @tr("Registered as system proxy while connected. Only needed for manual setups.");
+                        last: true;
+                        Mono {
+                            max-width: 220px;
+                            text: root.pac-url;
+                            color: Palette.text-secondary;
+                        }
+                        Button {
+                            label: @tr("Copy");
+                            small: true;
+                            clicked => { root.copy-pac(); }
+                        }
+                    }
+                }
+
+                SettingGroup {
+                    title: @tr("Certificate");
+                    SettingRow {
+                        label: @tr("Root certificate");
+                        detail: root.ca-message != "" ? root.ca-message : @tr("Needed to read the encrypted HTML5 client. Sulaq asks before installing it.");
+                        last: true;
+                        if root.ca-busy: Spinner { }
+                        Caption {
+                            text: root.ca-installed ? @tr("Installed") : @tr("Not installed");
+                            color: root.ca-installed ? Palette.text-secondary : Palette.text-tertiary;
+                        }
+                        if root.ca-installed: Button {
+                            label: @tr("Remove");
+                            kind: ButtonKind.danger;
+                            small: true;
+                            enabled: !root.ca-busy;
+                            clicked => { root.remove-ca(); }
+                        }
+                        if !root.ca-installed: Button {
+                            label: @tr("Install");
+                            small: true;
+                            enabled: !root.ca-busy;
+                            clicked => { root.install-ca(); }
+                        }
+                    }
+                }
+
+                SettingGroup {
+                    title: @tr("Upstream proxy");
+                    SettingRow {
+                        label: @tr("Route through SOCKS5");
+                        detail: @tr("Sends the hotel connection through another proxy.");
+                        last: !root.socks-enabled;
+                        Switch {
+                            on <=> root.socks-enabled;
+                            enabled: !root.proxy-running;
+                        }
+                    }
+                    if root.socks-enabled: SettingBlock {
+                        label: @tr("Server");
+                        TextField {
+                            horizontal-stretch: 1;
+                            mono: true;
+                            text <=> root.socks-host;
+                            placeholder: "127.0.0.1";
+                            enabled: !root.proxy-running;
+                        }
+                        TextField {
+                            width: Size.field-short;
+                            mono: true;
+                            text <=> root.socks-port;
+                            placeholder: "1080";
+                            enabled: !root.proxy-running;
+                        }
+                    }
+                    if root.socks-enabled: SettingBlock {
+                        label: @tr("Sign-in");
+                        detail: @tr("Optional");
+                        last: true;
+                        TextField {
+                            horizontal-stretch: 1;
+                            text <=> root.socks-user;
+                            placeholder: @tr("User name");
+                            enabled: !root.proxy-running;
+                        }
+                        TextField {
+                            horizontal-stretch: 1;
+                            password: true;
+                            text <=> root.socks-pass;
+                            placeholder: @tr("Password");
+                            enabled: !root.proxy-running;
+                        }
+                    }
+                }
+
+                SettingGroup {
+                    title: @tr("Header service");
+                    detail: @tr("Provides the names and structures of the packets.");
+                    SettingRow {
+                        label: @tr("Use Sulek API");
+                        detail: @tr("Fetches packet names directly from api.sulek.dev.");
+                        Switch {
+                            on <=> root.use-sulek;
+                            toggled(value) => { root.use-sulek-changed(value); }
+                        }
+                    }
+                    SettingRow {
+                        label: @tr("Use custom server");
+                        detail: @tr("Connects to your own header server instead of extracting locally.");
+                        Switch {
+                            on <=> root.use-custom-server;
+                            toggled(value) => { root.use-custom-server-changed(value); }
+                        }
+                    }
+                    if root.use-custom-server: SettingBlock {
+                        label: @tr("Address");
+                        detail: root.api-message;
+                        TextField {
+                            horizontal-stretch: 1;
+                            mono: true;
+                            text <=> root.api-url;
+                            placeholder: "http://127.0.0.1:47820";
+                            accepted => { root.save-api-url(); }
+                        }
+                        Button {
+                            label: @tr("Save");
+                            clicked => { root.save-api-url(); }
+                        }
+                    }
+                    SettingRow {
+                        label: @tr("Catalog");
+                        last: true;
+                        Caption {
+                            max-width: 340px;
+                            text: !root.has-catalog ? @tr("No catalog loaded") :
+                                root.catalog-verified ? @tr("Build {} · {} names · verified · {} confirmed live", root.catalog-version, Format.count(root.catalog-entries), Format.count(root.confirmed-headers)) :
+                                @tr("Build {} · {} names · provisional · {} confirmed live", root.catalog-version, Format.count(root.catalog-entries), Format.count(root.confirmed-headers));
+                            color: root.has-catalog ? Palette.text-secondary : Palette.text-tertiary;
+                            horizontal-alignment: right;
+                        }
+                    }
+                }
+
+                SettingGroup {
+                    title: @tr("Extensions");
+                    SettingRow {
+                        label: @tr("Port");
+                        detail: @tr("Extensions connect to Sulaq on this port.");
+                        last: true;
+                        Mono {
+                            text: root.extension-ports;
+                            color: Palette.text-secondary;
+                        }
+                    }
+                }
+
+                SettingGroup {
+                    title: @tr("Client");
+                    SettingRow {
+                        label: @tr("Always admin");
+                        detail: @tr("Shows staff tools in your own client only.");
+                        last: true;
+                        Switch {
+                            on <=> root.always-admin;
+                            toggled(value) => { root.always-admin-changed(value); }
+                        }
+                    }
+                }
+
+                HorizontalLayout {
+                    alignment: center;
+                    Caption {
+                        text: "Sulaq " + root.app-version + root.build-suffix;
+                        color: Palette.text-tertiary;
+                    }
+                }
+            }
+        }
+    }
+}

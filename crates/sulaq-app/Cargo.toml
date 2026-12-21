@@ -1,0 +1,54 @@
+[package]
+name = "sulaq-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "sulaq"
+path = "src/main.rs"
+
+[features]
+default = []
+debug-tools = ["sulaq-ui/debug-tools", "sulaq-core/debug-tools", "sulaq-packet/debug-tools", "sulaq-transport/debug-tools"]
+
+[dependencies]
+arboard.workspace = true
+directories.workspace = true
+rand.workspace = true
+rfd.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+slint.workspace = true
+sulaq-ui.workspace = true
+sulaq-core.workspace = true
+sulaq-extensions.workspace = true
+sulaq-headers.workspace = true
+sulaq-packet.workspace = true
+sulaq-transport.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
+futures-util.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSUserDefaults"] }
+
+[lints]
+workspace = true

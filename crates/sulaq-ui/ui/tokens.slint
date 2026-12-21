@@ -1,0 +1,177 @@
+export global Palette {
+    in-out property <bool> dark: true;
+
+    out property <color> base: dark ? #141414 : #f3f3f3;
+    out property <color> content: dark ? #1a1a1a : #ffffff;
+    out property <color> raised: dark ? #202020 : #ffffff;
+    out property <color> raised-line: dark ? #343434 : #dadada;
+    out property <color> stroke: dark ? #292929 : #e2e2e2;
+    out property <color> line: dark ? #262626 : #ededed;
+    out property <color> base-line: dark ? #222222 : #e4e4e4;
+
+    out property <color> hover: dark ? #212121 : #f6f6f6;
+    out property <color> select: dark ? #2b2b2b : #ededed;
+    out property <color> base-hover: dark ? #1d1d1d : #eaeaea;
+    out property <color> base-active: dark ? #262626 : #e1e1e1;
+
+    out property <color> field: dark ? #262626 : #f2f2f2;
+    out property <color> field-hover: dark ? #2c2c2c : #ebebeb;
+    out property <color> field-pressed: dark ? #323232 : #e3e3e3;
+    out property <color> base-field: dark ? #202020 : #ffffff;
+    out property <color> base-field-hover: dark ? #262626 : #fafafa;
+    out property <color> thumb: dark ? #3c3c3c : #ffffff;
+
+    out property <color> text: dark ? #ededed : #1a1a1a;
+    out property <color> text-secondary: dark ? #a3a3a3 : #5c5c5c;
+    out property <color> text-tertiary: dark ? #939393 : #696969;
+    out property <color> text-disabled: dark ? #5c5c5c : #a8a8a8;
+
+    out property <color> solid: dark ? #ededed : #1a1a1a;
+    out property <color> solid-hover: dark ? #ffffff : #333333;
+    out property <color> solid-pressed: dark ? #d2d2d2 : #000000;
+    out property <color> on-solid: dark ? #141414 : #ffffff;
+
+    out property <color> outgoing: dark ? #0091ff : #1e6ef4;
+    out property <color> incoming: dark ? #ff4245 : #e9152d;
+    out property <color> edited: dark ? #c86bff : #a12fc2;
+    out property <color> warning: dark ? #ff9230 : #c55300;
+    out property <color> danger: dark ? #ff6b6e : #d1121f;
+    out property <color> danger-soft: dark ? #331c1d : #fdeeee;
+    out property <color> danger-hover: dark ? #3d2122 : #fae1e1;
+    out property <color> warning-soft: dark ? #32261b : #fdf2e7;
+
+    out property <color> card: dark ? #202020 : #f7f7f7;
+    out property <color> card-line: dark ? #2a2a2a : #ebebeb;
+    out property <color> menu-hover: dark ? #2c2c2c : #f0f0f0;
+    out property <color> focus: dark ? #a3a3a3 : #5c5c5c;
+    out property <color> scrim: dark ? #0000008c : #00000052;
+    out property <color> shadow: dark ? #000000a6 : #00000029;
+    out property <color> text-selection: dark ? #404040 : #d3d3d3;
+    out property <color> switch-off: dark ? #3a3a3a : #cfcfcf;
+    out property <color> knob-off: dark ? #b5b5b5 : #ffffff;
+}
+
+export enum System { windows, linux, macos }
+
+export global Platform {
+    in-out property <System> system: System.windows;
+    in-out property <bool> hosts-file: true;
+    in-out property <bool> pinnable: true;
+}
+
+export global Type {
+    in-out property <string> ui: "Segoe UI Variable Text";
+    in-out property <string> display: "Segoe UI Variable Display";
+    in-out property <string> mono: "Cascadia Mono";
+    out property <string> symbols: "Segoe Fluent Icons";
+
+    out property <length> caption: 12px;
+    out property <length> body: 13px;
+    out property <length> title: 15px;
+    out property <length> headline: 20px;
+
+    out property <int> regular: 400;
+    out property <int> medium: 500;
+    out property <int> semibold: 600;
+    out property <int> bold: 700;
+}
+
+export global Space {
+    out property <length> s1: 4px;
+    out property <length> s2: 8px;
+    out property <length> s3: 12px;
+    out property <length> s4: 16px;
+    out property <length> s5: 20px;
+    out property <length> s6: 24px;
+    out property <length> s8: 32px;
+    out property <length> s10: 40px;
+}
+
+export global Radius {
+    out property <length> small: 4px;
+    out property <length> control: 6px;
+    out property <length> panel: 8px;
+    out property <length> dialog: 12px;
+}
+
+export global Size {
+    out property <length> titlebar: 32px;
+    out property <length> caption-button: 46px;
+    out property <length> native-buttons: 78px;
+    out property <length> toolbar: 44px;
+    out property <length> control: 28px;
+    out property <length> control-small: 24px;
+    out property <length> nav-item: 32px;
+    out property <length> row: 24px;
+    out property <length> row-double: 42px;
+    out property <length> list-row: 44px;
+    out property <length> icon: 16px;
+    out property <length> icon-small: 14px;
+    out property <length> hairline: 1px;
+    out property <length> sidebar: 164px;
+    out property <length> sidebar-collapsed: 56px;
+    out property <length> inspector: 360px;
+    out property <length> inspector-min: 280px;
+    out property <length> inspector-max: 560px;
+    out property <length> menu: 232px;
+    out property <length> menu-narrow: 168px;
+    out property <length> dialog: 480px;
+    out property <length> column: 640px;
+    out property <length> label-column: 112px;
+    out property <length> search: 280px;
+    out property <length> search-min: 168px;
+    out property <length> segment: 72px;
+    out property <length> field: 220px;
+    out property <length> field-short: 96px;
+    out property <length> ext-icon: 40px;
+    out property <length> ext-icon-large: 80px;
+}
+
+export global Motion {
+    out property <duration> fast: 120ms;
+    out property <duration> normal: 180ms;
+}
+
+export global Overlay {
+    in-out property <string> tip;
+    in-out property <length> tip-x;
+    in-out property <length> tip-y;
+    in-out property <length> tip-width;
+    in-out property <length> tip-height;
+    in-out property <int> tip-side;
+    in-out property <int> tip-serial;
+
+    in-out property <string> toast;
+    in-out property <int> toast-serial;
+
+    public function show-toast(text: string) {
+        toast = text;
+        toast-serial += 1;
+    }
+}
+
+export global Format {
+    public pure function count(value: int) -> string {
+        if value < 1000 {
+            return value;
+        }
+        if value < 1000000 {
+            return Math.floor(value / 1000) + " " + pad(Math.mod(value, 1000));
+        }
+        return Math.floor(value / 1000000) + " " + pad(Math.mod(Math.floor(value / 1000), 1000)) + " " + pad(Math.mod(value, 1000));
+    }
+
+    public pure function pad(value: int) -> string {
+        if value < 10 {
+            return "00" + value;
+        }
+        if value < 100 {
+            return "0" + value;
+        }
+        return value;
+    }
+
+    public pure function clock(seconds: int) -> string {
+        return Math.floor(seconds / 60) + ":" + (Math.mod(seconds, 60) < 10 ? "0" : "") + Math.mod(seconds, 60);
+    }
+}

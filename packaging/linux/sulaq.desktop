@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sulaq
+Comment=Packet tool for Habbo
+Exec=sulaq
+Icon=sulaq
+Terminal=false
+Categories=Network;
+StartupWMClass=sulaq

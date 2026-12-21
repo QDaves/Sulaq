@@ -1,0 +1,1035 @@
+import { ListView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Overlay, Format } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Segmented, MenuSurface, MenuItem, MenuSeparator, MenuHeading, Toolbar, TableHeader, Heading, Caption, Mono, Icon, EmptyState, InfoBar, Splitter } from "components.slint";
+import { HistoryItem } from "repeats.slint";
+import { PacketDetailData, Inspector } from "inspector.slint";
+import { Composer } from "composer.slint";
+
+export { PacketDetailData }
+
+export struct PacketRowData {
+    seq: int,
+    time: string,
+    incoming: bool,
+    header-id: int,
+    name: string,
+    tentative: bool,
+    confidence: int,
+    size: int,
+    blocked: bool,
+    edited: bool,
+    preview: string,
+    expression: string,
+    values: styled-text,
+    body: string,
+}
+
+export struct ExcludeItemData {
+    id: int,
+    kind: int,
+    label: string,
+    detail: string,
+}
+
+
+global Columns {
+    out property <length> direction: 14px;
+    out property <length> time: 86px;
+    out property <length> header: 40px;
+    out property <length> flag: 14px;
+    out property <length> name-min: 120px;
+    out property <length> name-max: 440px;
+}
+
+component PacketLine inherits Rectangle {
+    in property <PacketRowData> packet;
+    in property <bool> selected: false;
+    in property <int> view: 0;
+    in property <bool> wrap: true;
+    in property <length> name-width;
+    in property <bool> show-time: true;
+    callback clicked();
+    callback activated();
+    callback menu(Point);
+
+    property <float> strength: root.packet.blocked ? 0.45 : 1.0;
+    property <color> name-ink: root.packet.name == "" ? Palette.text-tertiary : root.packet.tentative ? Palette.text-secondary : Palette.text;
+    property <length> line: 16px;
+    property <bool> flowing: root.wrap && root.view != 1;
+    property <bool> flagged: root.packet.blocked || root.packet.edited;
+    property <string> title: root.packet.name == "" ? @tr("Unknown") : root.packet.name;
+    property <string> certainty: root.packet.tentative && root.packet.name != "" ? root.packet.confidence + " %  " : "";
+    property <color> faint: Palette.text-tertiary.transparentize(1.0 - root.strength);
+    property <color> title-ink: root.name-ink.transparentize(1.0 - root.strength);
+    property <string> plain: root.packet.body != "" || root.packet.expression != "" ? root.packet.body : root.packet.preview;
+
+    height: root.wrap ? max(Size.row, row.preferred-height) : Size.row;
+    background: root.selected ? Palette.select : touch.has-hover ? Palette.hover : transparent;
+
+    row := HorizontalLayout {
+        padding-left: Space.s3;
+        padding-right: Space.s3;
+        padding-top: (Size.row - root.line) / 2;
+        padding-bottom: (Size.row - root.line) / 2;
+        spacing: Space.s3;
+
+        Rectangle {
+            width: Columns.direction;
+            height: root.line;
+            Icon {
+                size: 12px;
+                y: (parent.height - self.height) / 2;
+                source: root.packet.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+                colorize: (root.packet.incoming ? Palette.incoming : Palette.outgoing).transparentize(1.0 - root.strength);
+            }
+        }
+        if root.show-time: VerticalLayout {
+            width: Columns.time;
+            padding-top: 2px;
+            Mono {
+                height: root.line - 2px;
+                vertical-alignment: top;
+                text: root.packet.time;
+                color: Palette.text-tertiary.transparentize(1.0 - root.strength);
+            }
+        }
+
+        if root.view == 1: VerticalLayout {
+            width: Columns.header;
+            padding-top: 2px;
+            Mono {
+                height: root.line - 2px;
+                vertical-alignment: top;
+                text: root.packet.header-id;
+                color: Palette.text-tertiary.transparentize(1.0 - root.strength);
+                horizontal-alignment: right;
+            }
+        }
+        if root.view == 1: HorizontalLayout {
+            width: root.name-width;
+            height: root.line;
+            spacing: 6px;
+            Text {
+                horizontal-stretch: 0;
+                min-width: 0px;
+                text: root.packet.name == "" ? @tr("Unknown") : root.packet.name;
+                font-family: Type.ui;
+                font-size: Type.body;
+                color: root.name-ink.transparentize(1.0 - root.strength);
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            if root.packet.tentative && root.packet.name != "": Text {
+                horizontal-stretch: 0;
+                text: root.packet.confidence + " %";
+                font-family: Type.ui;
+                font-size: Type.caption;
+                color: Palette.text-tertiary;
+                vertical-alignment: center;
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+        if root.view == 1: Rectangle {
+            width: Columns.flag;
+            height: root.line;
+            if root.packet.blocked || root.packet.edited: Icon {
+                size: 13px;
+                y: (parent.height - self.height) / 2;
+                source: root.packet.blocked ? @image-url("icons/prohibit.svg") : @image-url("icons/pencil-simple.svg");
+                colorize: root.packet.blocked ? Palette.text-secondary : Palette.edited;
+            }
+        }
+        if root.view == 1: VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            padding-top: 2px;
+            Mono {
+                text: root.packet.preview;
+                wrap: root.wrap ? TextWrap.char-wrap : TextWrap.no-wrap;
+                vertical-alignment: top;
+                color: Palette.text-secondary.transparentize(1.0 - root.strength);
+            }
+        }
+
+        if root.flowing: VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            padding-top: 1px;
+            padding-right: root.flagged ? Columns.flag + Space.s2 : 0px;
+
+            if root.view == 2: StyledText {
+                text: @markdown("<font color=\"\{root.title-ink}\">**\{root.title}**</font>  <font color=\"\{root.faint}\">\{root.certainty}#\{root.packet.header-id}</font>  \{root.packet.values}");
+                default-font-family: Type.mono;
+                default-font-size: Type.caption;
+                default-color: Palette.text-secondary.transparentize(1.0 - root.strength);
+                vertical-alignment: top;
+            }
+            if root.view == 0: StyledText {
+                text: @markdown("<font color=\"\{root.title-ink}\">**\{root.title}**</font>  <font color=\"\{root.faint}\">\{root.certainty}#\{root.packet.header-id}</font>  \{root.plain}");
+                default-font-family: Type.mono;
+                default-font-size: Type.caption;
+                default-color: Palette.text-secondary.transparentize(1.0 - root.strength);
+                vertical-alignment: top;
+            }
+        }
+
+        if root.view != 1 && !root.wrap: VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            spacing: 2px;
+
+            HorizontalLayout {
+                spacing: Space.s2;
+
+                HorizontalLayout {
+                    horizontal-stretch: 0;
+                    height: root.line;
+                    spacing: 6px;
+                    Text {
+                        max-width: 280px;
+                        text: root.packet.name == "" ? @tr("Unknown") : root.packet.name;
+                        font-family: Type.ui;
+                        font-size: Type.body;
+                        color: root.name-ink.transparentize(1.0 - root.strength);
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    if root.packet.tentative && root.packet.name != "": Text {
+                        text: root.packet.confidence + " %";
+                        font-family: Type.ui;
+                        font-size: Type.caption;
+                        color: Palette.text-tertiary;
+                        vertical-alignment: center;
+                    }
+                    VerticalLayout {
+                        padding-top: 2px;
+                        Mono {
+                            vertical-alignment: top;
+                            text: "#" + root.packet.header-id;
+                            color: Palette.text-tertiary.transparentize(1.0 - root.strength);
+                        }
+                    }
+                    if root.packet.blocked || root.packet.edited: Icon {
+                        size: 13px;
+                        y: (parent.height - self.height) / 2;
+                        source: root.packet.blocked ? @image-url("icons/prohibit.svg") : @image-url("icons/pencil-simple.svg");
+                        colorize: root.packet.blocked ? Palette.text-secondary : Palette.edited;
+                    }
+                }
+                if root.view == 2: VerticalLayout {
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    padding-top: 2px;
+                    StyledText {
+                        text: root.packet.values;
+                        default-font-family: Type.mono;
+                        default-font-size: Type.caption;
+                        default-color: Palette.text-secondary.transparentize(1.0 - root.strength);
+                        max-lines: root.wrap ? 0 : 1;
+                        vertical-alignment: top;
+                    }
+                }
+                if root.view == 0: VerticalLayout {
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    padding-top: 2px;
+                    Mono {
+                        text: root.packet.body != "" || root.packet.expression != "" ? root.packet.body : root.packet.preview;
+                        wrap: root.wrap ? TextWrap.char-wrap : TextWrap.no-wrap;
+                        vertical-alignment: top;
+                        color: Palette.text-secondary.transparentize(1.0 - root.strength);
+                    }
+                }
+            }
+        }
+    }
+
+    if root.flowing && root.flagged: Icon {
+        x: root.width - Space.s3 - Columns.flag;
+        y: (Size.row - self.height) / 2;
+        size: 13px;
+        source: root.packet.blocked ? @image-url("icons/prohibit.svg") : @image-url("icons/pencil-simple.svg");
+        colorize: root.packet.blocked ? Palette.text-secondary : Palette.edited;
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+        double-clicked => { root.activated(); }
+        pointer-event(event) => {
+            if event.button == PointerEventButton.right && event.kind == PointerEventKind.up {
+                root.menu({ x: self.mouse-x, y: self.mouse-y });
+            }
+        }
+    }
+}
+
+export component TrafficView inherits Rectangle {
+    in property <[PacketRowData]> rows;
+    in property <bool> connected: false;
+    in property <bool> waiting: false;
+    in property <PacketDetailData> detail;
+    in property <int> selected-seq: -1;
+    in property <[ExcludeItemData]> exclude-items;
+    in property <int> stored-count: 0;
+    in property <string> catalog-version;
+    in property <int> catalog-entries: 0;
+    in property <bool> catalog-loading: false;
+    in property <string> notice-text;
+    in property <int> notice-kind: 0;
+
+    in-out property <string> filter-query;
+    in-out property <int> filter-dir: 0;
+    in-out property <bool> filter-blocked: false;
+    in-out property <bool> filter-edited: false;
+    in-out property <bool> auto-scroll: true;
+    in-out property <int> inspector-tab: 0;
+    in-out property <int> packet-view: 0;
+    in-out property <bool> packet-wrap: true;
+    in-out property <bool> inspector-open: true;
+    in-out property <length> inspector-width: Size.inspector;
+
+    in-out property <int> inject-dir: 0;
+    in property <int> inject-auto-dir: -1;
+    in-out property <string> inject-expr;
+    in property <string> inject-validation;
+    in property <bool> inject-valid: true;
+    in-out property <string> inject-feedback;
+    in property <[HistoryItem]> inject-history;
+    in property <int> schedules-active: 0;
+    in-out property <string> sched-interval;
+
+    callback filter-changed();
+    callback select-packet(int);
+    callback close-inspector();
+    callback clear-log();
+    callback export-packets();
+    callback import-packets();
+    callback copy-detail(int);
+    callback inject-detail();
+    callback resend-detail();
+    callback hide-header(int);
+    callback add-exclude(int, string);
+    callback remove-exclude(int);
+    callback clear-excludes();
+    callback block-detail();
+    callback create-rule(string, int);
+    callback packet-view-changed(int);
+    callback packet-wrap-changed(bool);
+    callback validate-inject();
+    callback send-inject-to(int);
+    callback pick-history(int);
+    callback start-repeat(int);
+    callback dismiss-notice();
+    callback open-settings();
+    callback connect();
+
+    out property <bool> typing: search.has-focus || composer.editing;
+    in property <int> session;
+    in-out property <int> selected-index: -1;
+    property <length> name-width: 220px;
+    property <int> paused-at: 0;
+    property <int> exclude-kind: 0;
+    property <string> exclude-draft;
+    property <bool> filtering: root.filter-query != "" || root.filter-dir != 0 || root.filter-blocked || root.filter-edited || root.exclude-items.length > 0;
+    property <int> extra-filters: (root.filter-blocked ? 1 : 0) + (root.filter-edited ? 1 : 0) + root.exclude-items.length;
+    property <bool> catalog-missing: root.connected && root.catalog-entries == 0 && !root.catalog-loading && root.catalog-grace;
+    property <bool> compact: root.width < 900px;
+    property <length> menu-x;
+    property <length> menu-y;
+    property <PacketRowData> menu-row;
+    property <length> inspector-limit: max(Size.inspector-min, min(Size.inspector-max, root.width - 410px));
+    property <length> table-width: root.width - (root.inspector-open ? min(root.inspector-width, root.inspector-limit) + 1px : 0px);
+    property <bool> show-time: root.table-width >= 620px;
+    property <length> shown-name: max(Columns.name-min, min(root.name-width, root.table-width * 0.34));
+    property <bool> catalog-grace: false;
+    property <length> seen-height;
+    property <length> seen-y;
+
+    public function focus-search() {
+        search.focus-input();
+        search.select-all();
+    }
+
+    public function focus-composer() {
+        composer.focus-editor();
+    }
+
+    function select-at(index: int) {
+        if index < 0 || index >= root.rows.length {
+            return;
+        }
+        root.selected-index = index;
+        root.select-packet(root.rows[index].seq);
+        root.reveal(index);
+    }
+
+    function reveal(index: int) {
+        if index < 0 {
+            return;
+        }
+        list.ensure-row-visible(index, ScrollBehavior.instant);
+    }
+
+    function follow() {
+        list.content-y = min(0px, list.visible-height - list.content-height);
+    }
+
+    function compose-selected() {
+        if root.detail.visible {
+            root.inject-detail();
+            composer.focus-editor();
+        }
+    }
+
+    function reset-filters() {
+        root.filter-query = "";
+        root.filter-dir = 0;
+        root.filter-blocked = false;
+        root.filter-edited = false;
+        root.exclude-draft = "";
+        if root.exclude-items.length > 0 {
+            root.clear-excludes();
+        } else {
+            root.filter-changed();
+        }
+    }
+
+    function submit-exclude() {
+        if root.exclude-draft != "" {
+            root.add-exclude(root.exclude-kind, root.exclude-draft);
+            root.exclude-draft = "";
+        }
+    }
+
+    changed auto-scroll => {
+        if root.auto-scroll {
+            root.follow();
+        } else {
+            root.paused-at = root.rows.length;
+        }
+    }
+
+    changed connected => { root.catalog-grace = false; }
+    changed catalog-loading => {
+        if root.catalog-loading {
+            root.catalog-grace = false;
+        }
+    }
+
+    Timer {
+        interval: 8s;
+        running: root.connected && root.catalog-entries == 0 && !root.catalog-loading && !root.catalog-grace;
+        triggered => { root.catalog-grace = true; }
+    }
+
+    changed selected-seq => {
+        if root.selected-seq < 0 {
+            root.selected-index = -1;
+        }
+    }
+
+    background: Palette.content;
+
+    VerticalLayout {
+        Toolbar {
+            search := TextField {
+                min-width: Size.search-min;
+                preferred-width: Size.search;
+                max-width: 360px;
+                horizontal-stretch: 1;
+                text <=> root.filter-query;
+                placeholder: @tr("Filter by name, ID or content");
+                has-icon: true;
+                icon: @image-url("icons/magnifying-glass.svg");
+                clearable: true;
+                edited => { root.filter-changed(); }
+            }
+            Segmented {
+                options: [@tr("All"), @tr("Incoming"), @tr("Outgoing")];
+                segment-min: root.compact ? 0px : Size.segment;
+                current <=> root.filter-dir;
+                changed => { root.filter-changed(); }
+            }
+            Button {
+                kind: root.extra-filters > 0 ? ButtonKind.secondary : ButtonKind.ghost;
+                has-icon: true;
+                icon: @image-url("icons/funnel-simple.svg");
+                label: root.extra-filters > 0 ? "" + root.extra-filters : "";
+                hint: @tr("More filters");
+                clicked => { filter-menu.show(); }
+            }
+            IconButton {
+                icon: @image-url("icons/trash.svg");
+                hint: @tr("Clear list (Ctrl+L)");
+                enabled: root.rows.length > 0 || root.stored-count > 0;
+                clicked => { root.clear-log(); }
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+                min-width: 0px;
+            }
+            if !root.compact: Caption {
+                horizontal-stretch: 0;
+                text: root.filtering ? @tr("{} of {}", Format.count(root.rows.length), Format.count(root.stored-count)) : @tr("{n} packet" | "{n} packets" % root.rows.length);
+                color: Palette.text-tertiary;
+            }
+            IconButton {
+                icon: @image-url("icons/dots-three.svg");
+                hint: @tr("Import, export and display");
+                clicked => { more-menu.show(); }
+            }
+            IconButton {
+                icon: @image-url("icons/sidebar-simple-right.svg");
+                hint: root.inspector-open ? @tr("Hide inspector (Ctrl+I)") : @tr("Show inspector (Ctrl+I)");
+                hint-side: 0;
+                active: root.inspector-open;
+                clicked => { root.inspector-open = !root.inspector-open; }
+            }
+        }
+
+        if root.notice-text != "": HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: root.notice-kind;
+                text: root.notice-text;
+                closed => { root.dismiss-notice(); }
+            }
+        }
+        if root.catalog-missing: HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: 1;
+                closable: false;
+                text: @tr("No header catalog is loaded, so packet names are missing. Check the header service.");
+                action: @tr("Open settings");
+                acted => { root.open-settings(); }
+            }
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+
+            table := Rectangle {
+                horizontal-stretch: 1;
+                min-width: 320px;
+
+                VerticalLayout {
+                    TableHeader {
+                        Rectangle { width: Columns.direction; }
+                        if root.show-time: Heading { width: Columns.time; text: @tr("Time"); }
+                        if root.packet-view == 1: Heading { width: Columns.header; text: "ID"; horizontal-alignment: right; }
+                        if root.packet-view == 1: Heading { width: root.shown-name; text: @tr("Name"); }
+                        if root.packet-view == 1: Rectangle { width: Columns.flag; }
+                        Heading { horizontal-stretch: 1; min-width: 0px; text: root.packet-view == 1 ? @tr("Raw") : root.packet-view == 2 ? @tr("Values") : @tr("Expression"); }
+                    }
+
+                    list-keys := FocusScope {
+                        vertical-stretch: 1;
+                        key-pressed(event) => {
+                            if event.text == Key.DownArrow {
+                                root.select-at(root.selected-index < 0 ? 0 : root.selected-index + 1);
+                                return accept;
+                            }
+                            if event.text == Key.UpArrow {
+                                root.auto-scroll = false;
+                                root.select-at(root.selected-index < 0 ? root.rows.length - 1 : max(0, root.selected-index - 1));
+                                return accept;
+                            }
+                            if event.text == Key.Home {
+                                root.auto-scroll = false;
+                                root.select-at(0);
+                                return accept;
+                            }
+                            if event.text == Key.End {
+                                root.select-at(root.rows.length - 1);
+                                root.auto-scroll = true;
+                                return accept;
+                            }
+                            if event.text == " " {
+                                root.auto-scroll = !root.auto-scroll;
+                                return accept;
+                            }
+                            if event.text == "\n" {
+                                root.compose-selected();
+                                return accept;
+                            }
+                            if event.text == Key.Escape && root.selected-seq >= 0 {
+                                root.close-inspector();
+                                return accept;
+                            }
+                            if event.modifiers.control && event.text == "c" && root.selected-seq >= 0 {
+                                root.copy-detail(root.inspector-tab);
+                                Overlay.show-toast(@tr("Copied"));
+                                return accept;
+                            }
+                            reject
+                        }
+
+                        list := ListView {
+                            width: 100%;
+                            height: 100%;
+                            visible: root.rows.length > 0;
+
+                            changed content-height => {
+                                root.seen-height = self.content-height;
+                                if root.auto-scroll {
+                                    root.follow();
+                                }
+                            }
+                            changed content-y => {
+                                if self.content-y <= self.visible-height - self.content-height + 4px {
+                                    if !root.auto-scroll {
+                                        root.auto-scroll = true;
+                                    }
+                                } else if root.auto-scroll && self.content-height == root.seen-height && self.content-y > root.seen-y + 1px {
+                                    root.auto-scroll = false;
+                                }
+                                root.seen-y = self.content-y;
+                            }
+
+                            for row[index] in root.rows: PacketLine {
+                                packet: row;
+                                view: root.packet-view;
+                                wrap: root.packet-wrap;
+                                name-width: root.shown-name;
+                                show-time: root.show-time;
+                                selected: row.seq == root.selected-seq;
+                                clicked => {
+                                    list-keys.focus();
+                                    root.selected-index = index;
+                                    root.select-packet(row.seq);
+                                }
+                                activated => {
+                                    root.selected-index = index;
+                                    root.select-packet(row.seq);
+                                    root.compose-selected();
+                                }
+                                menu(point) => {
+                                    list-keys.focus();
+                                    root.selected-index = index;
+                                    root.select-packet(row.seq);
+                                    root.menu-row = row;
+                                    root.menu-x = self.absolute-position.x - root.absolute-position.x + point.x;
+                                    root.menu-y = self.absolute-position.y - root.absolute-position.y + point.y;
+                                    row-menu.show();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if root.packet-view == 1: grip-zone := Rectangle {
+                    x: Space.s3 + Columns.direction + Space.s3 + (root.show-time ? Columns.time + Space.s3 : 0px) + Columns.header + Space.s3 + root.shown-name + 2px;
+                    y: 0;
+                    width: 9px;
+                    height: 28px;
+
+                    property <length> start-width;
+                    property <length> start-x;
+
+                    if grip.has-hover || grip.pressed: Rectangle {
+                        x: 4px;
+                        y: 6px;
+                        width: 1px;
+                        height: 16px;
+                        background: Palette.focus;
+                    }
+
+                    grip := TouchArea {
+                        mouse-cursor: MouseCursor.col-resize;
+                        pointer-event(event) => {
+                            if event.kind == PointerEventKind.down {
+                                grip-zone.start-width = root.name-width;
+                                grip-zone.start-x = self.absolute-position.x + self.mouse-x;
+                            }
+                        }
+                        moved => {
+                            if self.pressed {
+                                root.name-width = max(Columns.name-min, min(Columns.name-max, grip-zone.start-width + (self.absolute-position.x + self.mouse-x - grip-zone.start-x)));
+                            }
+                        }
+                        double-clicked => { root.name-width = 220px; }
+                    }
+                }
+
+                if root.rows.length == 0: EmptyState {
+                    y: 28px;
+                    width: parent.width;
+                    height: parent.height - 28px;
+                    icon: root.filtering ? @image-url("icons/funnel-simple.svg") : @image-url("icons/pulse.svg");
+                    title: root.filtering ? @tr("No matching packets") :
+                        root.connected ? @tr("Waiting for traffic") :
+                        root.waiting ? @tr("Waiting for the client") : @tr("No packets yet");
+                    detail: root.filtering ? @tr("No packet matches the current filters.") :
+                        root.connected ? @tr("Packets appear as soon as the client sends or receives data.") :
+                        root.waiting ? @tr("As soon as the client connects to the hotel, its packets appear here live.") :
+                        @tr("Connect to a hotel on the left, or open a saved capture.");
+
+                    Rectangle {
+                        height: Size.control;
+                        width: empty-action.preferred-width;
+                        empty-action := HorizontalLayout {
+                            alignment: center;
+                            if root.filtering: Button {
+                                label: @tr("Reset filters");
+                                clicked => { root.reset-filters(); }
+                            }
+                            if !root.filtering && !root.connected && !root.waiting: Button {
+                                label: @tr("Open capture …");
+                                has-icon: true;
+                                icon: @image-url("icons/folder-open.svg");
+                                clicked => { root.import-packets(); }
+                            }
+                        }
+                    }
+                }
+
+                if !root.auto-scroll && root.rows.length > 0: jump := Rectangle {
+                    property <int> fresh: root.rows.length - root.paused-at;
+                    width: pill-row.preferred-width;
+                    height: 30px;
+                    x: (parent.width - self.width) / 2;
+                    y: parent.height - self.height - Space.s3;
+                    border-radius: 15px;
+                    background: pill.pressed ? Palette.solid-pressed : pill.has-hover ? Palette.solid-hover : Palette.solid;
+                    drop-shadow-blur: 16px;
+                    drop-shadow-offset-y: 4px;
+                    drop-shadow-color: Palette.shadow;
+
+                    pill-row := HorizontalLayout {
+                        padding-left: Space.s3;
+                        padding-right: Space.s3 + 2px;
+                        spacing: 6px;
+                        Icon {
+                            size: Size.icon-small;
+                            y: (parent.height - self.height) / 2;
+                            source: @image-url("icons/arrow-down.svg");
+                            colorize: Palette.on-solid;
+                        }
+                        Text {
+                            text: jump.fresh > 0 ? @tr("{n} new packet" | "{n} new packets" % jump.fresh) : @tr("Jump to latest");
+                            font-family: Type.ui;
+                            font-size: Type.caption;
+                            font-weight: Type.semibold;
+                            color: Palette.on-solid;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    pill := TouchArea {
+                        mouse-cursor: MouseCursor.pointer;
+                        clicked => { root.auto-scroll = true; }
+                    }
+                }
+            }
+
+            if root.inspector-open: Splitter {
+                size <=> root.inspector-width;
+                minimum: Size.inspector-min;
+                maximum: root.inspector-limit;
+            }
+
+            if root.inspector-open: Inspector {
+                width: min(root.inspector-width, root.inspector-limit);
+                detail: root.detail;
+                tab <=> root.inspector-tab;
+                copy(tab) => { root.copy-detail(tab); }
+                compose => { root.compose-selected(); }
+                resend => { root.resend-detail(); }
+                hide-header(id) => { root.hide-header(id); }
+                block => { root.block-detail(); }
+                create-rule => { root.create-rule(root.detail.header-id, root.detail.incoming ? 1 : 2); }
+            }
+        }
+
+        composer := Composer {
+            session: root.session;
+            connected: root.connected;
+            expression <=> root.inject-expr;
+            direction <=> root.inject-dir;
+            auto-dir: root.inject-auto-dir;
+            validation: root.inject-validation;
+            valid: root.inject-valid;
+            feedback <=> root.inject-feedback;
+            history: root.inject-history;
+            repeats-active: root.schedules-active;
+            interval <=> root.sched-interval;
+            validate => { root.validate-inject(); }
+            send(direction) => { root.send-inject-to(direction); }
+            pick-history(index) => { root.pick-history(index); }
+            start-repeat(direction) => { root.start-repeat(direction); }
+        }
+    }
+
+    filter-menu := PopupWindow {
+        x: min(search.width + Space.s3 + 220px, root.width - 380px - Space.s2);
+        y: Size.toolbar - Space.s1;
+        width: 380px;
+        close-policy: PopupClosePolicy.close-on-click-outside;
+
+        MenuSurface {
+            MenuHeading { text: @tr("Show only"); }
+            MenuItem {
+                label: @tr("Blocked packets");
+                checkable: true;
+                checked: root.filter-blocked;
+                clicked => {
+                    root.filter-blocked = !root.filter-blocked;
+                    root.filter-changed();
+                }
+            }
+            MenuItem {
+                label: @tr("Modified packets");
+                checkable: true;
+                checked: root.filter-edited;
+                clicked => {
+                    root.filter-edited = !root.filter-edited;
+                    root.filter-changed();
+                }
+            }
+            MenuSeparator { }
+            MenuHeading { text: @tr("Hide / exclude"); }
+            VerticalLayout {
+                padding-left: Space.s2;
+                padding-right: Space.s2;
+                padding-top: Space.s1;
+                padding-bottom: Space.s2;
+                spacing: Space.s2;
+
+                HorizontalLayout {
+                    spacing: 6px;
+                    Segmented {
+                        options: [@tr("Header"), @tr("Text")];
+                        current <=> root.exclude-kind;
+                    }
+                    TextField {
+                        horizontal-stretch: 1;
+                        mono: true;
+                        text <=> root.exclude-draft;
+                        placeholder: root.exclude-kind == 0 ? @tr("Header ID or name") : @tr("Text to hide");
+                        accepted => { root.submit-exclude(); }
+                    }
+                    IconButton {
+                        y: (parent.height - self.height) / 2;
+                        icon: @image-url("icons/plus.svg");
+                        hint: @tr("Add");
+                        enabled: root.exclude-draft != "";
+                        clicked => { root.submit-exclude(); }
+                    }
+                }
+
+                if root.exclude-items.length > 0: Rectangle {
+                    height: min(root.exclude-items.length * 30px, 210px);
+                    border-radius: Radius.control;
+                    background: Palette.content;
+                    border-width: 1px;
+                    border-color: Palette.line;
+                    clip: true;
+
+                    ListView {
+                        width: parent.width;
+                        height: parent.height;
+                        for item in root.exclude-items: Rectangle {
+                            height: 30px;
+                            background: ex-touch.has-hover ? Palette.hover : transparent;
+
+                            ex-touch := TouchArea { }
+
+                            HorizontalLayout {
+                                padding-left: Space.s2;
+                                padding-right: root.exclude-items.length > 7 ? Space.s4 : Space.s1;
+                                spacing: Space.s2;
+
+                                Rectangle {
+                                    width: 48px;
+                                    height: 18px;
+                                    y: (parent.height - self.height) / 2;
+                                    border-radius: Radius.small;
+                                    background: Palette.field;
+
+                                    Text {
+                                        text: item.kind == 0 ? @tr("Header") : @tr("Text");
+                                        font-family: Type.ui;
+                                        font-size: 10px;
+                                        font-weight: Type.medium;
+                                        color: Palette.text-tertiary;
+                                        horizontal-alignment: center;
+                                        vertical-alignment: center;
+                                    }
+                                }
+                                Mono {
+                                    horizontal-stretch: 1;
+                                    min-width: 0px;
+                                    text: item.label;
+                                    color: Palette.text;
+                                    font-size: Type.caption;
+                                }
+                                if item.detail != "": Mono {
+                                    horizontal-stretch: 0;
+                                    text: item.detail;
+                                    color: Palette.text-tertiary;
+                                    font-size: 11px;
+                                }
+                                IconButton {
+                                    y: (parent.height - self.height) / 2;
+                                    small: true;
+                                    icon: @image-url("icons/x.svg");
+                                    hint: @tr("Remove");
+                                    clicked => { root.remove-exclude(item.id); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if root.filtering: MenuSeparator { }
+            if root.filtering: HorizontalLayout {
+                padding-left: Space.s3;
+                padding-right: Space.s2;
+                padding-top: Space.s1;
+                padding-bottom: Space.s1;
+                spacing: Space.s2;
+
+                Caption {
+                    horizontal-stretch: 1;
+                    text: root.exclude-items.length > 0 ? @tr("{n} hidden" | "{n} hidden" % root.exclude-items.length) : "";
+                    color: Palette.text-tertiary;
+                }
+                Button {
+                    kind: ButtonKind.ghost;
+                    small: true;
+                    has-icon: true;
+                    icon: @image-url("icons/x-circle.svg");
+                    label: @tr("Reset filters");
+                    clicked => { root.reset-filters(); }
+                }
+            }
+        }
+    }
+
+    more-menu := PopupWindow {
+        x: root.width - Size.menu - Space.s3;
+        y: Size.toolbar - Space.s1;
+        width: Size.menu;
+
+        MenuSurface {
+            MenuItem {
+                label: @tr("Open capture …");
+                has-icon: true;
+                icon: @image-url("icons/folder-open.svg");
+                clicked => { root.import-packets(); }
+            }
+            MenuItem {
+                label: root.filtering ? @tr("Export visible packets …") : @tr("Export capture …");
+                has-icon: true;
+                icon: @image-url("icons/download-simple.svg");
+                enabled: root.rows.length > 0;
+                clicked => { root.export-packets(); }
+            }
+            MenuSeparator { }
+            MenuHeading { text: @tr("Content column"); }
+            MenuItem {
+                label: @tr("Values");
+                checkable: true;
+                checked: root.packet-view == 2;
+                clicked => {
+                    root.packet-view = 2;
+                    root.packet-view-changed(2);
+                }
+            }
+            MenuItem {
+                label: @tr("Expression");
+                checkable: true;
+                checked: root.packet-view == 0;
+                clicked => {
+                    root.packet-view = 0;
+                    root.packet-view-changed(0);
+                }
+            }
+            MenuItem {
+                label: @tr("Raw");
+                checkable: true;
+                checked: root.packet-view == 1;
+                clicked => {
+                    root.packet-view = 1;
+                    root.packet-view-changed(1);
+                }
+            }
+            MenuSeparator { }
+            MenuItem {
+                label: @tr("Wrap long packets");
+                checkable: true;
+                checked: root.packet-wrap;
+                clicked => {
+                    root.packet-wrap = !root.packet-wrap;
+                    root.packet-wrap-changed(root.packet-wrap);
+                }
+            }
+        }
+    }
+
+    row-menu := PopupWindow {
+        x: min(root.menu-x, root.width - 276px - Space.s2);
+        y: min(root.menu-y, root.height - 300px);
+        width: 276px;
+
+        MenuSurface {
+            MenuItem {
+                label: @tr("Copy expression");
+                has-icon: true;
+                icon: @image-url("icons/copy.svg");
+                clicked => {
+                    root.copy-detail(0);
+                    Overlay.show-toast(@tr("Expression copied"));
+                }
+            }
+            MenuItem {
+                label: @tr("Copy hex");
+                has-icon: true;
+                icon: @image-url("icons/copy-simple.svg");
+                clicked => {
+                    root.copy-detail(2);
+                    Overlay.show-toast(@tr("Hex copied"));
+                }
+            }
+            MenuSeparator { }
+            MenuItem {
+                label: @tr("Edit in composer");
+                has-icon: true;
+                icon: @image-url("icons/paper-plane-tilt.svg");
+                shortcut: @tr("Enter");
+                clicked => { root.compose-selected(); }
+            }
+            MenuItem {
+                label: @tr("Resend");
+                has-icon: true;
+                icon: @image-url("icons/arrow-clockwise.svg");
+                enabled: root.connected;
+                clicked => { root.resend-detail(); }
+            }
+            MenuSeparator { }
+            MenuItem {
+                label: @tr("Hide header {}", root.menu-row.header-id);
+                has-icon: true;
+                icon: @image-url("icons/eye-slash.svg");
+                clicked => { root.hide-header(root.menu-row.header-id); }
+            }
+            MenuItem {
+                label: @tr("Block header");
+                has-icon: true;
+                icon: @image-url("icons/prohibit.svg");
+                clicked => { root.block-detail(); }
+            }
+            MenuItem {
+                label: @tr("Create rule …");
+                has-icon: true;
+                icon: @image-url("icons/list-checks.svg");
+                clicked => { root.create-rule(root.menu-row.header-id, root.menu-row.incoming ? 1 : 2); }
+            }
+        }
+    }
+}

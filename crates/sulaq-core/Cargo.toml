@@ -1,0 +1,27 @@
+[package]
+name = "sulaq-core"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+debug-tools = [
+    "sulaq-packet/debug-tools",
+    "sulaq-headers/debug-tools",
+    "sulaq-transport/debug-tools",
+    "sulaq-extensions/debug-tools",
+]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sulaq-extensions = { workspace = true }
+sulaq-headers = { workspace = true }
+sulaq-packet = { workspace = true }
+sulaq-transport = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

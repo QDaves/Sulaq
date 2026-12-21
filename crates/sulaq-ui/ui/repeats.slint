@@ -1,0 +1,311 @@
+import { ListView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Format } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Editor, Segmented, Switch, Toolbar, ViewTitle, Body, Caption, Mono, Icon, EmptyState, InfoBar, Dialog, DialogActions, FormRow, HintArea } from "components.slint";
+
+export struct HistoryItem {
+    incoming: bool,
+    expression: string,
+}
+
+export struct ScheduleRowData {
+    id: int,
+    enabled: bool,
+    label: string,
+    incoming: bool,
+    interval-ms: int,
+    expression: string,
+    sent-count: int,
+    target: string,
+}
+
+export struct ExpressionCheck {
+    valid: bool,
+    message: string,
+    direction: int,
+}
+
+component RepeatRow inherits Rectangle {
+    in property <ScheduleRowData> item;
+    callback toggled(bool);
+    callback removed();
+
+    height: Size.list-row + 4px;
+    background: hover.has-hover ? Palette.hover : transparent;
+
+    hover := TouchArea { }
+
+    Rectangle {
+        x: Space.s4;
+        y: parent.height - 1px;
+        width: parent.width - Space.s4 * 2;
+        height: 1px;
+        background: Palette.line;
+    }
+
+    HorizontalLayout {
+        padding-left: Space.s4;
+        padding-right: Space.s3;
+        spacing: Space.s3;
+
+        Switch {
+            y: (parent.height - self.height) / 2;
+            on: root.item.enabled;
+            hint: root.item.enabled ? @tr("Pause") : @tr("Resume");
+            toggled(value) => { root.toggled(value); }
+        }
+        Icon {
+            size: 12px;
+            y: (parent.height - self.height) / 2;
+            source: root.item.incoming ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+            colorize: root.item.incoming ? Palette.incoming : Palette.outgoing;
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            alignment: center;
+            spacing: 2px;
+            Mono {
+                text: root.item.expression;
+                color: root.item.enabled ? Palette.text : Palette.text-secondary;
+            }
+            if root.item.label != "" || root.item.target != "": Caption {
+                text: root.item.target == "" ? root.item.label : root.item.label == "" ? root.item.target : root.item.target + " · " + root.item.label;
+                color: Palette.text-tertiary;
+            }
+        }
+        Caption {
+            horizontal-stretch: 0;
+            text: @tr("every {} ms", Format.count(root.item.interval-ms));
+        }
+        Caption {
+            horizontal-stretch: 0;
+            min-width: 96px;
+            text: @tr("{}× sent", Format.count(root.item.sent-count));
+            color: Palette.text-tertiary;
+            horizontal-alignment: right;
+        }
+        IconButton {
+            y: (parent.height - self.height) / 2;
+            icon: @image-url("icons/trash.svg");
+            hint: @tr("Stop and remove");
+            clicked => { root.removed(); }
+        }
+    }
+}
+
+export component RepeatsView inherits Rectangle {
+    in property <bool> connected: false;
+    in property <[ScheduleRowData]> schedules;
+    in property <int> active-count: 0;
+    in property <string> notice-text;
+    in property <int> notice-kind: 0;
+    callback new-schedule();
+    callback toggle-schedule(int, bool);
+    callback remove-schedule(int);
+    callback save-schedules();
+    callback load-schedules();
+    callback dismiss-notice();
+
+    background: Palette.content;
+
+    VerticalLayout {
+        Toolbar {
+            ViewTitle {
+                title: @tr("Repeats");
+                detail: root.schedules.length == 0 ? "" : @tr("{} of {} running", root.active-count, root.schedules.length);
+            }
+            Rectangle { horizontal-stretch: 1; }
+            Button {
+                kind: ButtonKind.ghost;
+                has-icon: true;
+                icon: @image-url("icons/folder-open.svg");
+                label: @tr("Load …");
+                clicked => { root.load-schedules(); }
+            }
+            Button {
+                kind: ButtonKind.ghost;
+                has-icon: true;
+                icon: @image-url("icons/download-simple.svg");
+                label: @tr("Save …");
+                enabled: root.schedules.length > 0;
+                clicked => { root.save-schedules(); }
+            }
+            Button {
+                kind: ButtonKind.primary;
+                has-icon: true;
+                icon: @image-url("icons/plus.svg");
+                label: @tr("New repeat");
+                clicked => { root.new-schedule(); }
+            }
+        }
+
+        if root.notice-text != "": HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: root.notice-kind;
+                text: root.notice-text;
+                closed => { root.dismiss-notice(); }
+            }
+        }
+        if !root.connected && root.active-count > 0: HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: 0;
+                closable: false;
+                text: @tr("Not connected. Running repeats only send while a session is active.");
+            }
+        }
+
+        if root.schedules.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: @image-url("icons/repeat.svg");
+            title: @tr("No repeats");
+            detail: @tr("A repeat sends a packet at a fixed interval. Start one here or from the composer below the packet list.");
+        }
+
+        if root.schedules.length > 0: ListView {
+            vertical-stretch: 1;
+            for item in root.schedules: RepeatRow {
+                item: item;
+                toggled(value) => { root.toggle-schedule(item.id, value); }
+                removed => { root.remove-schedule(item.id); }
+            }
+        }
+    }
+}
+
+export component ScheduleDialog inherits Dialog {
+    in property <bool> connected: false;
+    in-out property <string> draft-label;
+    in-out property <int> draft-dir: 0;
+    in-out property <string> draft-expr;
+    in-out property <string> draft-interval;
+    pure callback check-expression(string) -> ExpressionCheck;
+    callback start();
+
+    property <ExpressionCheck> check: root.check-expression(root.draft-expr);
+    property <bool> ready: root.draft-expr != "" && root.check.valid && root.draft-interval != "";
+
+    function submit() {
+        if root.ready {
+            root.draft-dir = root.check.direction >= 0 ? root.check.direction : root.draft-dir;
+            root.start();
+        }
+    }
+
+    title: @tr("New repeat");
+    detail: @tr("Sends the packet repeatedly until you stop or remove it.");
+    card-width: 560px;
+    focus-first: false;
+
+    VerticalLayout {
+        spacing: Space.s3;
+
+        FormRow {
+            label: @tr("Direction");
+            if root.check.direction < 0: Segmented {
+                options: [@tr("To server"), @tr("To client")];
+                current <=> root.draft-dir;
+            }
+            if root.check.direction >= 0: HorizontalLayout {
+                spacing: 6px;
+                Icon {
+                    size: 12px;
+                    y: (parent.height - self.height) / 2;
+                    source: root.check.direction == 1 ? @image-url("icons/arrow-down-left.svg") : @image-url("icons/arrow-up-right.svg");
+                    colorize: root.check.direction == 1 ? Palette.incoming : Palette.outgoing;
+                }
+                Body {
+                    text: root.check.direction == 1 ? @tr("To client") : @tr("To server");
+                }
+                Caption {
+                    text: @tr("from the expression");
+                    color: Palette.text-tertiary;
+                }
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+
+        FormRow {
+            label: @tr("Packet");
+            top: true;
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 6px;
+                expression := Editor {
+                    height: 96px;
+                    text <=> root.draft-expr;
+                    placeholder: "{out:Chat}{s:\"Hello\"}{i:0}{i:-1}";
+                    submitted => { root.submit(); }
+                }
+                if root.draft-expr != "": HorizontalLayout {
+                    spacing: 6px;
+                    Icon {
+                        size: Size.icon-small;
+                        y: (parent.height - self.height) / 2;
+                        source: root.check.valid ? @image-url("icons/check-circle.svg") : @image-url("icons/x-circle.svg");
+                        colorize: root.check.valid ? Palette.text-tertiary : Palette.danger;
+                    }
+                    Caption {
+                        horizontal-stretch: 1;
+                        text: root.check.message;
+                        color: root.check.valid ? Palette.text-secondary : Palette.danger;
+                    }
+                }
+            }
+        }
+
+        FormRow {
+            label: @tr("Interval");
+            TextField {
+                width: 140px;
+                mono: true;
+                text <=> root.draft-interval;
+                placeholder: "1000";
+                suffix: "ms";
+                accepted => { root.submit(); }
+            }
+            Caption {
+                horizontal-stretch: 1;
+                text: @tr("Add an offset with +, e.g. 1000+250.");
+                color: Palette.text-tertiary;
+            }
+        }
+
+        FormRow {
+            label: @tr("Name");
+            TextField {
+                horizontal-stretch: 1;
+                text <=> root.draft-label;
+                placeholder: @tr("Optional");
+                accepted => { root.submit(); }
+            }
+        }
+
+        if !root.connected: Caption {
+            text: @tr("Not connected. The repeat starts sending once a session is active.");
+            color: Palette.text-tertiary;
+            wrap: word-wrap;
+        }
+
+        DialogActions {
+            Button {
+                label: @tr("Cancel");
+                kind: ButtonKind.ghost;
+                clicked => { root.dismissed(); }
+            }
+            Button {
+                label: @tr("Start repeat");
+                kind: ButtonKind.primary;
+                enabled: root.ready;
+                clicked => { root.submit(); }
+            }
+        }
+    }
+
+    init => { expression.focus-input(); }
+}

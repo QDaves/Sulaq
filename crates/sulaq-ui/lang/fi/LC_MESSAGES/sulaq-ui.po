@@ -1,0 +1,1943 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sulaq-app\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/sulaq-ui/ui/components.slint:386
+msgctxt "TextField"
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: crates/sulaq-ui/ui/components.slint:1035
+msgctxt "InfoBar"
+msgid "Dismiss"
+msgstr "Sulje"
+
+#: crates/sulaq-ui/ui/components.slint:1336
+msgctxt "TitleBar"
+msgid "Language"
+msgstr "Kieli"
+
+#: crates/sulaq-ui/ui/components.slint:1343
+msgctxt "TitleBar"
+msgid "Dark"
+msgstr "Tumma"
+
+#: crates/sulaq-ui/ui/components.slint:1343
+msgctxt "TitleBar"
+msgid "Light"
+msgstr "Vaalea"
+
+#: crates/sulaq-ui/ui/components.slint:1353
+msgctxt "TitleBar"
+msgid "Keep on top"
+msgstr "Aina päällimmäisenä"
+
+#: crates/sulaq-ui/ui/components.slint:1362
+msgctxt "TitleBar"
+msgid "Minimize"
+msgstr "Pienennä"
+
+#: crates/sulaq-ui/ui/components.slint:1368
+msgctxt "TitleBar"
+msgid "Restore"
+msgstr "Palauta"
+
+#: crates/sulaq-ui/ui/components.slint:1368
+msgctxt "TitleBar"
+msgid "Maximize"
+msgstr "Suurenna"
+
+#: crates/sulaq-ui/ui/components.slint:1375
+msgctxt "TitleBar"
+msgid "Close"
+msgstr "Sulje"
+
+#: crates/sulaq-ui/ui/debug.slint:21
+msgctxt "DebugView"
+msgid "Only included in debug builds"
+msgstr "Vain debug-versioissa"
+
+#: crates/sulaq-ui/ui/debug.slint:26
+msgctxt "DebugView"
+msgid "Refresh"
+msgstr "Päivitä"
+
+#: crates/sulaq-ui/ui/debug.slint:44
+msgctxt "DebugView"
+msgid "Packet storage"
+msgstr "Pakettivarasto"
+
+#: crates/sulaq-ui/ui/debug.slint:46
+msgctxt "DebugView"
+msgid "Stored packets"
+msgstr "Tallennetut paketit"
+
+#: crates/sulaq-ui/ui/debug.slint:50
+msgctxt "DebugView"
+msgid "Ring capacity"
+msgstr "Renkaan kapasiteetti"
+
+#: crates/sulaq-ui/ui/debug.slint:54
+msgctxt "DebugView"
+msgid "Memory usage"
+msgstr "Muistinkäyttö"
+
+#: crates/sulaq-ui/ui/debug.slint:61
+msgctxt "DebugView"
+msgid "Load test"
+msgstr "Kuormitustesti"
+
+#: crates/sulaq-ui/ui/debug.slint:62
+msgctxt "DebugView"
+msgid "Adds synthetic packets to the log."
+msgstr "Lisää synteettisiä paketteja luetteloon."
+
+#: crates/sulaq-ui/ui/debug.slint:64
+msgctxt "DebugView"
+msgid "Count"
+msgstr "Määrä"
+
+#: crates/sulaq-ui/ui/debug.slint:73
+msgctxt "DebugView"
+msgid "Generate"
+msgstr "Luo"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "External"
+msgstr "Ulkoinen"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Connected"
+msgstr "Yhdistetty"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Starting …"
+msgstr "Käynnistyy …"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Running"
+msgstr "Käynnissä"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Stopped"
+msgstr "Pysäytetty"
+
+#: crates/sulaq-ui/ui/extensions.slint:118
+msgctxt "LogList"
+msgid "No log entries yet"
+msgstr "Ei vielä lokimerkintöjä"
+
+#: crates/sulaq-ui/ui/extensions.slint:119
+msgctxt "LogList"
+msgid "Output of the extension appears here."
+msgstr "Laajennuksen tuloste näkyy tässä."
+
+#: crates/sulaq-ui/ui/extensions.slint:223 crates/sulaq-ui/ui/extensions.slint:223 crates/sulaq-ui/ui/extensions.slint:223
+msgctxt "ExtensionsView"
+msgid "Installed"
+msgstr "Asennettu"
+
+#: crates/sulaq-ui/ui/extensions.slint:223
+msgctxt "ExtensionsView"
+msgid "Store"
+msgstr "Kauppa"
+
+#: crates/sulaq-ui/ui/extensions.slint:235
+msgctxt "ExtensionsView"
+msgid "{n} installed"
+msgid_plural "{n} installed"
+msgstr[0] "{n} asennettu"
+msgstr[1] "{n} asennettu"
+
+#: crates/sulaq-ui/ui/extensions.slint:242
+msgctxt "ExtensionsView"
+msgid "Install from file …"
+msgstr "Asenna tiedostosta …"
+
+#: crates/sulaq-ui/ui/extensions.slint:247
+msgctxt "ExtensionsView"
+msgid "More"
+msgstr "Lisää"
+
+#: crates/sulaq-ui/ui/extensions.slint:255
+msgctxt "ExtensionsView"
+msgid "Loading …"
+msgstr "Ladataan …"
+
+#: crates/sulaq-ui/ui/extensions.slint:255
+msgctxt "ExtensionsView"
+msgid "Reload store"
+msgstr "Lataa kauppa uudelleen"
+
+#: crates/sulaq-ui/ui/extensions.slint:268
+msgctxt "ExtensionsView"
+msgid "Search the store"
+msgstr "Hae kaupasta"
+
+#: crates/sulaq-ui/ui/extensions.slint:280
+msgctxt "ExtensionsView"
+msgid "Category"
+msgstr "Luokka"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Most popular"
+msgstr "Suosituimmat"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Recently updated"
+msgstr "Äskettäin päivitetyt"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/sulaq-ui/ui/extensions.slint:289
+msgctxt "ExtensionsView"
+msgid "Sort by"
+msgstr "Järjestä"
+
+#: crates/sulaq-ui/ui/extensions.slint:298
+msgctxt "ExtensionsView"
+msgid "Fits current client"
+msgstr "Sopii nykyiseen asiakkaaseen"
+
+#: crates/sulaq-ui/ui/extensions.slint:324
+msgctxt "ExtensionsView"
+msgid "Missing runtime: {}. Extensions that need it cannot start."
+msgstr "Ajoympäristö puuttuu: {}. Sitä tarvitsevat laajennukset eivät voi käynnistyä."
+
+#: crates/sulaq-ui/ui/extensions.slint:334
+msgctxt "ExtensionsView"
+msgid "The store is unreachable. Showing the last saved list."
+msgstr "Kauppaan ei saada yhteyttä. Näytetään viimeksi tallennettu luettelo."
+
+#: crates/sulaq-ui/ui/extensions.slint:335 crates/sulaq-ui/ui/extensions.slint:335
+msgctxt "ExtensionsView"
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+#: crates/sulaq-ui/ui/extensions.slint:351
+msgctxt "ExtensionsView"
+msgid "No extensions installed"
+msgstr "Ei asennettuja laajennuksia"
+
+#: crates/sulaq-ui/ui/extensions.slint:352
+msgctxt "ExtensionsView"
+msgid "Install extensions from the store or from a file. Running extensions connect on port {}."
+msgstr "Asenna laajennuksia kaupasta tai tiedostosta. Käynnissä olevat laajennukset yhdistävät porttiin {}."
+
+#: crates/sulaq-ui/ui/extensions.slint:411 crates/sulaq-ui/ui/extensions.slint:411
+msgctxt "ExtensionsView"
+msgid "Open window"
+msgstr "Avaa ikkuna"
+
+#: crates/sulaq-ui/ui/extensions.slint:417 crates/sulaq-ui/ui/extensions.slint:417
+msgctxt "ExtensionsView"
+msgid "Stop"
+msgstr "Pysäytä"
+
+#: crates/sulaq-ui/ui/extensions.slint:417 crates/sulaq-ui/ui/extensions.slint:417
+msgctxt "ExtensionsView"
+msgid "Start"
+msgstr "Käynnistä"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "Loading store …"
+msgstr "Ladataan kauppaa …"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "Store unreachable"
+msgstr "Kauppaan ei saada yhteyttä"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "No matching extensions"
+msgstr "Ei sopivia laajennuksia"
+
+#: crates/sulaq-ui/ui/extensions.slint:435
+msgctxt "ExtensionsView"
+msgid "Change the search or the filters."
+msgstr "Muuta hakua tai suodattimia."
+
+#: crates/sulaq-ui/ui/extensions.slint:467
+msgctxt "ExtensionsView"
+msgid "Outdated"
+msgstr "Vanhentunut"
+
+#: crates/sulaq-ui/ui/extensions.slint:501 crates/sulaq-ui/ui/extensions.slint:501
+msgctxt "ExtensionsView"
+msgid "Update"
+msgstr "Päivitä"
+
+#: crates/sulaq-ui/ui/extensions.slint:501 crates/sulaq-ui/ui/extensions.slint:501
+msgctxt "ExtensionsView"
+msgid "Install"
+msgstr "Asenna"
+
+#: crates/sulaq-ui/ui/extensions.slint:502 crates/sulaq-ui/ui/extensions.slint:502
+msgctxt "ExtensionsView"
+msgid "Updating …"
+msgstr "Päivitetään …"
+
+#: crates/sulaq-ui/ui/extensions.slint:502 crates/sulaq-ui/ui/extensions.slint:502
+msgctxt "ExtensionsView"
+msgid "Installing …"
+msgstr "Asennetaan …"
+
+#: crates/sulaq-ui/ui/extensions.slint:520 crates/sulaq-ui/ui/extensions.slint:520
+msgctxt "ExtensionsView"
+msgid "No extension selected"
+msgstr "Laajennusta ei ole valittu"
+
+#: crates/sulaq-ui/ui/extensions.slint:521
+msgctxt "ExtensionsView"
+msgid "Select an extension to see its details and log."
+msgstr "Valitse laajennus nähdäksesi sen tiedot ja lokin."
+
+#: crates/sulaq-ui/ui/extensions.slint:556
+msgctxt "ExtensionsView"
+msgid "Close"
+msgstr "Sulje"
+
+#: crates/sulaq-ui/ui/extensions.slint:605
+msgctxt "ExtensionsView"
+msgid "More actions"
+msgstr "Lisää toimintoja"
+
+#: crates/sulaq-ui/ui/extensions.slint:617
+msgctxt "ExtensionsView"
+msgid "Log"
+msgstr "Loki"
+
+#: crates/sulaq-ui/ui/extensions.slint:631
+msgctxt "ExtensionsView"
+msgid "Select an extension to see details, supported clients and links."
+msgstr "Valitse laajennus nähdäksesi tiedot, tuetut asiakkaat ja linkit."
+
+#: crates/sulaq-ui/ui/extensions.slint:676
+msgctxt "ExtensionsView"
+msgid "Framework"
+msgstr "Kehys"
+
+#: crates/sulaq-ui/ui/extensions.slint:677
+msgctxt "ExtensionsView"
+msgid "Clients"
+msgstr "Asiakkaat"
+
+#: crates/sulaq-ui/ui/extensions.slint:678
+msgctxt "ExtensionsView"
+msgid "Systems"
+msgstr "Järjestelmät"
+
+#: crates/sulaq-ui/ui/extensions.slint:679
+msgctxt "ExtensionsView"
+msgid "Categories"
+msgstr "Luokat"
+
+#: crates/sulaq-ui/ui/extensions.slint:680
+msgctxt "ExtensionsView"
+msgid "Updated"
+msgstr "Päivitetty"
+
+#: crates/sulaq-ui/ui/extensions.slint:681
+msgctxt "ExtensionsView"
+msgid "Rating"
+msgstr "Arvio"
+
+#: crates/sulaq-ui/ui/extensions.slint:694
+msgctxt "ExtensionsView"
+msgid "Marked as outdated in the store."
+msgstr "Merkitty kaupassa vanhentuneeksi."
+
+#: crates/sulaq-ui/ui/extensions.slint:694
+msgctxt "ExtensionsView"
+msgid "Marked as unstable in the store."
+msgstr "Merkitty kaupassa epävakaaksi."
+
+#: crates/sulaq-ui/ui/extensions.slint:705 crates/sulaq-ui/ui/extensions.slint:705
+msgctxt "ExtensionsView"
+msgid "Readme"
+msgstr "Lueminut"
+
+#: crates/sulaq-ui/ui/extensions.slint:712 crates/sulaq-ui/ui/extensions.slint:712
+msgctxt "ExtensionsView"
+msgid "Source code"
+msgstr "Lähdekoodi"
+
+#: crates/sulaq-ui/ui/extensions.slint:745
+msgctxt "ExtensionsView"
+msgid "Open Python shell"
+msgstr "Avaa Python-komentotulkki"
+
+#: crates/sulaq-ui/ui/extensions.slint:751
+msgctxt "ExtensionsView"
+msgid "Open extensions folder"
+msgstr "Avaa laajennuskansio"
+
+#: crates/sulaq-ui/ui/extensions.slint:766
+msgctxt "ExtensionsView"
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+#: crates/sulaq-ui/ui/extensions.slint:772
+msgctxt "ExtensionsView"
+msgid "Disconnect"
+msgstr "Katkaise"
+
+#: crates/sulaq-ui/ui/extensions.slint:790
+msgctxt "ExtensionsView"
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+#: crates/sulaq-ui/ui/extensions.slint:797
+msgctxt "ExtensionsView"
+msgid "Uninstall"
+msgstr "Poista"
+
+#: crates/sulaq-ui/ui/repeats.slint:53
+msgctxt "RepeatRow"
+msgid "Pause"
+msgstr "Keskeytä"
+
+#: crates/sulaq-ui/ui/repeats.slint:53
+msgctxt "RepeatRow"
+msgid "Resume"
+msgstr "Jatka"
+
+#: crates/sulaq-ui/ui/repeats.slint:78
+msgctxt "RepeatRow"
+msgid "every {} ms"
+msgstr "{} ms välein"
+
+#: crates/sulaq-ui/ui/repeats.slint:83
+msgctxt "RepeatRow"
+msgid "{}× sent"
+msgstr "{}× lähetetty"
+
+#: crates/sulaq-ui/ui/repeats.slint:90
+msgctxt "RepeatRow"
+msgid "Stop and remove"
+msgstr "Pysäytä ja poista"
+
+#: crates/sulaq-ui/ui/repeats.slint:114
+msgctxt "RepeatsView"
+msgid "Repeats"
+msgstr "Toistot"
+
+#: crates/sulaq-ui/ui/repeats.slint:115
+msgctxt "RepeatsView"
+msgid "{} of {} running"
+msgstr "{}/{} käynnissä"
+
+#: crates/sulaq-ui/ui/repeats.slint:122
+msgctxt "RepeatsView"
+msgid "Load …"
+msgstr "Lataa …"
+
+#: crates/sulaq-ui/ui/repeats.slint:129
+msgctxt "RepeatsView"
+msgid "Save …"
+msgstr "Tallenna …"
+
+#: crates/sulaq-ui/ui/repeats.slint:137
+msgctxt "RepeatsView"
+msgid "New repeat"
+msgstr "Uusi toisto"
+
+#: crates/sulaq-ui/ui/repeats.slint:159
+msgctxt "RepeatsView"
+msgid "Not connected. Running repeats only send while a session is active."
+msgstr "Ei yhteyttä. Käynnissä olevat toistot lähettävät vain aktiivisen istunnon aikana."
+
+#: crates/sulaq-ui/ui/repeats.slint:166
+msgctxt "RepeatsView"
+msgid "No repeats"
+msgstr "Ei toistoja"
+
+#: crates/sulaq-ui/ui/repeats.slint:167
+msgctxt "RepeatsView"
+msgid "A repeat sends a packet at a fixed interval. Start one here or from the composer below the packet list."
+msgstr "Toisto lähettää paketin tasaisin väliajoin. Aloita se täältä tai pakettiluettelon alla olevalta syöttöriviltä."
+
+#: crates/sulaq-ui/ui/repeats.slint:200
+msgctxt "ScheduleDialog"
+msgid "New repeat"
+msgstr "Uusi toisto"
+
+#: crates/sulaq-ui/ui/repeats.slint:201
+msgctxt "ScheduleDialog"
+msgid "Sends the packet repeatedly until you stop or remove it."
+msgstr "Lähettää paketin toistuvasti, kunnes pysäytät tai poistat sen."
+
+#: crates/sulaq-ui/ui/repeats.slint:209
+msgctxt "ScheduleDialog"
+msgid "Direction"
+msgstr "Suunta"
+
+#: crates/sulaq-ui/ui/repeats.slint:211 crates/sulaq-ui/ui/repeats.slint:223
+msgctxt "ScheduleDialog"
+msgid "To server"
+msgstr "Palvelimelle"
+
+#: crates/sulaq-ui/ui/repeats.slint:211 crates/sulaq-ui/ui/repeats.slint:223
+msgctxt "ScheduleDialog"
+msgid "To client"
+msgstr "Asiakkaalle"
+
+#: crates/sulaq-ui/ui/repeats.slint:226
+msgctxt "ScheduleDialog"
+msgid "from the expression"
+msgstr "lausekkeesta"
+
+#: crates/sulaq-ui/ui/repeats.slint:234
+msgctxt "ScheduleDialog"
+msgid "Packet"
+msgstr "Paketti"
+
+#: crates/sulaq-ui/ui/repeats.slint:263
+msgctxt "ScheduleDialog"
+msgid "Interval"
+msgstr "Väli"
+
+#: crates/sulaq-ui/ui/repeats.slint:274
+msgctxt "ScheduleDialog"
+msgid "Add an offset with +, e.g. 1000+250."
+msgstr "Lisää viive merkillä +, esim. 1000+250."
+
+#: crates/sulaq-ui/ui/repeats.slint:280
+msgctxt "ScheduleDialog"
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/sulaq-ui/ui/repeats.slint:284
+msgctxt "ScheduleDialog"
+msgid "Optional"
+msgstr "Valinnainen"
+
+#: crates/sulaq-ui/ui/repeats.slint:290
+msgctxt "ScheduleDialog"
+msgid "Not connected. The repeat starts sending once a session is active."
+msgstr "Ei yhteyttä. Toisto alkaa lähettää, kun istunto on aktiivinen."
+
+#: crates/sulaq-ui/ui/repeats.slint:297
+msgctxt "ScheduleDialog"
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/sulaq-ui/ui/repeats.slint:302
+msgctxt "ScheduleDialog"
+msgid "Start repeat"
+msgstr "Aloita toisto"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block incoming packets"
+msgstr "Estä saapuvat paketit"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block outgoing packets"
+msgstr "Estä lähtevät paketit"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block packets in both directions"
+msgstr "Estä paketit molempiin suuntiin"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify incoming packets"
+msgstr "Muokkaa saapuvia paketteja"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify outgoing packets"
+msgstr "Muokkaa lähteviä paketteja"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify packets in both directions"
+msgstr "Muokkaa paketteja molempiin suuntiin"
+
+#: crates/sulaq-ui/ui/rules.slint:26
+msgctxt "RuleText"
+msgid "any header"
+msgstr "kaikki otsakkeet"
+
+#: crates/sulaq-ui/ui/rules.slint:61
+msgctxt "RuleRow"
+msgid "Turn rule off"
+msgstr "Poista sääntö käytöstä"
+
+#: crates/sulaq-ui/ui/rules.slint:61
+msgctxt "RuleRow"
+msgid "Turn rule on"
+msgstr "Ota sääntö käyttöön"
+
+#: crates/sulaq-ui/ui/rules.slint:112
+msgctxt "RuleRow"
+msgid "{n} hit"
+msgid_plural "{n} hits"
+msgstr[0] "{n} osuma"
+msgstr[1] "{n} osumaa"
+
+#: crates/sulaq-ui/ui/rules.slint:119
+msgctxt "RuleRow"
+msgid "Delete rule"
+msgstr "Poista sääntö"
+
+#: crates/sulaq-ui/ui/rules.slint:140
+msgctxt "RulesView"
+msgid "Rules"
+msgstr "Säännöt"
+
+#: crates/sulaq-ui/ui/rules.slint:141
+msgctxt "RulesView"
+msgid "{} of {} active"
+msgstr "{}/{} käytössä"
+
+#: crates/sulaq-ui/ui/rules.slint:148
+msgctxt "RulesView"
+msgid "New rule"
+msgstr "Uusi sääntö"
+
+#: crates/sulaq-ui/ui/rules.slint:167
+msgctxt "RulesView"
+msgid "No rules"
+msgstr "Ei sääntöjä"
+
+#: crates/sulaq-ui/ui/rules.slint:168
+msgctxt "RulesView"
+msgid "Rules block or modify matching packets before they reach the client or the server. You can also create one from any packet with a right click."
+msgstr "Säännöt estävät tai muokkaavat vastaavia paketteja ennen kuin ne saavuttavat asiakkaan tai palvelimen. Voit myös luoda säännön napsauttamalla pakettia hiiren kakkospainikkeella."
+
+#: crates/sulaq-ui/ui/rules.slint:197
+msgctxt "RuleDialog"
+msgid "Enter the text to find."
+msgstr "Anna etsittävä teksti."
+
+#: crates/sulaq-ui/ui/rules.slint:198
+msgctxt "RuleDialog"
+msgid "Both values must be whole numbers."
+msgstr "Molempien arvojen on oltava kokonaislukuja."
+
+#: crates/sulaq-ui/ui/rules.slint:208
+msgctxt "RuleDialog"
+msgid "New rule"
+msgstr "Uusi sääntö"
+
+#: crates/sulaq-ui/ui/rules.slint:209
+msgctxt "RuleDialog"
+msgid "Applies to every matching packet while the rule is on."
+msgstr "Koskee jokaista vastaavaa pakettia, kun sääntö on päällä."
+
+#: crates/sulaq-ui/ui/rules.slint:217
+msgctxt "RuleDialog"
+msgid "Direction"
+msgstr "Suunta"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Both"
+msgstr "Molemmat"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Incoming"
+msgstr "Saapuvat"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Outgoing"
+msgstr "Lähtevät"
+
+#: crates/sulaq-ui/ui/rules.slint:226
+msgctxt "RuleDialog"
+msgid "Header"
+msgstr "Otsake"
+
+#: crates/sulaq-ui/ui/rules.slint:234
+msgctxt "RuleDialog"
+msgid "ID or name, * for any header"
+msgstr "Tunnus tai nimi, * kaikille otsakkeille"
+
+#: crates/sulaq-ui/ui/rules.slint:238
+msgctxt "RuleDialog"
+msgid "Matches every packet in the chosen direction."
+msgstr "Vastaa jokaista pakettia valitussa suunnassa."
+
+#: crates/sulaq-ui/ui/rules.slint:239
+msgctxt "RuleDialog"
+msgid "Not in the current catalog. The rule still matches this exact ID or name."
+msgstr "Ei nykyisessä luettelossa. Sääntö koskee silti juuri tätä tunnusta tai nimeä."
+
+#: crates/sulaq-ui/ui/rules.slint:247
+msgctxt "RuleDialog"
+msgid "Action"
+msgstr "Toiminto"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Block"
+msgstr "Estä"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Replace text"
+msgstr "Korvaa teksti"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Replace number"
+msgstr "Korvaa luku"
+
+#: crates/sulaq-ui/ui/rules.slint:256
+msgctxt "RuleDialog"
+msgid "Replace"
+msgstr "Korvaa"
+
+#: crates/sulaq-ui/ui/rules.slint:261
+msgctxt "RuleDialog"
+msgid "Find text"
+msgstr "Etsittävä teksti"
+
+#: crates/sulaq-ui/ui/rules.slint:261
+msgctxt "RuleDialog"
+msgid "Find number"
+msgstr "Etsittävä luku"
+
+#: crates/sulaq-ui/ui/rules.slint:274
+msgctxt "RuleDialog"
+msgid "Replace with"
+msgstr "Korvaa tällä"
+
+#: crates/sulaq-ui/ui/rules.slint:281
+msgctxt "RuleDialog"
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/sulaq-ui/ui/rules.slint:285
+msgctxt "RuleDialog"
+msgid "Optional"
+msgstr "Valinnainen"
+
+#: crates/sulaq-ui/ui/rules.slint:326
+msgctxt "RuleDialog"
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/sulaq-ui/ui/rules.slint:331
+msgctxt "RuleDialog"
+msgid "Create rule"
+msgstr "Luo sääntö"
+
+#: crates/sulaq-ui/ui/settings.slint:110 crates/sulaq-ui/ui/settings.slint:317
+msgctxt "SettingsView"
+msgid "Settings"
+msgstr "Asetukset"
+
+#: crates/sulaq-ui/ui/settings.slint:118
+msgctxt "SettingsView"
+msgid "General"
+msgstr "Yleiset"
+
+#: crates/sulaq-ui/ui/settings.slint:120
+msgctxt "SettingsView"
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "System"
+msgstr "Järjestelmä"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "Light"
+msgstr "Vaalea"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "Dark"
+msgstr "Tumma"
+
+#: crates/sulaq-ui/ui/settings.slint:129
+msgctxt "SettingsView"
+msgid "Look for new versions"
+msgstr "Etsi uusia versioita"
+
+#: crates/sulaq-ui/ui/settings.slint:130
+msgctxt "SettingsView"
+msgid "Asks GitHub for the newest release when Sulaq starts and a few times a day."
+msgstr "Kysyy GitHubilta uusinta versiota, kun Sulaq käynnistyy, ja muutaman kerran päivässä."
+
+#: crates/sulaq-ui/ui/settings.slint:140
+msgctxt "SettingsView"
+msgid "Connection"
+msgstr "Yhteys"
+
+#: crates/sulaq-ui/ui/settings.slint:141
+msgctxt "SettingsView"
+msgid "Disconnect to change these settings."
+msgstr "Katkaise yhteys muuttaaksesi näitä asetuksia."
+
+#: crates/sulaq-ui/ui/settings.slint:143
+msgctxt "SettingsView"
+msgid "Interception"
+msgstr "Sieppaus"
+
+#: crates/sulaq-ui/ui/settings.slint:144
+msgctxt "SettingsView"
+msgid "The hosts file needs admin rights, the proxy works without."
+msgstr "Hosts-tiedosto vaatii järjestelmänvalvojan oikeudet, välityspalvelin toimii ilman."
+
+#: crates/sulaq-ui/ui/settings.slint:147
+msgctxt "SettingsView"
+msgid "Hosts file"
+msgstr "Hosts-tiedosto"
+
+#: crates/sulaq-ui/ui/settings.slint:147
+msgctxt "SettingsView"
+msgid "Proxy"
+msgstr "Välityspalvelin"
+
+#: crates/sulaq-ui/ui/settings.slint:154
+msgctxt "SettingsView"
+msgid "PAC address"
+msgstr "PAC-osoite"
+
+#: crates/sulaq-ui/ui/settings.slint:155
+msgctxt "SettingsView"
+msgid "Registered as system proxy while connected. Only needed for manual setups."
+msgstr "Rekisteröidään järjestelmän välityspalvelimeksi yhteyden ajaksi. Tarvitaan vain manuaalisiin asetuksiin."
+
+#: crates/sulaq-ui/ui/settings.slint:163
+msgctxt "SettingsView"
+msgid "Copy"
+msgstr "Kopioi"
+
+#: crates/sulaq-ui/ui/settings.slint:171
+msgctxt "SettingsView"
+msgid "Certificate"
+msgstr "Varmenne"
+
+#: crates/sulaq-ui/ui/settings.slint:173
+msgctxt "SettingsView"
+msgid "Root certificate"
+msgstr "Juurivarmenne"
+
+#: crates/sulaq-ui/ui/settings.slint:174
+msgctxt "SettingsView"
+msgid "Needed to read the encrypted HTML5 client. Sulaq asks before installing it."
+msgstr "Tarvitaan salatun HTML5-asiakkaan lukemiseen. Sulaq kysyy ennen asennusta."
+
+#: crates/sulaq-ui/ui/settings.slint:178
+msgctxt "SettingsView"
+msgid "Installed"
+msgstr "Asennettu"
+
+#: crates/sulaq-ui/ui/settings.slint:178
+msgctxt "SettingsView"
+msgid "Not installed"
+msgstr "Ei asennettu"
+
+#: crates/sulaq-ui/ui/settings.slint:182
+msgctxt "SettingsView"
+msgid "Remove"
+msgstr "Poista"
+
+#: crates/sulaq-ui/ui/settings.slint:189
+msgctxt "SettingsView"
+msgid "Install"
+msgstr "Asenna"
+
+#: crates/sulaq-ui/ui/settings.slint:198
+msgctxt "SettingsView"
+msgid "Upstream proxy"
+msgstr "Ylävirran välityspalvelin"
+
+#: crates/sulaq-ui/ui/settings.slint:200
+msgctxt "SettingsView"
+msgid "Route through SOCKS5"
+msgstr "Reititä SOCKS5:n kautta"
+
+#: crates/sulaq-ui/ui/settings.slint:201
+msgctxt "SettingsView"
+msgid "Sends the hotel connection through another proxy."
+msgstr "Ohjaa hotelliyhteyden toisen välityspalvelimen kautta."
+
+#: crates/sulaq-ui/ui/settings.slint:209
+msgctxt "SettingsView"
+msgid "Server"
+msgstr "Palvelin"
+
+#: crates/sulaq-ui/ui/settings.slint:226
+msgctxt "SettingsView"
+msgid "Sign-in"
+msgstr "Kirjautuminen"
+
+#: crates/sulaq-ui/ui/settings.slint:227
+msgctxt "SettingsView"
+msgid "Optional"
+msgstr "Valinnainen"
+
+#: crates/sulaq-ui/ui/settings.slint:232
+msgctxt "SettingsView"
+msgid "User name"
+msgstr "Käyttäjänimi"
+
+#: crates/sulaq-ui/ui/settings.slint:239
+msgctxt "SettingsView"
+msgid "Password"
+msgstr "Salasana"
+
+#: crates/sulaq-ui/ui/settings.slint:246
+msgctxt "SettingsView"
+msgid "Header service"
+msgstr "Otsakepalvelu"
+
+#: crates/sulaq-ui/ui/settings.slint:247
+msgctxt "SettingsView"
+msgid "Provides the names and structures of the packets."
+msgstr "Tarjoaa pakettien nimet ja rakenteet."
+
+#: crates/sulaq-ui/ui/settings.slint:249
+msgctxt "SettingsView"
+msgid "Address"
+msgstr "Osoite"
+
+#: crates/sulaq-ui/ui/settings.slint:259
+msgctxt "SettingsView"
+msgid "Save"
+msgstr "Tallenna"
+
+#: crates/sulaq-ui/ui/settings.slint:264
+msgctxt "SettingsView"
+msgid "Catalog"
+msgstr "Luettelo"
+
+#: crates/sulaq-ui/ui/settings.slint:268
+msgctxt "SettingsView"
+msgid "No catalog loaded"
+msgstr "Luetteloa ei ladattu"
+
+#: crates/sulaq-ui/ui/settings.slint:269
+msgctxt "SettingsView"
+msgid "Build {} · {} names · verified · {} confirmed live"
+msgstr "Build {} · {} nimeä · varmistettu · {} vahvistettu"
+
+#: crates/sulaq-ui/ui/settings.slint:270
+msgctxt "SettingsView"
+msgid "Build {} · {} names · provisional · {} confirmed live"
+msgstr "Build {} · {} nimeä · alustava · {} vahvistettu"
+
+#: crates/sulaq-ui/ui/settings.slint:278
+msgctxt "SettingsView"
+msgid "Extensions"
+msgstr "Laajennukset"
+
+#: crates/sulaq-ui/ui/settings.slint:280
+msgctxt "SettingsView"
+msgid "Port"
+msgstr "Portti"
+
+#: crates/sulaq-ui/ui/settings.slint:281
+msgctxt "SettingsView"
+msgid "Extensions connect to Sulaq on this port."
+msgstr "Laajennukset yhdistävät Sulaqiin tämän portin kautta."
+
+#: crates/sulaq-ui/ui/settings.slint:288
+msgctxt "SettingsView"
+msgid "Developer mode"
+msgstr "Kehittäjätila"
+
+#: crates/sulaq-ui/ui/settings.slint:289
+msgctxt "SettingsView"
+msgid "Extensions may also send packets that are not known to be safe."
+msgstr "Laajennukset voivat lähettää myös paketteja, joita ei tiedetä turvallisiksi."
+
+#: crates/sulaq-ui/ui/settings.slint:299
+msgctxt "SettingsView"
+msgid "Client"
+msgstr "Asiakas"
+
+#: crates/sulaq-ui/ui/settings.slint:301
+msgctxt "SettingsView"
+msgid "Always admin"
+msgstr "Aina ylläpitäjä"
+
+#: crates/sulaq-ui/ui/settings.slint:302
+msgctxt "SettingsView"
+msgid "Shows staff tools in your own client only."
+msgstr "Näyttää henkilökunnan työkalut vain omassa asiakkaassasi."
+
+#: crates/sulaq-ui/ui/settings.slint:312
+msgctxt "SettingsView"
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+#: crates/sulaq-ui/ui/settings.slint:316
+msgctxt "SettingsView"
+msgid "Packets, Rules, Repeats, Extensions, Tools"
+msgstr "Paketit, säännöt, toistot, laajennukset, työkalut"
+
+#: crates/sulaq-ui/ui/settings.slint:316
+msgctxt "SettingsView"
+msgid "Ctrl+1 … 5"
+msgstr "Ctrl+1 … 5"
+
+#: crates/sulaq-ui/ui/settings.slint:317
+msgctxt "SettingsView"
+msgid "Ctrl+,"
+msgstr "Ctrl+,"
+
+#: crates/sulaq-ui/ui/settings.slint:318
+msgctxt "SettingsView"
+msgid "Filter packets"
+msgstr "Suodata paketit"
+
+#: crates/sulaq-ui/ui/settings.slint:318
+msgctxt "SettingsView"
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+#: crates/sulaq-ui/ui/settings.slint:319
+msgctxt "SettingsView"
+msgid "Write a packet"
+msgstr "Kirjoita paketti"
+
+#: crates/sulaq-ui/ui/settings.slint:319
+msgctxt "SettingsView"
+msgid "Ctrl+E"
+msgstr "Ctrl+E"
+
+#: crates/sulaq-ui/ui/settings.slint:320
+msgctxt "SettingsView"
+msgid "Send, new line"
+msgstr "Lähetä, uusi rivi"
+
+#: crates/sulaq-ui/ui/settings.slint:320
+msgctxt "SettingsView"
+msgid "Enter, Shift+Enter"
+msgstr "Enter, Vaihto+Enter"
+
+#: crates/sulaq-ui/ui/settings.slint:321
+msgctxt "SettingsView"
+msgid "Previous packets in the composer"
+msgstr "Aiemmat paketit syöttörivillä"
+
+#: crates/sulaq-ui/ui/settings.slint:322
+msgctxt "SettingsView"
+msgid "Move through the packet list"
+msgstr "Liiku pakettiluettelossa"
+
+#: crates/sulaq-ui/ui/settings.slint:323
+msgctxt "SettingsView"
+msgid "Pause or resume the live view"
+msgstr "Keskeytä tai jatka reaaliaikanäkymää"
+
+#: crates/sulaq-ui/ui/settings.slint:323
+msgctxt "SettingsView"
+msgid "Space"
+msgstr "Välilyönti"
+
+#: crates/sulaq-ui/ui/settings.slint:324
+msgctxt "SettingsView"
+msgid "Edit the selected packet"
+msgstr "Muokkaa valittua pakettia"
+
+#: crates/sulaq-ui/ui/settings.slint:324
+msgctxt "SettingsView"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/sulaq-ui/ui/settings.slint:325
+msgctxt "SettingsView"
+msgid "Show or hide the inspector"
+msgstr "Näytä tai piilota tarkastelija"
+
+#: crates/sulaq-ui/ui/settings.slint:325
+msgctxt "SettingsView"
+msgid "Ctrl+I"
+msgstr "Ctrl+I"
+
+#: crates/sulaq-ui/ui/settings.slint:326
+msgctxt "SettingsView"
+msgid "Clear the packet list"
+msgstr "Tyhjennä pakettiluettelo"
+
+#: crates/sulaq-ui/ui/settings.slint:326
+msgctxt "SettingsView"
+msgid "Ctrl+L"
+msgstr "Ctrl+L"
+
+#: crates/sulaq-ui/ui/settings.slint:327
+msgctxt "SettingsView"
+msgid "Collapse the sidebar"
+msgstr "Pienennä sivupalkki"
+
+#: crates/sulaq-ui/ui/settings.slint:327
+msgctxt "SettingsView"
+msgid "Ctrl+B"
+msgstr "Ctrl+B"
+
+#: crates/sulaq-ui/ui/shell.slint:122
+msgctxt "SessionItem"
+msgid "Close session"
+msgstr "Sulje istunto"
+
+#: crates/sulaq-ui/ui/shell.slint:163
+msgctxt "ConnectionBlock"
+msgid "Open the hotel in your browser."
+msgstr "Avaa hotelli selaimessa."
+
+#: crates/sulaq-ui/ui/shell.slint:197
+msgctxt "ConnectionBlock"
+msgid "Connected to {}. Click to disconnect."
+msgstr "Yhdistetty: {}. Katkaise napsauttamalla."
+
+#: crates/sulaq-ui/ui/shell.slint:198
+msgctxt "ConnectionBlock"
+msgid "Waiting for the client. Click to cancel."
+msgstr "Odotetaan asiakasta. Peruuta napsauttamalla."
+
+#: crates/sulaq-ui/ui/shell.slint:199
+msgctxt "ConnectionBlock"
+msgid "Connection failed: {}"
+msgstr "Yhteys epäonnistui: {}"
+
+#: crates/sulaq-ui/ui/shell.slint:199 crates/sulaq-ui/ui/shell.slint:360
+msgctxt "ConnectionBlock"
+msgid "Connect"
+msgstr "Yhdistä"
+
+#: crates/sulaq-ui/ui/shell.slint:224
+msgctxt "ConnectionBlock"
+msgid "Client"
+msgstr "Asiakas"
+
+#: crates/sulaq-ui/ui/shell.slint:234
+msgctxt "ConnectionBlock"
+msgid "Hotel"
+msgstr "Hotelli"
+
+#: crates/sulaq-ui/ui/shell.slint:267
+msgctxt "ConnectionBlock"
+msgid "Waiting"
+msgstr "Odotetaan"
+
+#: crates/sulaq-ui/ui/shell.slint:308
+msgctxt "ConnectionBlock"
+msgid "Connected"
+msgstr "Yhdistetty"
+
+#: crates/sulaq-ui/ui/shell.slint:330
+msgctxt "ConnectionBlock"
+msgid "Failed"
+msgstr "Epäonnistui"
+
+#: crates/sulaq-ui/ui/shell.slint:367
+msgctxt "ConnectionBlock"
+msgid "Change client or hotel"
+msgstr "Vaihda asiakasta tai hotellia"
+
+#: crates/sulaq-ui/ui/shell.slint:377
+msgctxt "ConnectionBlock"
+msgid "Try again"
+msgstr "Uudelleen"
+
+#: crates/sulaq-ui/ui/shell.slint:384
+msgctxt "ConnectionBlock"
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/sulaq-ui/ui/shell.slint:390
+msgctxt "ConnectionBlock"
+msgid "Disconnect"
+msgstr "Katkaise"
+
+#: crates/sulaq-ui/ui/shell.slint:475
+msgctxt "SulaqShell"
+msgid "Session {}"
+msgstr "Istunto {}"
+
+#: crates/sulaq-ui/ui/shell.slint:744
+msgctxt "SulaqShell"
+msgid "Sessions"
+msgstr "Istunnot"
+
+#: crates/sulaq-ui/ui/shell.slint:757 crates/sulaq-ui/ui/shell.slint:780 crates/sulaq-ui/ui/shell.slint:757 crates/sulaq-ui/ui/shell.slint:780
+msgctxt "SulaqShell"
+msgid "{n} more session"
+msgid_plural "{n} more sessions"
+msgstr[0] "{n} muu istunto"
+msgstr[1] "{n} muuta istuntoa"
+
+#: crates/sulaq-ui/ui/shell.slint:765
+msgctxt "SulaqShell"
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] "{n} lisää"
+msgstr[1] "{n} lisää"
+
+#: crates/sulaq-ui/ui/shell.slint:791 crates/sulaq-ui/ui/shell.slint:837
+msgctxt "SulaqShell"
+msgid "{} · Session {}"
+msgstr "{} · Istunto {}"
+
+#: crates/sulaq-ui/ui/shell.slint:806 crates/sulaq-ui/ui/shell.slint:850
+msgctxt "SulaqShell"
+msgid "New session (Ctrl+T)"
+msgstr "Uusi istunto (Ctrl+T)"
+
+#: crates/sulaq-ui/ui/shell.slint:814
+msgctxt "SulaqShell"
+msgid "Port {}"
+msgstr "Portti {}"
+
+#: crates/sulaq-ui/ui/shell.slint:849
+msgctxt "SulaqShell"
+msgid "New session"
+msgstr "Uusi istunto"
+
+#: crates/sulaq-ui/ui/shell.slint:880
+msgctxt "SulaqShell"
+msgid "Packets"
+msgstr "Paketit"
+
+#: crates/sulaq-ui/ui/shell.slint:881
+msgctxt "SulaqShell"
+msgid "Packets (Ctrl+1)"
+msgstr "Paketit (Ctrl+1)"
+
+#: crates/sulaq-ui/ui/shell.slint:888
+msgctxt "SulaqShell"
+msgid "Rules"
+msgstr "Säännöt"
+
+#: crates/sulaq-ui/ui/shell.slint:889
+msgctxt "SulaqShell"
+msgid "Rules (Ctrl+2)"
+msgstr "Säännöt (Ctrl+2)"
+
+#: crates/sulaq-ui/ui/shell.slint:897
+msgctxt "SulaqShell"
+msgid "Repeats"
+msgstr "Toistot"
+
+#: crates/sulaq-ui/ui/shell.slint:898
+msgctxt "SulaqShell"
+msgid "Repeats (Ctrl+3)"
+msgstr "Toistot (Ctrl+3)"
+
+#: crates/sulaq-ui/ui/shell.slint:909
+msgctxt "SulaqShell"
+msgid "Extensions"
+msgstr "Laajennukset"
+
+#: crates/sulaq-ui/ui/shell.slint:910
+msgctxt "SulaqShell"
+msgid "Extensions (Ctrl+4)"
+msgstr "Laajennukset (Ctrl+4)"
+
+#: crates/sulaq-ui/ui/shell.slint:918
+msgctxt "SulaqShell"
+msgid "Tools"
+msgstr "Työkalut"
+
+#: crates/sulaq-ui/ui/shell.slint:919
+msgctxt "SulaqShell"
+msgid "Tools (Ctrl+5)"
+msgstr "Työkalut (Ctrl+5)"
+
+#: crates/sulaq-ui/ui/shell.slint:935
+msgctxt "SulaqShell"
+msgid "Update {}"
+msgstr "Päivitys {}"
+
+#: crates/sulaq-ui/ui/shell.slint:936
+msgctxt "SulaqShell"
+msgid "Sulaq {} is available. Opens the download page."
+msgstr "Sulaq {} on saatavilla. Avaa lataussivun."
+
+#: crates/sulaq-ui/ui/shell.slint:944 crates/sulaq-ui/ui/shell.slint:961
+msgctxt "SulaqShell"
+msgid "Settings"
+msgstr "Asetukset"
+
+#: crates/sulaq-ui/ui/shell.slint:954
+msgctxt "SulaqShell"
+msgid "Collapse sidebar (Ctrl+B)"
+msgstr "Pienennä sivupalkki (Ctrl+B)"
+
+#: crates/sulaq-ui/ui/shell.slint:962
+msgctxt "SulaqShell"
+msgid "Settings (Ctrl+,)"
+msgstr "Asetukset (Ctrl+,)"
+
+#: crates/sulaq-ui/ui/shell.slint:969
+msgctxt "SulaqShell"
+msgid "Expand sidebar (Ctrl+B)"
+msgstr "Laajenna sivupalkki (Ctrl+B)"
+
+#: crates/sulaq-ui/ui/shell.slint:1224
+msgctxt "SulaqShell"
+msgid "Certificate required"
+msgstr "Varmenne tarvitaan"
+
+#: crates/sulaq-ui/ui/shell.slint:1225
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq installs a local root certificate in your user certificate store. Windows asks you to confirm it once."
+msgstr "HTML5-asiakas käyttää salattua yhteyttä. Sen lukemiseksi Sulaq asentaa paikallisen juurivarmenteen käyttäjän varmennesäilöön. Windows pyytää vahvistusta kerran."
+
+#: crates/sulaq-ui/ui/shell.slint:1226
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to your login keychain. macOS asks for your password once."
+msgstr "HTML5-asiakas käyttää salattua yhteyttä. Sen lukemiseksi Sulaq lisää paikallisen juurivarmenteen kirjautumisavainnippuusi. macOS kysyy salasanaasi kerran."
+
+#: crates/sulaq-ui/ui/shell.slint:1227
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to the certificate stores of your browsers. Restart the browser afterwards."
+msgstr "HTML5-asiakas käyttää salattua yhteyttä. Sen lukemiseksi Sulaq lisää paikallisen juurivarmenteen selaintesi varmennesäilöihin. Käynnistä selain sen jälkeen uudelleen."
+
+#: crates/sulaq-ui/ui/shell.slint:1233
+msgctxt "SulaqShell"
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/sulaq-ui/ui/shell.slint:1238
+msgctxt "SulaqShell"
+msgid "Install and connect"
+msgstr "Asenna ja yhdistä"
+
+#: crates/sulaq-ui/ui/shell.slint:1246
+msgctxt "SulaqShell"
+msgid "Disconnect and close {}?"
+msgstr "Katkaistaanko yhteys ja suljetaanko {}?"
+
+#: crates/sulaq-ui/ui/shell.slint:1246
+msgctxt "SulaqShell"
+msgid "Close {}?"
+msgstr "Suljetaanko {}?"
+
+#: crates/sulaq-ui/ui/shell.slint:1247
+msgctxt "SulaqShell"
+msgid "The game connection of this session ends, its extensions stop and its repeats are removed."
+msgstr "Tämän istunnon peliyhteys katkeaa, sen laajennukset pysähtyvät ja toistot poistetaan."
+
+#: crates/sulaq-ui/ui/shell.slint:1247
+msgctxt "SulaqShell"
+msgid "The extensions of this session stop and its repeats are removed."
+msgstr "Tämän istunnon laajennukset pysähtyvät ja toistot poistetaan."
+
+#: crates/sulaq-ui/ui/shell.slint:1251
+msgctxt "SulaqShell"
+msgid "Keep open"
+msgstr "Jätä auki"
+
+#: crates/sulaq-ui/ui/shell.slint:1256
+msgctxt "SulaqShell"
+msgid "Disconnect and close"
+msgstr "Katkaise ja sulje"
+
+#: crates/sulaq-ui/ui/shell.slint:1256
+msgctxt "SulaqShell"
+msgid "Close session"
+msgstr "Sulje istunto"
+
+#: crates/sulaq-ui/ui/tools.slint:116 crates/sulaq-ui/ui/tools.slint:176
+msgctxt "ToolsView"
+msgid "No catalog loaded"
+msgstr "Luetteloa ei ladattu"
+
+#: crates/sulaq-ui/ui/tools.slint:117
+msgctxt "ToolsView"
+msgid "Build {} · {} names · verified"
+msgstr "Build {} · {} nimeä · varmistettu"
+
+#: crates/sulaq-ui/ui/tools.slint:118
+msgctxt "ToolsView"
+msgid "Build {} · {} names · provisional"
+msgstr "Build {} · {} nimeä · alustava"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Headers"
+msgstr "Otsakkeet"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Convert"
+msgstr "Muunna"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Notes"
+msgstr "Muistiinpanot"
+
+#: crates/sulaq-ui/ui/tools.slint:134
+msgctxt "ToolsView"
+msgid "Saved automatically"
+msgstr "Tallennetaan automaattisesti"
+
+#: crates/sulaq-ui/ui/tools.slint:152
+msgctxt "ToolsView"
+msgid "Search by name, ID or structure"
+msgstr "Hae nimen, tunnuksen tai rakenteen mukaan"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "All"
+msgstr "Kaikki"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "Incoming"
+msgstr "Saapuvat"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "Outgoing"
+msgstr "Lähtevät"
+
+#: crates/sulaq-ui/ui/tools.slint:169
+msgctxt "ToolsView"
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/sulaq-ui/ui/tools.slint:170
+msgctxt "ToolsView"
+msgid "Structure"
+msgstr "Rakenne"
+
+#: crates/sulaq-ui/ui/tools.slint:176
+msgctxt "ToolsView"
+msgid "No headers found"
+msgstr "Otsakkeita ei löytynyt"
+
+#: crates/sulaq-ui/ui/tools.slint:177
+msgctxt "ToolsView"
+msgid "Nothing in the catalog matches this search."
+msgstr "Mikään luettelossa ei vastaa tätä hakua."
+
+#: crates/sulaq-ui/ui/tools.slint:177
+msgctxt "ToolsView"
+msgid "No catalog is loaded yet. Connect to a hotel or check the header service in the settings."
+msgstr "Luetteloa ei ole vielä ladattu. Yhdistä hotelliin tai tarkista otsakepalvelu asetuksista."
+
+#: crates/sulaq-ui/ui/tools.slint:187
+msgctxt "ToolsView"
+msgid "Double-click to use in the composer"
+msgstr "Kaksoisnapsauta käyttääksesi syöttörivillä"
+
+#: crates/sulaq-ui/ui/tools.slint:241
+msgctxt "ToolsView"
+msgid "Packet and expression"
+msgstr "Paketti ja lauseke"
+
+#: crates/sulaq-ui/ui/tools.slint:242
+msgctxt "ToolsView"
+msgid "Paste a logged packet or an expression. The other side updates while you type."
+msgstr "Liitä lokattu paketti tai lauseke. Toinen puoli päivittyy kirjoittaessa."
+
+#: crates/sulaq-ui/ui/tools.slint:251
+msgctxt "ToolsView"
+msgid "Packet"
+msgstr "Paketti"
+
+#: crates/sulaq-ui/ui/tools.slint:270
+msgctxt "ToolsView"
+msgid "Expression"
+msgstr "Lauseke"
+
+#: crates/sulaq-ui/ui/tools.slint:282
+msgctxt "ToolsView"
+msgid "Numbers"
+msgstr "Luvut"
+
+#: crates/sulaq-ui/ui/tools.slint:283
+msgctxt "ToolsView"
+msgid "Each field converts while you type."
+msgstr "Jokainen kenttä muuntuu kirjoittaessa."
+
+#: crates/sulaq-ui/ui/tools.slint:286
+msgctxt "ToolsView"
+msgid "Integer"
+msgstr "Kokonaisluku"
+
+#: crates/sulaq-ui/ui/tools.slint:295
+msgctxt "ToolsView"
+msgid "Short"
+msgstr "Short"
+
+#: crates/sulaq-ui/ui/tools.slint:318
+msgctxt "ToolsView"
+msgid "Notes, e.g. header IDs, test accounts or ideas."
+msgstr "Muistiinpanot, esim. otsaketunnukset, testitilit tai ideat."
+
+#: crates/sulaq-ui/ui/traffic.slint:61 crates/sulaq-ui/ui/traffic.slint:116 crates/sulaq-ui/ui/traffic.slint:61 crates/sulaq-ui/ui/traffic.slint:116
+msgctxt "PacketLine"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: crates/sulaq-ui/ui/traffic.slint:278
+msgctxt "Inspector"
+msgid "No structure known for this packet."
+msgstr "Tälle paketille ei tunneta rakennetta."
+
+#: crates/sulaq-ui/ui/traffic.slint:281
+msgctxt "Inspector"
+msgid "No expression for this packet."
+msgstr "Tälle paketille ei ole lauseketta."
+
+#: crates/sulaq-ui/ui/traffic.slint:296
+msgctxt "Inspector"
+msgid "No packet selected"
+msgstr "Pakettia ei ole valittu"
+
+#: crates/sulaq-ui/ui/traffic.slint:297
+msgctxt "Inspector"
+msgid "Select a packet to see its expression, structure and bytes. Use ↑ and ↓ to move through the list."
+msgstr "Valitse paketti nähdäksesi sen lausekkeen, rakenteen ja tavut. Liiku luettelossa näppäimillä ↑ ja ↓."
+
+#: crates/sulaq-ui/ui/traffic.slint:320
+msgctxt "Inspector"
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: crates/sulaq-ui/ui/traffic.slint:325
+msgctxt "Inspector"
+msgid "Copied"
+msgstr "Kopioitu"
+
+#: crates/sulaq-ui/ui/traffic.slint:325
+msgctxt "Inspector"
+msgid "Copy view"
+msgstr "Kopioi näkymä"
+
+#: crates/sulaq-ui/ui/traffic.slint:333
+msgctxt "Inspector"
+msgid "Edit in composer (Enter)"
+msgstr "Muokkaa syöttörivillä (Enter)"
+
+#: crates/sulaq-ui/ui/traffic.slint:338
+msgctxt "Inspector"
+msgid "More actions"
+msgstr "Lisää toimintoja"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "To client"
+msgstr "Asiakkaalle"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "To server"
+msgstr "Palvelimelle"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "{n} byte"
+msgid_plural "{n} bytes"
+msgstr[0] "{n} tavu"
+msgstr[1] "{n} tavua"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Expression"
+msgstr "Lauseke"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Structure"
+msgstr "Rakenne"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Raw"
+msgstr "Raaka"
+
+#: crates/sulaq-ui/ui/traffic.slint:390
+msgctxt "Inspector"
+msgid "Resend"
+msgstr "Lähetä uudelleen"
+
+#: crates/sulaq-ui/ui/traffic.slint:397
+msgctxt "Inspector"
+msgid "Hide header"
+msgstr "Piilota otsake"
+
+#: crates/sulaq-ui/ui/traffic.slint:403
+msgctxt "Inspector"
+msgid "Block header"
+msgstr "Estä otsake"
+
+#: crates/sulaq-ui/ui/traffic.slint:409
+msgctxt "Inspector"
+msgid "Create rule …"
+msgstr "Luo sääntö …"
+
+#: crates/sulaq-ui/ui/traffic.slint:445
+msgctxt "Composer"
+msgid "Not connected"
+msgstr "Ei yhteyttä"
+
+#: crates/sulaq-ui/ui/traffic.slint:489 crates/sulaq-ui/ui/traffic.slint:509
+msgctxt "Composer"
+msgid "To server"
+msgstr "Palvelimelle"
+
+#: crates/sulaq-ui/ui/traffic.slint:489 crates/sulaq-ui/ui/traffic.slint:509
+msgctxt "Composer"
+msgid "To client"
+msgstr "Asiakkaalle"
+
+#: crates/sulaq-ui/ui/traffic.slint:514
+msgctxt "Composer"
+msgid "Direction comes from the expression"
+msgstr "Suunta tulee lausekkeesta"
+
+#: crates/sulaq-ui/ui/traffic.slint:527
+msgctxt "Composer"
+msgid "Send a packet, e.g. {}"
+msgstr "Lähetä paketti, esim. {}"
+
+#: crates/sulaq-ui/ui/traffic.slint:596
+msgctxt "Composer"
+msgid "History (↑)"
+msgstr "Historia (↑)"
+
+#: crates/sulaq-ui/ui/traffic.slint:603
+msgctxt "Composer"
+msgid "Repeat … ({} running)"
+msgstr "Toista … ({} käynnissä)"
+
+#: crates/sulaq-ui/ui/traffic.slint:603
+msgctxt "Composer"
+msgid "Repeat …"
+msgstr "Toista …"
+
+#: crates/sulaq-ui/ui/traffic.slint:611
+msgctxt "Composer"
+msgid "Send"
+msgstr "Lähetä"
+
+#: crates/sulaq-ui/ui/traffic.slint:613
+msgctxt "Composer"
+msgid "Connect first to send packets."
+msgstr "Yhdistä ensin lähettääksesi paketteja."
+
+#: crates/sulaq-ui/ui/traffic.slint:613
+msgctxt "Composer"
+msgid "Send (Enter). Shift+Enter adds a line."
+msgstr "Lähetä (Enter). Vaihto+Enter lisää rivin."
+
+#: crates/sulaq-ui/ui/traffic.slint:628
+msgctxt "Composer"
+msgid "Sent recently"
+msgstr "Viimeksi lähetetyt"
+
+#: crates/sulaq-ui/ui/traffic.slint:683
+msgctxt "Composer"
+msgid "Repeat this packet"
+msgstr "Toista tämä paketti"
+
+#: crates/sulaq-ui/ui/traffic.slint:690
+msgctxt "Composer"
+msgid "Every"
+msgstr "Joka"
+
+#: crates/sulaq-ui/ui/traffic.slint:709
+msgctxt "Composer"
+msgid "Add an offset with +, e.g. 1000+250."
+msgstr "Lisää viive merkillä +, esim. 1000+250."
+
+#: crates/sulaq-ui/ui/traffic.slint:717
+msgctxt "Composer"
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: crates/sulaq-ui/ui/traffic.slint:722
+msgctxt "Composer"
+msgid "Start"
+msgstr "Käynnistä"
+
+#: crates/sulaq-ui/ui/traffic.slint:900
+msgctxt "TrafficView"
+msgid "Filter by name, ID or content"
+msgstr "Suodata nimen, tunnuksen tai sisällön mukaan"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "All"
+msgstr "Kaikki"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "Incoming"
+msgstr "Saapuvat"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "Outgoing"
+msgstr "Lähtevät"
+
+#: crates/sulaq-ui/ui/traffic.slint:917
+msgctxt "TrafficView"
+msgid "More filters"
+msgstr "Lisää suodattimia"
+
+#: crates/sulaq-ui/ui/traffic.slint:926
+msgctxt "TrafficView"
+msgid "{} of {}"
+msgstr "{}/{}"
+
+#: crates/sulaq-ui/ui/traffic.slint:926
+msgctxt "TrafficView"
+msgid "{n} packet"
+msgid_plural "{n} packets"
+msgstr[0] "{n} paketti"
+msgstr[1] "{n} pakettia"
+
+#: crates/sulaq-ui/ui/traffic.slint:931
+msgctxt "TrafficView"
+msgid "Pause live view (Space)"
+msgstr "Keskeytä reaaliaikanäkymä (Välilyönti)"
+
+#: crates/sulaq-ui/ui/traffic.slint:931
+msgctxt "TrafficView"
+msgid "Resume live view (Space)"
+msgstr "Jatka reaaliaikanäkymää (Välilyönti)"
+
+#: crates/sulaq-ui/ui/traffic.slint:937
+msgctxt "TrafficView"
+msgid "Clear list (Ctrl+L)"
+msgstr "Tyhjennä luettelo (Ctrl+L)"
+
+#: crates/sulaq-ui/ui/traffic.slint:943
+msgctxt "TrafficView"
+msgid "Import, export and display"
+msgstr "Tuonti, vienti ja näkymä"
+
+#: crates/sulaq-ui/ui/traffic.slint:948
+msgctxt "TrafficView"
+msgid "Hide inspector (Ctrl+I)"
+msgstr "Piilota tarkastelija (Ctrl+I)"
+
+#: crates/sulaq-ui/ui/traffic.slint:948
+msgctxt "TrafficView"
+msgid "Show inspector (Ctrl+I)"
+msgstr "Näytä tarkastelija (Ctrl+I)"
+
+#: crates/sulaq-ui/ui/traffic.slint:972
+msgctxt "TrafficView"
+msgid "No header catalog is loaded, so packet names are missing. Check the header service."
+msgstr "Otsakeluetteloa ei ole ladattu, joten pakettien nimet puuttuvat. Tarkista otsakepalvelu."
+
+#: crates/sulaq-ui/ui/traffic.slint:973
+msgctxt "TrafficView"
+msgid "Open settings"
+msgstr "Avaa asetukset"
+
+#: crates/sulaq-ui/ui/traffic.slint:988
+msgctxt "TrafficView"
+msgid "Time"
+msgstr "Aika"
+
+#: crates/sulaq-ui/ui/traffic.slint:990
+msgctxt "TrafficView"
+msgid "Name"
+msgstr "Nimi"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1309
+msgctxt "TrafficView"
+msgid "Raw"
+msgstr "Raaka"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1291
+msgctxt "TrafficView"
+msgid "Values"
+msgstr "Arvot"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1300
+msgctxt "TrafficView"
+msgid "Expression"
+msgstr "Lauseke"
+
+#: crates/sulaq-ui/ui/traffic.slint:1031
+msgctxt "TrafficView"
+msgid "Copied"
+msgstr "Kopioitu"
+
+#: crates/sulaq-ui/ui/traffic.slint:1129
+msgctxt "TrafficView"
+msgid "No matching packets"
+msgstr "Ei vastaavia paketteja"
+
+#: crates/sulaq-ui/ui/traffic.slint:1130
+msgctxt "TrafficView"
+msgid "Waiting for traffic"
+msgstr "Odotetaan liikennettä"
+
+#: crates/sulaq-ui/ui/traffic.slint:1131
+msgctxt "TrafficView"
+msgid "Waiting for the client"
+msgstr "Odotetaan asiakasta"
+
+#: crates/sulaq-ui/ui/traffic.slint:1131
+msgctxt "TrafficView"
+msgid "No packets yet"
+msgstr "Ei vielä paketteja"
+
+#: crates/sulaq-ui/ui/traffic.slint:1132
+msgctxt "TrafficView"
+msgid "No packet matches the current filters."
+msgstr "Mikään paketti ei vastaa nykyisiä suodattimia."
+
+#: crates/sulaq-ui/ui/traffic.slint:1133
+msgctxt "TrafficView"
+msgid "Packets appear as soon as the client sends or receives data."
+msgstr "Paketit näkyvät heti, kun asiakas lähettää tai vastaanottaa dataa."
+
+#: crates/sulaq-ui/ui/traffic.slint:1134
+msgctxt "TrafficView"
+msgid "As soon as the client connects to the hotel, its packets appear here live."
+msgstr "Kun asiakas yhdistää hotelliin, sen paketit näkyvät tässä reaaliajassa."
+
+#: crates/sulaq-ui/ui/traffic.slint:1135
+msgctxt "TrafficView"
+msgid "Connect to a hotel on the left, or open a saved capture."
+msgstr "Yhdistä hotelliin vasemmalla tai avaa tallennettu tallenne."
+
+#: crates/sulaq-ui/ui/traffic.slint:1138 crates/sulaq-ui/ui/traffic.slint:1261
+msgctxt "TrafficView"
+msgid "Reset filters"
+msgstr "Nollaa suodattimet"
+
+#: crates/sulaq-ui/ui/traffic.slint:1142 crates/sulaq-ui/ui/traffic.slint:1276
+msgctxt "TrafficView"
+msgid "Open capture …"
+msgstr "Avaa tallenne …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1172
+msgctxt "TrafficView"
+msgid "{n} new packet"
+msgid_plural "{n} new packets"
+msgstr[0] "{n} uusi paketti"
+msgstr[1] "{n} uutta pakettia"
+
+#: crates/sulaq-ui/ui/traffic.slint:1172
+msgctxt "TrafficView"
+msgid "Jump to latest"
+msgstr "Siirry uusimpiin"
+
+#: crates/sulaq-ui/ui/traffic.slint:1232
+msgctxt "TrafficView"
+msgid "Show only"
+msgstr "Näytä vain"
+
+#: crates/sulaq-ui/ui/traffic.slint:1234
+msgctxt "TrafficView"
+msgid "Blocked packets"
+msgstr "Estetyt paketit"
+
+#: crates/sulaq-ui/ui/traffic.slint:1243
+msgctxt "TrafficView"
+msgid "Modified packets"
+msgstr "Muokatut paketit"
+
+#: crates/sulaq-ui/ui/traffic.slint:1252
+msgctxt "TrafficView"
+msgid "Hidden headers"
+msgstr "Piilotetut otsakkeet"
+
+#: crates/sulaq-ui/ui/traffic.slint:1254
+msgctxt "TrafficView"
+msgid "Show header {}"
+msgstr "Näytä otsake {}"
+
+#: crates/sulaq-ui/ui/traffic.slint:1282
+msgctxt "TrafficView"
+msgid "Export visible packets …"
+msgstr "Vie näkyvät paketit …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1282
+msgctxt "TrafficView"
+msgid "Export capture …"
+msgstr "Vie tallenne …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1289
+msgctxt "TrafficView"
+msgid "Content column"
+msgstr "Sisältösarake"
+
+#: crates/sulaq-ui/ui/traffic.slint:1319
+msgctxt "TrafficView"
+msgid "Wrap long packets"
+msgstr "Rivitä pitkät paketit"
+
+#: crates/sulaq-ui/ui/traffic.slint:1337
+msgctxt "TrafficView"
+msgid "Copy expression"
+msgstr "Kopioi lauseke"
+
+#: crates/sulaq-ui/ui/traffic.slint:1342
+msgctxt "TrafficView"
+msgid "Expression copied"
+msgstr "Lauseke kopioitu"
+
+#: crates/sulaq-ui/ui/traffic.slint:1346
+msgctxt "TrafficView"
+msgid "Copy hex"
+msgstr "Kopioi hex"
+
+#: crates/sulaq-ui/ui/traffic.slint:1351
+msgctxt "TrafficView"
+msgid "Hex copied"
+msgstr "Hex kopioitu"
+
+#: crates/sulaq-ui/ui/traffic.slint:1356
+msgctxt "TrafficView"
+msgid "Edit in composer"
+msgstr "Muokkaa syöttörivillä"
+
+#: crates/sulaq-ui/ui/traffic.slint:1359
+msgctxt "TrafficView"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/sulaq-ui/ui/traffic.slint:1363
+msgctxt "TrafficView"
+msgid "Resend"
+msgstr "Lähetä uudelleen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1371
+msgctxt "TrafficView"
+msgid "Hide header {}"
+msgstr "Piilota otsake {}"
+
+#: crates/sulaq-ui/ui/traffic.slint:1377
+msgctxt "TrafficView"
+msgid "Block header"
+msgstr "Estä otsake"
+
+#: crates/sulaq-ui/ui/traffic.slint:1383
+msgctxt "TrafficView"
+msgid "Create rule …"
+msgstr "Luo sääntö …"

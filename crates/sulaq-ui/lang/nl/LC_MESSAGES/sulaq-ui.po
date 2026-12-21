@@ -1,0 +1,1943 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sulaq-app\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/sulaq-ui/ui/components.slint:386
+msgctxt "TextField"
+msgid "Clear"
+msgstr "Wis"
+
+#: crates/sulaq-ui/ui/components.slint:1035
+msgctxt "InfoBar"
+msgid "Dismiss"
+msgstr "Sluiten"
+
+#: crates/sulaq-ui/ui/components.slint:1336
+msgctxt "TitleBar"
+msgid "Language"
+msgstr "Taal"
+
+#: crates/sulaq-ui/ui/components.slint:1343
+msgctxt "TitleBar"
+msgid "Dark"
+msgstr "Donker"
+
+#: crates/sulaq-ui/ui/components.slint:1343
+msgctxt "TitleBar"
+msgid "Light"
+msgstr "Licht"
+
+#: crates/sulaq-ui/ui/components.slint:1353
+msgctxt "TitleBar"
+msgid "Keep on top"
+msgstr "Altijd op voorgrond"
+
+#: crates/sulaq-ui/ui/components.slint:1362
+msgctxt "TitleBar"
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+#: crates/sulaq-ui/ui/components.slint:1368
+msgctxt "TitleBar"
+msgid "Restore"
+msgstr "Herstellen"
+
+#: crates/sulaq-ui/ui/components.slint:1368
+msgctxt "TitleBar"
+msgid "Maximize"
+msgstr "Maximaliseren"
+
+#: crates/sulaq-ui/ui/components.slint:1375
+msgctxt "TitleBar"
+msgid "Close"
+msgstr "Sluiten"
+
+#: crates/sulaq-ui/ui/debug.slint:21
+msgctxt "DebugView"
+msgid "Only included in debug builds"
+msgstr "Alleen in debug-builds"
+
+#: crates/sulaq-ui/ui/debug.slint:26
+msgctxt "DebugView"
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#: crates/sulaq-ui/ui/debug.slint:44
+msgctxt "DebugView"
+msgid "Packet storage"
+msgstr "Pakketopslag"
+
+#: crates/sulaq-ui/ui/debug.slint:46
+msgctxt "DebugView"
+msgid "Stored packets"
+msgstr "Opgeslagen pakketten"
+
+#: crates/sulaq-ui/ui/debug.slint:50
+msgctxt "DebugView"
+msgid "Ring capacity"
+msgstr "Ringcapaciteit"
+
+#: crates/sulaq-ui/ui/debug.slint:54
+msgctxt "DebugView"
+msgid "Memory usage"
+msgstr "Geheugengebruik"
+
+#: crates/sulaq-ui/ui/debug.slint:61
+msgctxt "DebugView"
+msgid "Load test"
+msgstr "Belastingtest"
+
+#: crates/sulaq-ui/ui/debug.slint:62
+msgctxt "DebugView"
+msgid "Adds synthetic packets to the log."
+msgstr "Voegt synthetische pakketten toe aan de lijst."
+
+#: crates/sulaq-ui/ui/debug.slint:64
+msgctxt "DebugView"
+msgid "Count"
+msgstr "Aantal"
+
+#: crates/sulaq-ui/ui/debug.slint:73
+msgctxt "DebugView"
+msgid "Generate"
+msgstr "Genereren"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "External"
+msgstr "Extern"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Connected"
+msgstr "Verbonden"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Starting …"
+msgstr "Wordt gestart …"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Running"
+msgstr "Actief"
+
+#: crates/sulaq-ui/ui/extensions.slint:53
+msgctxt "ExtState"
+msgid "Stopped"
+msgstr "Gestopt"
+
+#: crates/sulaq-ui/ui/extensions.slint:118
+msgctxt "LogList"
+msgid "No log entries yet"
+msgstr "Nog geen logregels"
+
+#: crates/sulaq-ui/ui/extensions.slint:119
+msgctxt "LogList"
+msgid "Output of the extension appears here."
+msgstr "Uitvoer van de extensie verschijnt hier."
+
+#: crates/sulaq-ui/ui/extensions.slint:223 crates/sulaq-ui/ui/extensions.slint:223 crates/sulaq-ui/ui/extensions.slint:223
+msgctxt "ExtensionsView"
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+#: crates/sulaq-ui/ui/extensions.slint:223
+msgctxt "ExtensionsView"
+msgid "Store"
+msgstr "Store"
+
+#: crates/sulaq-ui/ui/extensions.slint:235
+msgctxt "ExtensionsView"
+msgid "{n} installed"
+msgid_plural "{n} installed"
+msgstr[0] "{n} geïnstalleerd"
+msgstr[1] "{n} geïnstalleerd"
+
+#: crates/sulaq-ui/ui/extensions.slint:242
+msgctxt "ExtensionsView"
+msgid "Install from file …"
+msgstr "Installeren uit bestand …"
+
+#: crates/sulaq-ui/ui/extensions.slint:247
+msgctxt "ExtensionsView"
+msgid "More"
+msgstr "Meer"
+
+#: crates/sulaq-ui/ui/extensions.slint:255
+msgctxt "ExtensionsView"
+msgid "Loading …"
+msgstr "Laden …"
+
+#: crates/sulaq-ui/ui/extensions.slint:255
+msgctxt "ExtensionsView"
+msgid "Reload store"
+msgstr "Store herladen"
+
+#: crates/sulaq-ui/ui/extensions.slint:268
+msgctxt "ExtensionsView"
+msgid "Search the store"
+msgstr "Store doorzoeken"
+
+#: crates/sulaq-ui/ui/extensions.slint:280
+msgctxt "ExtensionsView"
+msgid "Category"
+msgstr "Categorie"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Most popular"
+msgstr "Populairst"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Recently updated"
+msgstr "Recent bijgewerkt"
+
+#: crates/sulaq-ui/ui/extensions.slint:287
+msgctxt "ExtensionsView"
+msgid "Name"
+msgstr "Naam"
+
+#: crates/sulaq-ui/ui/extensions.slint:289
+msgctxt "ExtensionsView"
+msgid "Sort by"
+msgstr "Sorteren op"
+
+#: crates/sulaq-ui/ui/extensions.slint:298
+msgctxt "ExtensionsView"
+msgid "Fits current client"
+msgstr "Past bij huidige client"
+
+#: crates/sulaq-ui/ui/extensions.slint:324
+msgctxt "ExtensionsView"
+msgid "Missing runtime: {}. Extensions that need it cannot start."
+msgstr "Ontbrekende runtime: {}. Extensies die deze nodig hebben, kunnen niet starten."
+
+#: crates/sulaq-ui/ui/extensions.slint:334
+msgctxt "ExtensionsView"
+msgid "The store is unreachable. Showing the last saved list."
+msgstr "De store is niet bereikbaar. De laatst opgeslagen lijst wordt getoond."
+
+#: crates/sulaq-ui/ui/extensions.slint:335 crates/sulaq-ui/ui/extensions.slint:335
+msgctxt "ExtensionsView"
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+#: crates/sulaq-ui/ui/extensions.slint:351
+msgctxt "ExtensionsView"
+msgid "No extensions installed"
+msgstr "Geen extensies geïnstalleerd"
+
+#: crates/sulaq-ui/ui/extensions.slint:352
+msgctxt "ExtensionsView"
+msgid "Install extensions from the store or from a file. Running extensions connect on port {}."
+msgstr "Installeer extensies uit de store of uit een bestand. Actieve extensies verbinden via poort {}."
+
+#: crates/sulaq-ui/ui/extensions.slint:411 crates/sulaq-ui/ui/extensions.slint:411
+msgctxt "ExtensionsView"
+msgid "Open window"
+msgstr "Venster openen"
+
+#: crates/sulaq-ui/ui/extensions.slint:417 crates/sulaq-ui/ui/extensions.slint:417
+msgctxt "ExtensionsView"
+msgid "Stop"
+msgstr "Stoppen"
+
+#: crates/sulaq-ui/ui/extensions.slint:417 crates/sulaq-ui/ui/extensions.slint:417
+msgctxt "ExtensionsView"
+msgid "Start"
+msgstr "Starten"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "Loading store …"
+msgstr "Store laden …"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "Store unreachable"
+msgstr "Store niet bereikbaar"
+
+#: crates/sulaq-ui/ui/extensions.slint:434
+msgctxt "ExtensionsView"
+msgid "No matching extensions"
+msgstr "Geen passende extensies"
+
+#: crates/sulaq-ui/ui/extensions.slint:435
+msgctxt "ExtensionsView"
+msgid "Change the search or the filters."
+msgstr "Pas de zoekopdracht of de filters aan."
+
+#: crates/sulaq-ui/ui/extensions.slint:467
+msgctxt "ExtensionsView"
+msgid "Outdated"
+msgstr "Verouderd"
+
+#: crates/sulaq-ui/ui/extensions.slint:501 crates/sulaq-ui/ui/extensions.slint:501
+msgctxt "ExtensionsView"
+msgid "Update"
+msgstr "Bijwerken"
+
+#: crates/sulaq-ui/ui/extensions.slint:501 crates/sulaq-ui/ui/extensions.slint:501
+msgctxt "ExtensionsView"
+msgid "Install"
+msgstr "Installeer"
+
+#: crates/sulaq-ui/ui/extensions.slint:502 crates/sulaq-ui/ui/extensions.slint:502
+msgctxt "ExtensionsView"
+msgid "Updating …"
+msgstr "Wordt bijgewerkt …"
+
+#: crates/sulaq-ui/ui/extensions.slint:502 crates/sulaq-ui/ui/extensions.slint:502
+msgctxt "ExtensionsView"
+msgid "Installing …"
+msgstr "Wordt geïnstalleerd …"
+
+#: crates/sulaq-ui/ui/extensions.slint:520 crates/sulaq-ui/ui/extensions.slint:520
+msgctxt "ExtensionsView"
+msgid "No extension selected"
+msgstr "Geen extensie geselecteerd"
+
+#: crates/sulaq-ui/ui/extensions.slint:521
+msgctxt "ExtensionsView"
+msgid "Select an extension to see its details and log."
+msgstr "Selecteer een extensie om details en log te zien."
+
+#: crates/sulaq-ui/ui/extensions.slint:556
+msgctxt "ExtensionsView"
+msgid "Close"
+msgstr "Sluiten"
+
+#: crates/sulaq-ui/ui/extensions.slint:605
+msgctxt "ExtensionsView"
+msgid "More actions"
+msgstr "Meer acties"
+
+#: crates/sulaq-ui/ui/extensions.slint:617
+msgctxt "ExtensionsView"
+msgid "Log"
+msgstr "Log"
+
+#: crates/sulaq-ui/ui/extensions.slint:631
+msgctxt "ExtensionsView"
+msgid "Select an extension to see details, supported clients and links."
+msgstr "Selecteer een extensie om details, ondersteunde clients en links te zien."
+
+#: crates/sulaq-ui/ui/extensions.slint:676
+msgctxt "ExtensionsView"
+msgid "Framework"
+msgstr "Framework"
+
+#: crates/sulaq-ui/ui/extensions.slint:677
+msgctxt "ExtensionsView"
+msgid "Clients"
+msgstr "Clients"
+
+#: crates/sulaq-ui/ui/extensions.slint:678
+msgctxt "ExtensionsView"
+msgid "Systems"
+msgstr "Systemen"
+
+#: crates/sulaq-ui/ui/extensions.slint:679
+msgctxt "ExtensionsView"
+msgid "Categories"
+msgstr "Categorieën"
+
+#: crates/sulaq-ui/ui/extensions.slint:680
+msgctxt "ExtensionsView"
+msgid "Updated"
+msgstr "Bijgewerkt"
+
+#: crates/sulaq-ui/ui/extensions.slint:681
+msgctxt "ExtensionsView"
+msgid "Rating"
+msgstr "Waardering"
+
+#: crates/sulaq-ui/ui/extensions.slint:694
+msgctxt "ExtensionsView"
+msgid "Marked as outdated in the store."
+msgstr "In de store als verouderd gemarkeerd."
+
+#: crates/sulaq-ui/ui/extensions.slint:694
+msgctxt "ExtensionsView"
+msgid "Marked as unstable in the store."
+msgstr "In de store als instabiel gemarkeerd."
+
+#: crates/sulaq-ui/ui/extensions.slint:705 crates/sulaq-ui/ui/extensions.slint:705
+msgctxt "ExtensionsView"
+msgid "Readme"
+msgstr "Readme"
+
+#: crates/sulaq-ui/ui/extensions.slint:712 crates/sulaq-ui/ui/extensions.slint:712
+msgctxt "ExtensionsView"
+msgid "Source code"
+msgstr "Broncode"
+
+#: crates/sulaq-ui/ui/extensions.slint:745
+msgctxt "ExtensionsView"
+msgid "Open Python shell"
+msgstr "Python-shell openen"
+
+#: crates/sulaq-ui/ui/extensions.slint:751
+msgctxt "ExtensionsView"
+msgid "Open extensions folder"
+msgstr "Extensiemap openen"
+
+#: crates/sulaq-ui/ui/extensions.slint:766
+msgctxt "ExtensionsView"
+msgid "Restart"
+msgstr "Herstarten"
+
+#: crates/sulaq-ui/ui/extensions.slint:772
+msgctxt "ExtensionsView"
+msgid "Disconnect"
+msgstr "Verbreken"
+
+#: crates/sulaq-ui/ui/extensions.slint:790
+msgctxt "ExtensionsView"
+msgid "Open folder"
+msgstr "Map openen"
+
+#: crates/sulaq-ui/ui/extensions.slint:797
+msgctxt "ExtensionsView"
+msgid "Uninstall"
+msgstr "Verwijderen"
+
+#: crates/sulaq-ui/ui/repeats.slint:53
+msgctxt "RepeatRow"
+msgid "Pause"
+msgstr "Pauzeren"
+
+#: crates/sulaq-ui/ui/repeats.slint:53
+msgctxt "RepeatRow"
+msgid "Resume"
+msgstr "Hervatten"
+
+#: crates/sulaq-ui/ui/repeats.slint:78
+msgctxt "RepeatRow"
+msgid "every {} ms"
+msgstr "elke {} ms"
+
+#: crates/sulaq-ui/ui/repeats.slint:83
+msgctxt "RepeatRow"
+msgid "{}× sent"
+msgstr "{}× verstuurd"
+
+#: crates/sulaq-ui/ui/repeats.slint:90
+msgctxt "RepeatRow"
+msgid "Stop and remove"
+msgstr "Stoppen en verwijderen"
+
+#: crates/sulaq-ui/ui/repeats.slint:114
+msgctxt "RepeatsView"
+msgid "Repeats"
+msgstr "Herhalingen"
+
+#: crates/sulaq-ui/ui/repeats.slint:115
+msgctxt "RepeatsView"
+msgid "{} of {} running"
+msgstr "{} van {} actief"
+
+#: crates/sulaq-ui/ui/repeats.slint:122
+msgctxt "RepeatsView"
+msgid "Load …"
+msgstr "Laden …"
+
+#: crates/sulaq-ui/ui/repeats.slint:129
+msgctxt "RepeatsView"
+msgid "Save …"
+msgstr "Opslaan …"
+
+#: crates/sulaq-ui/ui/repeats.slint:137
+msgctxt "RepeatsView"
+msgid "New repeat"
+msgstr "Nieuwe herhaling"
+
+#: crates/sulaq-ui/ui/repeats.slint:159
+msgctxt "RepeatsView"
+msgid "Not connected. Running repeats only send while a session is active."
+msgstr "Niet verbonden. Actieve herhalingen versturen alleen tijdens een actieve sessie."
+
+#: crates/sulaq-ui/ui/repeats.slint:166
+msgctxt "RepeatsView"
+msgid "No repeats"
+msgstr "Geen herhalingen"
+
+#: crates/sulaq-ui/ui/repeats.slint:167
+msgctxt "RepeatsView"
+msgid "A repeat sends a packet at a fixed interval. Start one here or from the composer below the packet list."
+msgstr "Een herhaling verstuurt een pakket met een vaste tussenpoos. Start er een hier of in de invoerregel onder de pakketlijst."
+
+#: crates/sulaq-ui/ui/repeats.slint:200
+msgctxt "ScheduleDialog"
+msgid "New repeat"
+msgstr "Nieuwe herhaling"
+
+#: crates/sulaq-ui/ui/repeats.slint:201
+msgctxt "ScheduleDialog"
+msgid "Sends the packet repeatedly until you stop or remove it."
+msgstr "Verstuurt het pakket herhaaldelijk tot je het stopt of verwijdert."
+
+#: crates/sulaq-ui/ui/repeats.slint:209
+msgctxt "ScheduleDialog"
+msgid "Direction"
+msgstr "Richting"
+
+#: crates/sulaq-ui/ui/repeats.slint:211 crates/sulaq-ui/ui/repeats.slint:223
+msgctxt "ScheduleDialog"
+msgid "To server"
+msgstr "Naar server"
+
+#: crates/sulaq-ui/ui/repeats.slint:211 crates/sulaq-ui/ui/repeats.slint:223
+msgctxt "ScheduleDialog"
+msgid "To client"
+msgstr "Naar client"
+
+#: crates/sulaq-ui/ui/repeats.slint:226
+msgctxt "ScheduleDialog"
+msgid "from the expression"
+msgstr "uit de expressie"
+
+#: crates/sulaq-ui/ui/repeats.slint:234
+msgctxt "ScheduleDialog"
+msgid "Packet"
+msgstr "Pakket"
+
+#: crates/sulaq-ui/ui/repeats.slint:263
+msgctxt "ScheduleDialog"
+msgid "Interval"
+msgstr "Interval"
+
+#: crates/sulaq-ui/ui/repeats.slint:274
+msgctxt "ScheduleDialog"
+msgid "Add an offset with +, e.g. 1000+250."
+msgstr "Voeg een verschuiving toe met +, bijv. 1000+250."
+
+#: crates/sulaq-ui/ui/repeats.slint:280
+msgctxt "ScheduleDialog"
+msgid "Name"
+msgstr "Naam"
+
+#: crates/sulaq-ui/ui/repeats.slint:284
+msgctxt "ScheduleDialog"
+msgid "Optional"
+msgstr "Optioneel"
+
+#: crates/sulaq-ui/ui/repeats.slint:290
+msgctxt "ScheduleDialog"
+msgid "Not connected. The repeat starts sending once a session is active."
+msgstr "Niet verbonden. De herhaling verstuurt zodra er een actieve sessie is."
+
+#: crates/sulaq-ui/ui/repeats.slint:297
+msgctxt "ScheduleDialog"
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: crates/sulaq-ui/ui/repeats.slint:302
+msgctxt "ScheduleDialog"
+msgid "Start repeat"
+msgstr "Herhaling starten"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block incoming packets"
+msgstr "Blokkeer inkomende pakketten"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block outgoing packets"
+msgstr "Blokkeer uitgaande pakketten"
+
+#: crates/sulaq-ui/ui/rules.slint:19
+msgctxt "RuleText"
+msgid "Block packets in both directions"
+msgstr "Blokkeer pakketten in beide richtingen"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify incoming packets"
+msgstr "Wijzig inkomende pakketten"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify outgoing packets"
+msgstr "Wijzig uitgaande pakketten"
+
+#: crates/sulaq-ui/ui/rules.slint:21
+msgctxt "RuleText"
+msgid "Modify packets in both directions"
+msgstr "Wijzig pakketten in beide richtingen"
+
+#: crates/sulaq-ui/ui/rules.slint:26
+msgctxt "RuleText"
+msgid "any header"
+msgstr "elke header"
+
+#: crates/sulaq-ui/ui/rules.slint:61
+msgctxt "RuleRow"
+msgid "Turn rule off"
+msgstr "Regel uitzetten"
+
+#: crates/sulaq-ui/ui/rules.slint:61
+msgctxt "RuleRow"
+msgid "Turn rule on"
+msgstr "Regel aanzetten"
+
+#: crates/sulaq-ui/ui/rules.slint:112
+msgctxt "RuleRow"
+msgid "{n} hit"
+msgid_plural "{n} hits"
+msgstr[0] "{n} treffer"
+msgstr[1] "{n} treffers"
+
+#: crates/sulaq-ui/ui/rules.slint:119
+msgctxt "RuleRow"
+msgid "Delete rule"
+msgstr "Regel verwijderen"
+
+#: crates/sulaq-ui/ui/rules.slint:140
+msgctxt "RulesView"
+msgid "Rules"
+msgstr "Regels"
+
+#: crates/sulaq-ui/ui/rules.slint:141
+msgctxt "RulesView"
+msgid "{} of {} active"
+msgstr "{} van {} actief"
+
+#: crates/sulaq-ui/ui/rules.slint:148
+msgctxt "RulesView"
+msgid "New rule"
+msgstr "Nieuwe regel"
+
+#: crates/sulaq-ui/ui/rules.slint:167
+msgctxt "RulesView"
+msgid "No rules"
+msgstr "Geen regels"
+
+#: crates/sulaq-ui/ui/rules.slint:168
+msgctxt "RulesView"
+msgid "Rules block or modify matching packets before they reach the client or the server. You can also create one from any packet with a right click."
+msgstr "Regels blokkeren of wijzigen passende pakketten voordat ze de client of de server bereiken. Je kunt er ook een maken met een rechtsklik op een pakket."
+
+#: crates/sulaq-ui/ui/rules.slint:197
+msgctxt "RuleDialog"
+msgid "Enter the text to find."
+msgstr "Voer de tekst in die vervangen moet worden."
+
+#: crates/sulaq-ui/ui/rules.slint:198
+msgctxt "RuleDialog"
+msgid "Both values must be whole numbers."
+msgstr "Beide waarden moeten gehele getallen zijn."
+
+#: crates/sulaq-ui/ui/rules.slint:208
+msgctxt "RuleDialog"
+msgid "New rule"
+msgstr "Nieuwe regel"
+
+#: crates/sulaq-ui/ui/rules.slint:209
+msgctxt "RuleDialog"
+msgid "Applies to every matching packet while the rule is on."
+msgstr "Geldt voor elk passend pakket zolang de regel aan staat."
+
+#: crates/sulaq-ui/ui/rules.slint:217
+msgctxt "RuleDialog"
+msgid "Direction"
+msgstr "Richting"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Both"
+msgstr "Beide"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Incoming"
+msgstr "Inkomend"
+
+#: crates/sulaq-ui/ui/rules.slint:219
+msgctxt "RuleDialog"
+msgid "Outgoing"
+msgstr "Uitgaand"
+
+#: crates/sulaq-ui/ui/rules.slint:226
+msgctxt "RuleDialog"
+msgid "Header"
+msgstr "Header"
+
+#: crates/sulaq-ui/ui/rules.slint:234
+msgctxt "RuleDialog"
+msgid "ID or name, * for any header"
+msgstr "ID of naam, * voor elke header"
+
+#: crates/sulaq-ui/ui/rules.slint:238
+msgctxt "RuleDialog"
+msgid "Matches every packet in the chosen direction."
+msgstr "Geldt voor elk pakket in de gekozen richting."
+
+#: crates/sulaq-ui/ui/rules.slint:239
+msgctxt "RuleDialog"
+msgid "Not in the current catalog. The rule still matches this exact ID or name."
+msgstr "Niet in de huidige catalogus. De regel past nog steeds op precies deze ID of naam."
+
+#: crates/sulaq-ui/ui/rules.slint:247
+msgctxt "RuleDialog"
+msgid "Action"
+msgstr "Actie"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Block"
+msgstr "Blokkeren"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Replace text"
+msgstr "Tekst vervangen"
+
+#: crates/sulaq-ui/ui/rules.slint:249
+msgctxt "RuleDialog"
+msgid "Replace number"
+msgstr "Getal vervangen"
+
+#: crates/sulaq-ui/ui/rules.slint:256
+msgctxt "RuleDialog"
+msgid "Replace"
+msgstr "Vervangen"
+
+#: crates/sulaq-ui/ui/rules.slint:261
+msgctxt "RuleDialog"
+msgid "Find text"
+msgstr "Tekst zoeken"
+
+#: crates/sulaq-ui/ui/rules.slint:261
+msgctxt "RuleDialog"
+msgid "Find number"
+msgstr "Getal zoeken"
+
+#: crates/sulaq-ui/ui/rules.slint:274
+msgctxt "RuleDialog"
+msgid "Replace with"
+msgstr "Vervangen door"
+
+#: crates/sulaq-ui/ui/rules.slint:281
+msgctxt "RuleDialog"
+msgid "Name"
+msgstr "Naam"
+
+#: crates/sulaq-ui/ui/rules.slint:285
+msgctxt "RuleDialog"
+msgid "Optional"
+msgstr "Optioneel"
+
+#: crates/sulaq-ui/ui/rules.slint:326
+msgctxt "RuleDialog"
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: crates/sulaq-ui/ui/rules.slint:331
+msgctxt "RuleDialog"
+msgid "Create rule"
+msgstr "Regel aanmaken"
+
+#: crates/sulaq-ui/ui/settings.slint:110 crates/sulaq-ui/ui/settings.slint:317
+msgctxt "SettingsView"
+msgid "Settings"
+msgstr "Instellingen"
+
+#: crates/sulaq-ui/ui/settings.slint:118
+msgctxt "SettingsView"
+msgid "General"
+msgstr "Algemeen"
+
+#: crates/sulaq-ui/ui/settings.slint:120
+msgctxt "SettingsView"
+msgid "Appearance"
+msgstr "Weergave"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "System"
+msgstr "Systeem"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "Light"
+msgstr "Licht"
+
+#: crates/sulaq-ui/ui/settings.slint:123
+msgctxt "SettingsView"
+msgid "Dark"
+msgstr "Donker"
+
+#: crates/sulaq-ui/ui/settings.slint:129
+msgctxt "SettingsView"
+msgid "Look for new versions"
+msgstr "Naar nieuwe versies zoeken"
+
+#: crates/sulaq-ui/ui/settings.slint:130
+msgctxt "SettingsView"
+msgid "Asks GitHub for the newest release when Sulaq starts and a few times a day."
+msgstr "Vraagt GitHub bij het starten van Sulaq en een paar keer per dag naar de nieuwste versie."
+
+#: crates/sulaq-ui/ui/settings.slint:140
+msgctxt "SettingsView"
+msgid "Connection"
+msgstr "Verbinding"
+
+#: crates/sulaq-ui/ui/settings.slint:141
+msgctxt "SettingsView"
+msgid "Disconnect to change these settings."
+msgstr "Verbreek de verbinding om deze instellingen te wijzigen."
+
+#: crates/sulaq-ui/ui/settings.slint:143
+msgctxt "SettingsView"
+msgid "Interception"
+msgstr "Onderscheppen"
+
+#: crates/sulaq-ui/ui/settings.slint:144
+msgctxt "SettingsView"
+msgid "The hosts file needs admin rights, the proxy works without."
+msgstr "Het hosts-bestand heeft beheerdersrechten nodig, de proxy werkt zonder."
+
+#: crates/sulaq-ui/ui/settings.slint:147
+msgctxt "SettingsView"
+msgid "Hosts file"
+msgstr "Hosts-bestand"
+
+#: crates/sulaq-ui/ui/settings.slint:147
+msgctxt "SettingsView"
+msgid "Proxy"
+msgstr "Proxy"
+
+#: crates/sulaq-ui/ui/settings.slint:154
+msgctxt "SettingsView"
+msgid "PAC address"
+msgstr "PAC-adres"
+
+#: crates/sulaq-ui/ui/settings.slint:155
+msgctxt "SettingsView"
+msgid "Registered as system proxy while connected. Only needed for manual setups."
+msgstr "Wordt tijdens de verbinding als systeemproxy ingesteld. Alleen nodig voor handmatige configuraties."
+
+#: crates/sulaq-ui/ui/settings.slint:163
+msgctxt "SettingsView"
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: crates/sulaq-ui/ui/settings.slint:171
+msgctxt "SettingsView"
+msgid "Certificate"
+msgstr "Certificaat"
+
+#: crates/sulaq-ui/ui/settings.slint:173
+msgctxt "SettingsView"
+msgid "Root certificate"
+msgstr "Rootcertificaat"
+
+#: crates/sulaq-ui/ui/settings.slint:174
+msgctxt "SettingsView"
+msgid "Needed to read the encrypted HTML5 client. Sulaq asks before installing it."
+msgstr "Nodig om de versleutelde HTML5-client te lezen. Sulaq vraagt het voor installatie."
+
+#: crates/sulaq-ui/ui/settings.slint:178
+msgctxt "SettingsView"
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+#: crates/sulaq-ui/ui/settings.slint:178
+msgctxt "SettingsView"
+msgid "Not installed"
+msgstr "Niet geïnstalleerd"
+
+#: crates/sulaq-ui/ui/settings.slint:182
+msgctxt "SettingsView"
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: crates/sulaq-ui/ui/settings.slint:189
+msgctxt "SettingsView"
+msgid "Install"
+msgstr "Installeer"
+
+#: crates/sulaq-ui/ui/settings.slint:198
+msgctxt "SettingsView"
+msgid "Upstream proxy"
+msgstr "Upstream-proxy"
+
+#: crates/sulaq-ui/ui/settings.slint:200
+msgctxt "SettingsView"
+msgid "Route through SOCKS5"
+msgstr "Via SOCKS5 routeren"
+
+#: crates/sulaq-ui/ui/settings.slint:201
+msgctxt "SettingsView"
+msgid "Sends the hotel connection through another proxy."
+msgstr "Leidt de hotelverbinding via een andere proxy."
+
+#: crates/sulaq-ui/ui/settings.slint:209
+msgctxt "SettingsView"
+msgid "Server"
+msgstr "Server"
+
+#: crates/sulaq-ui/ui/settings.slint:226
+msgctxt "SettingsView"
+msgid "Sign-in"
+msgstr "Aanmelding"
+
+#: crates/sulaq-ui/ui/settings.slint:227
+msgctxt "SettingsView"
+msgid "Optional"
+msgstr "Optioneel"
+
+#: crates/sulaq-ui/ui/settings.slint:232
+msgctxt "SettingsView"
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: crates/sulaq-ui/ui/settings.slint:239
+msgctxt "SettingsView"
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: crates/sulaq-ui/ui/settings.slint:246
+msgctxt "SettingsView"
+msgid "Header service"
+msgstr "Headerdienst"
+
+#: crates/sulaq-ui/ui/settings.slint:247
+msgctxt "SettingsView"
+msgid "Provides the names and structures of the packets."
+msgstr "Levert de namen en structuren van de pakketten."
+
+#: crates/sulaq-ui/ui/settings.slint:249
+msgctxt "SettingsView"
+msgid "Address"
+msgstr "Adres"
+
+#: crates/sulaq-ui/ui/settings.slint:259
+msgctxt "SettingsView"
+msgid "Save"
+msgstr "Opslaan"
+
+#: crates/sulaq-ui/ui/settings.slint:264
+msgctxt "SettingsView"
+msgid "Catalog"
+msgstr "Catalogus"
+
+#: crates/sulaq-ui/ui/settings.slint:268
+msgctxt "SettingsView"
+msgid "No catalog loaded"
+msgstr "Geen catalogus geladen"
+
+#: crates/sulaq-ui/ui/settings.slint:269
+msgctxt "SettingsView"
+msgid "Build {} · {} names · verified · {} confirmed live"
+msgstr "Build {} · {} namen · geverifieerd · {} live bevestigd"
+
+#: crates/sulaq-ui/ui/settings.slint:270
+msgctxt "SettingsView"
+msgid "Build {} · {} names · provisional · {} confirmed live"
+msgstr "Build {} · {} namen · voorlopig · {} live bevestigd"
+
+#: crates/sulaq-ui/ui/settings.slint:278
+msgctxt "SettingsView"
+msgid "Extensions"
+msgstr "Extensies"
+
+#: crates/sulaq-ui/ui/settings.slint:280
+msgctxt "SettingsView"
+msgid "Port"
+msgstr "Poort"
+
+#: crates/sulaq-ui/ui/settings.slint:281
+msgctxt "SettingsView"
+msgid "Extensions connect to Sulaq on this port."
+msgstr "Extensies verbinden via deze poort met Sulaq."
+
+#: crates/sulaq-ui/ui/settings.slint:288
+msgctxt "SettingsView"
+msgid "Developer mode"
+msgstr "Ontwikkelaarsmodus"
+
+#: crates/sulaq-ui/ui/settings.slint:289
+msgctxt "SettingsView"
+msgid "Extensions may also send packets that are not known to be safe."
+msgstr "Extensies mogen ook pakketten sturen die niet als veilig bekend zijn."
+
+#: crates/sulaq-ui/ui/settings.slint:299
+msgctxt "SettingsView"
+msgid "Client"
+msgstr "Client"
+
+#: crates/sulaq-ui/ui/settings.slint:301
+msgctxt "SettingsView"
+msgid "Always admin"
+msgstr "Altijd beheerder"
+
+#: crates/sulaq-ui/ui/settings.slint:302
+msgctxt "SettingsView"
+msgid "Shows staff tools in your own client only."
+msgstr "Toont staftools alleen in je eigen client."
+
+#: crates/sulaq-ui/ui/settings.slint:312
+msgctxt "SettingsView"
+msgid "Keyboard shortcuts"
+msgstr "Sneltoetsen"
+
+#: crates/sulaq-ui/ui/settings.slint:316
+msgctxt "SettingsView"
+msgid "Packets, Rules, Repeats, Extensions, Tools"
+msgstr "Pakketten, regels, herhalingen, extensies, hulpmiddelen"
+
+#: crates/sulaq-ui/ui/settings.slint:316
+msgctxt "SettingsView"
+msgid "Ctrl+1 … 5"
+msgstr "Ctrl+1 … 5"
+
+#: crates/sulaq-ui/ui/settings.slint:317
+msgctxt "SettingsView"
+msgid "Ctrl+,"
+msgstr "Ctrl+,"
+
+#: crates/sulaq-ui/ui/settings.slint:318
+msgctxt "SettingsView"
+msgid "Filter packets"
+msgstr "Pakketten filteren"
+
+#: crates/sulaq-ui/ui/settings.slint:318
+msgctxt "SettingsView"
+msgid "Ctrl+F"
+msgstr "Ctrl+F"
+
+#: crates/sulaq-ui/ui/settings.slint:319
+msgctxt "SettingsView"
+msgid "Write a packet"
+msgstr "Pakket schrijven"
+
+#: crates/sulaq-ui/ui/settings.slint:319
+msgctxt "SettingsView"
+msgid "Ctrl+E"
+msgstr "Ctrl+E"
+
+#: crates/sulaq-ui/ui/settings.slint:320
+msgctxt "SettingsView"
+msgid "Send, new line"
+msgstr "Versturen, nieuwe regel"
+
+#: crates/sulaq-ui/ui/settings.slint:320
+msgctxt "SettingsView"
+msgid "Enter, Shift+Enter"
+msgstr "Enter, Shift+Enter"
+
+#: crates/sulaq-ui/ui/settings.slint:321
+msgctxt "SettingsView"
+msgid "Previous packets in the composer"
+msgstr "Eerdere pakketten in de invoerregel"
+
+#: crates/sulaq-ui/ui/settings.slint:322
+msgctxt "SettingsView"
+msgid "Move through the packet list"
+msgstr "Door de pakketlijst bladeren"
+
+#: crates/sulaq-ui/ui/settings.slint:323
+msgctxt "SettingsView"
+msgid "Pause or resume the live view"
+msgstr "Liveweergave pauzeren of hervatten"
+
+#: crates/sulaq-ui/ui/settings.slint:323
+msgctxt "SettingsView"
+msgid "Space"
+msgstr "Spatiebalk"
+
+#: crates/sulaq-ui/ui/settings.slint:324
+msgctxt "SettingsView"
+msgid "Edit the selected packet"
+msgstr "Geselecteerd pakket bewerken"
+
+#: crates/sulaq-ui/ui/settings.slint:324
+msgctxt "SettingsView"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/sulaq-ui/ui/settings.slint:325
+msgctxt "SettingsView"
+msgid "Show or hide the inspector"
+msgstr "Inspector tonen of verbergen"
+
+#: crates/sulaq-ui/ui/settings.slint:325
+msgctxt "SettingsView"
+msgid "Ctrl+I"
+msgstr "Ctrl+I"
+
+#: crates/sulaq-ui/ui/settings.slint:326
+msgctxt "SettingsView"
+msgid "Clear the packet list"
+msgstr "Pakketlijst wissen"
+
+#: crates/sulaq-ui/ui/settings.slint:326
+msgctxt "SettingsView"
+msgid "Ctrl+L"
+msgstr "Ctrl+L"
+
+#: crates/sulaq-ui/ui/settings.slint:327
+msgctxt "SettingsView"
+msgid "Collapse the sidebar"
+msgstr "Zijbalk inklappen"
+
+#: crates/sulaq-ui/ui/settings.slint:327
+msgctxt "SettingsView"
+msgid "Ctrl+B"
+msgstr "Ctrl+B"
+
+#: crates/sulaq-ui/ui/shell.slint:122
+msgctxt "SessionItem"
+msgid "Close session"
+msgstr "Sessie sluiten"
+
+#: crates/sulaq-ui/ui/shell.slint:163
+msgctxt "ConnectionBlock"
+msgid "Open the hotel in your browser."
+msgstr "Open het hotel in je browser."
+
+#: crates/sulaq-ui/ui/shell.slint:197
+msgctxt "ConnectionBlock"
+msgid "Connected to {}. Click to disconnect."
+msgstr "Verbonden met {}. Klik om te verbreken."
+
+#: crates/sulaq-ui/ui/shell.slint:198
+msgctxt "ConnectionBlock"
+msgid "Waiting for the client. Click to cancel."
+msgstr "Wachten op de client. Klik om te annuleren."
+
+#: crates/sulaq-ui/ui/shell.slint:199
+msgctxt "ConnectionBlock"
+msgid "Connection failed: {}"
+msgstr "Verbinding mislukt: {}"
+
+#: crates/sulaq-ui/ui/shell.slint:199 crates/sulaq-ui/ui/shell.slint:360
+msgctxt "ConnectionBlock"
+msgid "Connect"
+msgstr "Verbind"
+
+#: crates/sulaq-ui/ui/shell.slint:224
+msgctxt "ConnectionBlock"
+msgid "Client"
+msgstr "Client"
+
+#: crates/sulaq-ui/ui/shell.slint:234
+msgctxt "ConnectionBlock"
+msgid "Hotel"
+msgstr "Hotel"
+
+#: crates/sulaq-ui/ui/shell.slint:267
+msgctxt "ConnectionBlock"
+msgid "Waiting"
+msgstr "Wachten"
+
+#: crates/sulaq-ui/ui/shell.slint:308
+msgctxt "ConnectionBlock"
+msgid "Connected"
+msgstr "Verbonden"
+
+#: crates/sulaq-ui/ui/shell.slint:330
+msgctxt "ConnectionBlock"
+msgid "Failed"
+msgstr "Mislukt"
+
+#: crates/sulaq-ui/ui/shell.slint:367
+msgctxt "ConnectionBlock"
+msgid "Change client or hotel"
+msgstr "Client of hotel wijzigen"
+
+#: crates/sulaq-ui/ui/shell.slint:377
+msgctxt "ConnectionBlock"
+msgid "Try again"
+msgstr "Opnieuw"
+
+#: crates/sulaq-ui/ui/shell.slint:384
+msgctxt "ConnectionBlock"
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: crates/sulaq-ui/ui/shell.slint:390
+msgctxt "ConnectionBlock"
+msgid "Disconnect"
+msgstr "Verbreken"
+
+#: crates/sulaq-ui/ui/shell.slint:475
+msgctxt "SulaqShell"
+msgid "Session {}"
+msgstr "Sessie {}"
+
+#: crates/sulaq-ui/ui/shell.slint:744
+msgctxt "SulaqShell"
+msgid "Sessions"
+msgstr "Sessies"
+
+#: crates/sulaq-ui/ui/shell.slint:757 crates/sulaq-ui/ui/shell.slint:780 crates/sulaq-ui/ui/shell.slint:757 crates/sulaq-ui/ui/shell.slint:780
+msgctxt "SulaqShell"
+msgid "{n} more session"
+msgid_plural "{n} more sessions"
+msgstr[0] "{n} andere sessie"
+msgstr[1] "{n} andere sessies"
+
+#: crates/sulaq-ui/ui/shell.slint:765
+msgctxt "SulaqShell"
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] "{n} meer"
+msgstr[1] "{n} meer"
+
+#: crates/sulaq-ui/ui/shell.slint:791 crates/sulaq-ui/ui/shell.slint:837
+msgctxt "SulaqShell"
+msgid "{} · Session {}"
+msgstr "{} · Sessie {}"
+
+#: crates/sulaq-ui/ui/shell.slint:806 crates/sulaq-ui/ui/shell.slint:850
+msgctxt "SulaqShell"
+msgid "New session (Ctrl+T)"
+msgstr "Nieuwe sessie (Ctrl+T)"
+
+#: crates/sulaq-ui/ui/shell.slint:814
+msgctxt "SulaqShell"
+msgid "Port {}"
+msgstr "Poort {}"
+
+#: crates/sulaq-ui/ui/shell.slint:849
+msgctxt "SulaqShell"
+msgid "New session"
+msgstr "Nieuwe sessie"
+
+#: crates/sulaq-ui/ui/shell.slint:880
+msgctxt "SulaqShell"
+msgid "Packets"
+msgstr "Pakketten"
+
+#: crates/sulaq-ui/ui/shell.slint:881
+msgctxt "SulaqShell"
+msgid "Packets (Ctrl+1)"
+msgstr "Pakketten (Ctrl+1)"
+
+#: crates/sulaq-ui/ui/shell.slint:888
+msgctxt "SulaqShell"
+msgid "Rules"
+msgstr "Regels"
+
+#: crates/sulaq-ui/ui/shell.slint:889
+msgctxt "SulaqShell"
+msgid "Rules (Ctrl+2)"
+msgstr "Regels (Ctrl+2)"
+
+#: crates/sulaq-ui/ui/shell.slint:897
+msgctxt "SulaqShell"
+msgid "Repeats"
+msgstr "Herhalingen"
+
+#: crates/sulaq-ui/ui/shell.slint:898
+msgctxt "SulaqShell"
+msgid "Repeats (Ctrl+3)"
+msgstr "Herhalingen (Ctrl+3)"
+
+#: crates/sulaq-ui/ui/shell.slint:909
+msgctxt "SulaqShell"
+msgid "Extensions"
+msgstr "Extensies"
+
+#: crates/sulaq-ui/ui/shell.slint:910
+msgctxt "SulaqShell"
+msgid "Extensions (Ctrl+4)"
+msgstr "Extensies (Ctrl+4)"
+
+#: crates/sulaq-ui/ui/shell.slint:918
+msgctxt "SulaqShell"
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+#: crates/sulaq-ui/ui/shell.slint:919
+msgctxt "SulaqShell"
+msgid "Tools (Ctrl+5)"
+msgstr "Hulpmiddelen (Ctrl+5)"
+
+#: crates/sulaq-ui/ui/shell.slint:935
+msgctxt "SulaqShell"
+msgid "Update {}"
+msgstr "Update {}"
+
+#: crates/sulaq-ui/ui/shell.slint:936
+msgctxt "SulaqShell"
+msgid "Sulaq {} is available. Opens the download page."
+msgstr "Sulaq {} is beschikbaar. Opent de downloadpagina."
+
+#: crates/sulaq-ui/ui/shell.slint:944 crates/sulaq-ui/ui/shell.slint:961
+msgctxt "SulaqShell"
+msgid "Settings"
+msgstr "Instellingen"
+
+#: crates/sulaq-ui/ui/shell.slint:954
+msgctxt "SulaqShell"
+msgid "Collapse sidebar (Ctrl+B)"
+msgstr "Zijbalk inklappen (Ctrl+B)"
+
+#: crates/sulaq-ui/ui/shell.slint:962
+msgctxt "SulaqShell"
+msgid "Settings (Ctrl+,)"
+msgstr "Instellingen (Ctrl+,)"
+
+#: crates/sulaq-ui/ui/shell.slint:969
+msgctxt "SulaqShell"
+msgid "Expand sidebar (Ctrl+B)"
+msgstr "Zijbalk uitklappen (Ctrl+B)"
+
+#: crates/sulaq-ui/ui/shell.slint:1224
+msgctxt "SulaqShell"
+msgid "Certificate required"
+msgstr "Certificaat vereist"
+
+#: crates/sulaq-ui/ui/shell.slint:1225
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq installs a local root certificate in your user certificate store. Windows asks you to confirm it once."
+msgstr "De HTML5-client gebruikt een versleutelde verbinding. Om die te lezen installeert Sulaq een lokaal basiscertificaat in je gebruikerscertificaatarchief. Windows vraagt één keer om bevestiging."
+
+#: crates/sulaq-ui/ui/shell.slint:1226
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to your login keychain. macOS asks for your password once."
+msgstr "De HTML5-client gebruikt een versleutelde verbinding. Om die te lezen voegt Sulaq een lokaal basiscertificaat toe aan je inlogsleutelhanger. macOS vraagt één keer om je wachtwoord."
+
+#: crates/sulaq-ui/ui/shell.slint:1227
+msgctxt "SulaqShell"
+msgid "The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to the certificate stores of your browsers. Restart the browser afterwards."
+msgstr "De HTML5-client gebruikt een versleutelde verbinding. Om die te lezen voegt Sulaq een lokaal basiscertificaat toe aan de certificaatarchieven van je browsers. Start de browser daarna opnieuw."
+
+#: crates/sulaq-ui/ui/shell.slint:1233
+msgctxt "SulaqShell"
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: crates/sulaq-ui/ui/shell.slint:1238
+msgctxt "SulaqShell"
+msgid "Install and connect"
+msgstr "Installeren en verbinden"
+
+#: crates/sulaq-ui/ui/shell.slint:1246
+msgctxt "SulaqShell"
+msgid "Disconnect and close {}?"
+msgstr "{} verbreken en sluiten?"
+
+#: crates/sulaq-ui/ui/shell.slint:1246
+msgctxt "SulaqShell"
+msgid "Close {}?"
+msgstr "{} sluiten?"
+
+#: crates/sulaq-ui/ui/shell.slint:1247
+msgctxt "SulaqShell"
+msgid "The game connection of this session ends, its extensions stop and its repeats are removed."
+msgstr "De spelverbinding van deze sessie wordt verbroken, de extensies stoppen en de herhalingen worden verwijderd."
+
+#: crates/sulaq-ui/ui/shell.slint:1247
+msgctxt "SulaqShell"
+msgid "The extensions of this session stop and its repeats are removed."
+msgstr "De extensies van deze sessie stoppen en de herhalingen worden verwijderd."
+
+#: crates/sulaq-ui/ui/shell.slint:1251
+msgctxt "SulaqShell"
+msgid "Keep open"
+msgstr "Open laten"
+
+#: crates/sulaq-ui/ui/shell.slint:1256
+msgctxt "SulaqShell"
+msgid "Disconnect and close"
+msgstr "Verbreken en sluiten"
+
+#: crates/sulaq-ui/ui/shell.slint:1256
+msgctxt "SulaqShell"
+msgid "Close session"
+msgstr "Sessie sluiten"
+
+#: crates/sulaq-ui/ui/tools.slint:116 crates/sulaq-ui/ui/tools.slint:176
+msgctxt "ToolsView"
+msgid "No catalog loaded"
+msgstr "Geen catalogus geladen"
+
+#: crates/sulaq-ui/ui/tools.slint:117
+msgctxt "ToolsView"
+msgid "Build {} · {} names · verified"
+msgstr "Build {} · {} namen · geverifieerd"
+
+#: crates/sulaq-ui/ui/tools.slint:118
+msgctxt "ToolsView"
+msgid "Build {} · {} names · provisional"
+msgstr "Build {} · {} namen · voorlopig"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Headers"
+msgstr "Headers"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Convert"
+msgstr "Omrekenen"
+
+#: crates/sulaq-ui/ui/tools.slint:125
+msgctxt "ToolsView"
+msgid "Notes"
+msgstr "Notities"
+
+#: crates/sulaq-ui/ui/tools.slint:134
+msgctxt "ToolsView"
+msgid "Saved automatically"
+msgstr "Wordt automatisch opgeslagen"
+
+#: crates/sulaq-ui/ui/tools.slint:152
+msgctxt "ToolsView"
+msgid "Search by name, ID or structure"
+msgstr "Zoeken op naam, ID of structuur"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "All"
+msgstr "Alle"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "Incoming"
+msgstr "Inkomend"
+
+#: crates/sulaq-ui/ui/tools.slint:159
+msgctxt "ToolsView"
+msgid "Outgoing"
+msgstr "Uitgaand"
+
+#: crates/sulaq-ui/ui/tools.slint:169
+msgctxt "ToolsView"
+msgid "Name"
+msgstr "Naam"
+
+#: crates/sulaq-ui/ui/tools.slint:170
+msgctxt "ToolsView"
+msgid "Structure"
+msgstr "Structuur"
+
+#: crates/sulaq-ui/ui/tools.slint:176
+msgctxt "ToolsView"
+msgid "No headers found"
+msgstr "Geen headers gevonden"
+
+#: crates/sulaq-ui/ui/tools.slint:177
+msgctxt "ToolsView"
+msgid "Nothing in the catalog matches this search."
+msgstr "Niets in de catalogus past bij deze zoekopdracht."
+
+#: crates/sulaq-ui/ui/tools.slint:177
+msgctxt "ToolsView"
+msgid "No catalog is loaded yet. Connect to a hotel or check the header service in the settings."
+msgstr "Er is nog geen catalogus geladen. Maak verbinding met een hotel of controleer de headerdienst in de instellingen."
+
+#: crates/sulaq-ui/ui/tools.slint:187
+msgctxt "ToolsView"
+msgid "Double-click to use in the composer"
+msgstr "Dubbelklik om in de invoerregel te gebruiken"
+
+#: crates/sulaq-ui/ui/tools.slint:241
+msgctxt "ToolsView"
+msgid "Packet and expression"
+msgstr "Pakket en expressie"
+
+#: crates/sulaq-ui/ui/tools.slint:242
+msgctxt "ToolsView"
+msgid "Paste a logged packet or an expression. The other side updates while you type."
+msgstr "Plak een gelogd pakket of een expressie. De andere kant werkt bij terwijl je typt."
+
+#: crates/sulaq-ui/ui/tools.slint:251
+msgctxt "ToolsView"
+msgid "Packet"
+msgstr "Pakket"
+
+#: crates/sulaq-ui/ui/tools.slint:270
+msgctxt "ToolsView"
+msgid "Expression"
+msgstr "Expressie"
+
+#: crates/sulaq-ui/ui/tools.slint:282
+msgctxt "ToolsView"
+msgid "Numbers"
+msgstr "Getallen"
+
+#: crates/sulaq-ui/ui/tools.slint:283
+msgctxt "ToolsView"
+msgid "Each field converts while you type."
+msgstr "Elk veld rekent om terwijl je typt."
+
+#: crates/sulaq-ui/ui/tools.slint:286
+msgctxt "ToolsView"
+msgid "Integer"
+msgstr "Integer"
+
+#: crates/sulaq-ui/ui/tools.slint:295
+msgctxt "ToolsView"
+msgid "Short"
+msgstr "Short"
+
+#: crates/sulaq-ui/ui/tools.slint:318
+msgctxt "ToolsView"
+msgid "Notes, e.g. header IDs, test accounts or ideas."
+msgstr "Notities, bijv. header-ID's, testaccounts of ideeën."
+
+#: crates/sulaq-ui/ui/traffic.slint:61 crates/sulaq-ui/ui/traffic.slint:116 crates/sulaq-ui/ui/traffic.slint:61 crates/sulaq-ui/ui/traffic.slint:116
+msgctxt "PacketLine"
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: crates/sulaq-ui/ui/traffic.slint:278
+msgctxt "Inspector"
+msgid "No structure known for this packet."
+msgstr "Voor dit pakket is geen structuur bekend."
+
+#: crates/sulaq-ui/ui/traffic.slint:281
+msgctxt "Inspector"
+msgid "No expression for this packet."
+msgstr "Geen expressie voor dit pakket."
+
+#: crates/sulaq-ui/ui/traffic.slint:296
+msgctxt "Inspector"
+msgid "No packet selected"
+msgstr "Geen pakket geselecteerd"
+
+#: crates/sulaq-ui/ui/traffic.slint:297
+msgctxt "Inspector"
+msgid "Select a packet to see its expression, structure and bytes. Use ↑ and ↓ to move through the list."
+msgstr "Selecteer een pakket om de expressie, structuur en bytes te zien. Gebruik ↑ en ↓ om door de lijst te gaan."
+
+#: crates/sulaq-ui/ui/traffic.slint:320
+msgctxt "Inspector"
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: crates/sulaq-ui/ui/traffic.slint:325
+msgctxt "Inspector"
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: crates/sulaq-ui/ui/traffic.slint:325
+msgctxt "Inspector"
+msgid "Copy view"
+msgstr "Weergave kopiëren"
+
+#: crates/sulaq-ui/ui/traffic.slint:333
+msgctxt "Inspector"
+msgid "Edit in composer (Enter)"
+msgstr "Bewerken in invoerregel (Enter)"
+
+#: crates/sulaq-ui/ui/traffic.slint:338
+msgctxt "Inspector"
+msgid "More actions"
+msgstr "Meer acties"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "To client"
+msgstr "Naar client"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "To server"
+msgstr "Naar server"
+
+#: crates/sulaq-ui/ui/traffic.slint:343
+msgctxt "Inspector"
+msgid "{n} byte"
+msgid_plural "{n} bytes"
+msgstr[0] "{n} byte"
+msgstr[1] "{n} bytes"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Expression"
+msgstr "Expressie"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Structure"
+msgstr "Structuur"
+
+#: crates/sulaq-ui/ui/traffic.slint:355
+msgctxt "Inspector"
+msgid "Raw"
+msgstr "Ruw"
+
+#: crates/sulaq-ui/ui/traffic.slint:390
+msgctxt "Inspector"
+msgid "Resend"
+msgstr "Opnieuw versturen"
+
+#: crates/sulaq-ui/ui/traffic.slint:397
+msgctxt "Inspector"
+msgid "Hide header"
+msgstr "Header verbergen"
+
+#: crates/sulaq-ui/ui/traffic.slint:403
+msgctxt "Inspector"
+msgid "Block header"
+msgstr "Header blokkeren"
+
+#: crates/sulaq-ui/ui/traffic.slint:409
+msgctxt "Inspector"
+msgid "Create rule …"
+msgstr "Regel aanmaken …"
+
+#: crates/sulaq-ui/ui/traffic.slint:445
+msgctxt "Composer"
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+#: crates/sulaq-ui/ui/traffic.slint:489 crates/sulaq-ui/ui/traffic.slint:509
+msgctxt "Composer"
+msgid "To server"
+msgstr "Naar server"
+
+#: crates/sulaq-ui/ui/traffic.slint:489 crates/sulaq-ui/ui/traffic.slint:509
+msgctxt "Composer"
+msgid "To client"
+msgstr "Naar client"
+
+#: crates/sulaq-ui/ui/traffic.slint:514
+msgctxt "Composer"
+msgid "Direction comes from the expression"
+msgstr "Richting komt uit de expressie"
+
+#: crates/sulaq-ui/ui/traffic.slint:527
+msgctxt "Composer"
+msgid "Send a packet, e.g. {}"
+msgstr "Pakket versturen, bijv. {}"
+
+#: crates/sulaq-ui/ui/traffic.slint:596
+msgctxt "Composer"
+msgid "History (↑)"
+msgstr "Geschiedenis (↑)"
+
+#: crates/sulaq-ui/ui/traffic.slint:603
+msgctxt "Composer"
+msgid "Repeat … ({} running)"
+msgstr "Herhalen … ({} actief)"
+
+#: crates/sulaq-ui/ui/traffic.slint:603
+msgctxt "Composer"
+msgid "Repeat …"
+msgstr "Herhalen …"
+
+#: crates/sulaq-ui/ui/traffic.slint:611
+msgctxt "Composer"
+msgid "Send"
+msgstr "Versturen"
+
+#: crates/sulaq-ui/ui/traffic.slint:613
+msgctxt "Composer"
+msgid "Connect first to send packets."
+msgstr "Maak eerst verbinding om pakketten te versturen."
+
+#: crates/sulaq-ui/ui/traffic.slint:613
+msgctxt "Composer"
+msgid "Send (Enter). Shift+Enter adds a line."
+msgstr "Versturen (Enter). Shift+Enter voegt een regel toe."
+
+#: crates/sulaq-ui/ui/traffic.slint:628
+msgctxt "Composer"
+msgid "Sent recently"
+msgstr "Recent verstuurd"
+
+#: crates/sulaq-ui/ui/traffic.slint:683
+msgctxt "Composer"
+msgid "Repeat this packet"
+msgstr "Dit pakket herhalen"
+
+#: crates/sulaq-ui/ui/traffic.slint:690
+msgctxt "Composer"
+msgid "Every"
+msgstr "Elke"
+
+#: crates/sulaq-ui/ui/traffic.slint:709
+msgctxt "Composer"
+msgid "Add an offset with +, e.g. 1000+250."
+msgstr "Voeg een verschuiving toe met +, bijv. 1000+250."
+
+#: crates/sulaq-ui/ui/traffic.slint:717
+msgctxt "Composer"
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: crates/sulaq-ui/ui/traffic.slint:722
+msgctxt "Composer"
+msgid "Start"
+msgstr "Starten"
+
+#: crates/sulaq-ui/ui/traffic.slint:900
+msgctxt "TrafficView"
+msgid "Filter by name, ID or content"
+msgstr "Filteren op naam, ID of inhoud"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "All"
+msgstr "Alle"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "Incoming"
+msgstr "Inkomend"
+
+#: crates/sulaq-ui/ui/traffic.slint:907
+msgctxt "TrafficView"
+msgid "Outgoing"
+msgstr "Uitgaand"
+
+#: crates/sulaq-ui/ui/traffic.slint:917
+msgctxt "TrafficView"
+msgid "More filters"
+msgstr "Meer filters"
+
+#: crates/sulaq-ui/ui/traffic.slint:926
+msgctxt "TrafficView"
+msgid "{} of {}"
+msgstr "{} van {}"
+
+#: crates/sulaq-ui/ui/traffic.slint:926
+msgctxt "TrafficView"
+msgid "{n} packet"
+msgid_plural "{n} packets"
+msgstr[0] "{n} pakket"
+msgstr[1] "{n} pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:931
+msgctxt "TrafficView"
+msgid "Pause live view (Space)"
+msgstr "Liveweergave pauzeren (Spatiebalk)"
+
+#: crates/sulaq-ui/ui/traffic.slint:931
+msgctxt "TrafficView"
+msgid "Resume live view (Space)"
+msgstr "Liveweergave hervatten (Spatiebalk)"
+
+#: crates/sulaq-ui/ui/traffic.slint:937
+msgctxt "TrafficView"
+msgid "Clear list (Ctrl+L)"
+msgstr "Lijst wissen (Ctrl+L)"
+
+#: crates/sulaq-ui/ui/traffic.slint:943
+msgctxt "TrafficView"
+msgid "Import, export and display"
+msgstr "Importeren, exporteren en weergave"
+
+#: crates/sulaq-ui/ui/traffic.slint:948
+msgctxt "TrafficView"
+msgid "Hide inspector (Ctrl+I)"
+msgstr "Inspector verbergen (Ctrl+I)"
+
+#: crates/sulaq-ui/ui/traffic.slint:948
+msgctxt "TrafficView"
+msgid "Show inspector (Ctrl+I)"
+msgstr "Inspector tonen (Ctrl+I)"
+
+#: crates/sulaq-ui/ui/traffic.slint:972
+msgctxt "TrafficView"
+msgid "No header catalog is loaded, so packet names are missing. Check the header service."
+msgstr "Er is geen headercatalogus geladen, daarom ontbreken pakketnamen. Controleer de headerdienst."
+
+#: crates/sulaq-ui/ui/traffic.slint:973
+msgctxt "TrafficView"
+msgid "Open settings"
+msgstr "Instellingen openen"
+
+#: crates/sulaq-ui/ui/traffic.slint:988
+msgctxt "TrafficView"
+msgid "Time"
+msgstr "Tijd"
+
+#: crates/sulaq-ui/ui/traffic.slint:990
+msgctxt "TrafficView"
+msgid "Name"
+msgstr "Naam"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1309
+msgctxt "TrafficView"
+msgid "Raw"
+msgstr "Ruw"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1291
+msgctxt "TrafficView"
+msgid "Values"
+msgstr "Waarden"
+
+#: crates/sulaq-ui/ui/traffic.slint:992 crates/sulaq-ui/ui/traffic.slint:1300
+msgctxt "TrafficView"
+msgid "Expression"
+msgstr "Expressie"
+
+#: crates/sulaq-ui/ui/traffic.slint:1031
+msgctxt "TrafficView"
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: crates/sulaq-ui/ui/traffic.slint:1129
+msgctxt "TrafficView"
+msgid "No matching packets"
+msgstr "Geen passende pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:1130
+msgctxt "TrafficView"
+msgid "Waiting for traffic"
+msgstr "Wachten op verkeer"
+
+#: crates/sulaq-ui/ui/traffic.slint:1131
+msgctxt "TrafficView"
+msgid "Waiting for the client"
+msgstr "Wachten op de client"
+
+#: crates/sulaq-ui/ui/traffic.slint:1131
+msgctxt "TrafficView"
+msgid "No packets yet"
+msgstr "Nog geen pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:1132
+msgctxt "TrafficView"
+msgid "No packet matches the current filters."
+msgstr "Geen pakket past bij de huidige filters."
+
+#: crates/sulaq-ui/ui/traffic.slint:1133
+msgctxt "TrafficView"
+msgid "Packets appear as soon as the client sends or receives data."
+msgstr "Pakketten verschijnen zodra de client gegevens verstuurt of ontvangt."
+
+#: crates/sulaq-ui/ui/traffic.slint:1134
+msgctxt "TrafficView"
+msgid "As soon as the client connects to the hotel, its packets appear here live."
+msgstr "Zodra de client met het hotel verbindt, verschijnen de pakketten hier live."
+
+#: crates/sulaq-ui/ui/traffic.slint:1135
+msgctxt "TrafficView"
+msgid "Connect to a hotel on the left, or open a saved capture."
+msgstr "Maak links verbinding met een hotel of open een opgeslagen opname."
+
+#: crates/sulaq-ui/ui/traffic.slint:1138 crates/sulaq-ui/ui/traffic.slint:1261
+msgctxt "TrafficView"
+msgid "Reset filters"
+msgstr "Filters herstellen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1142 crates/sulaq-ui/ui/traffic.slint:1276
+msgctxt "TrafficView"
+msgid "Open capture …"
+msgstr "Opname openen …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1172
+msgctxt "TrafficView"
+msgid "{n} new packet"
+msgid_plural "{n} new packets"
+msgstr[0] "{n} nieuw pakket"
+msgstr[1] "{n} nieuwe pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:1172
+msgctxt "TrafficView"
+msgid "Jump to latest"
+msgstr "Naar de nieuwste"
+
+#: crates/sulaq-ui/ui/traffic.slint:1232
+msgctxt "TrafficView"
+msgid "Show only"
+msgstr "Alleen tonen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1234
+msgctxt "TrafficView"
+msgid "Blocked packets"
+msgstr "Geblokkeerde pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:1243
+msgctxt "TrafficView"
+msgid "Modified packets"
+msgstr "Gewijzigde pakketten"
+
+#: crates/sulaq-ui/ui/traffic.slint:1252
+msgctxt "TrafficView"
+msgid "Hidden headers"
+msgstr "Verborgen headers"
+
+#: crates/sulaq-ui/ui/traffic.slint:1254
+msgctxt "TrafficView"
+msgid "Show header {}"
+msgstr "Header {} tonen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1282
+msgctxt "TrafficView"
+msgid "Export visible packets …"
+msgstr "Zichtbare pakketten exporteren …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1282
+msgctxt "TrafficView"
+msgid "Export capture …"
+msgstr "Opname exporteren …"
+
+#: crates/sulaq-ui/ui/traffic.slint:1289
+msgctxt "TrafficView"
+msgid "Content column"
+msgstr "Inhoudskolom"
+
+#: crates/sulaq-ui/ui/traffic.slint:1319
+msgctxt "TrafficView"
+msgid "Wrap long packets"
+msgstr "Lange pakketten afbreken"
+
+#: crates/sulaq-ui/ui/traffic.slint:1337
+msgctxt "TrafficView"
+msgid "Copy expression"
+msgstr "Expressie kopiëren"
+
+#: crates/sulaq-ui/ui/traffic.slint:1342
+msgctxt "TrafficView"
+msgid "Expression copied"
+msgstr "Expressie gekopieerd"
+
+#: crates/sulaq-ui/ui/traffic.slint:1346
+msgctxt "TrafficView"
+msgid "Copy hex"
+msgstr "Hex kopiëren"
+
+#: crates/sulaq-ui/ui/traffic.slint:1351
+msgctxt "TrafficView"
+msgid "Hex copied"
+msgstr "Hex gekopieerd"
+
+#: crates/sulaq-ui/ui/traffic.slint:1356
+msgctxt "TrafficView"
+msgid "Edit in composer"
+msgstr "Bewerken in invoerregel"
+
+#: crates/sulaq-ui/ui/traffic.slint:1359
+msgctxt "TrafficView"
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/sulaq-ui/ui/traffic.slint:1363
+msgctxt "TrafficView"
+msgid "Resend"
+msgstr "Opnieuw versturen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1371
+msgctxt "TrafficView"
+msgid "Hide header {}"
+msgstr "Header {} verbergen"
+
+#: crates/sulaq-ui/ui/traffic.slint:1377
+msgctxt "TrafficView"
+msgid "Block header"
+msgstr "Header blokkeren"
+
+#: crates/sulaq-ui/ui/traffic.slint:1383
+msgctxt "TrafficView"
+msgid "Create rule …"
+msgstr "Regel aanmaken …"

@@ -1,0 +1,83 @@
+import { ScrollView } from "std-widgets.slint";
+import { Palette, Type, Space, Size, Format } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Toolbar, ViewTitle, Caption, Mono, SettingGroup, SettingRow } from "components.slint";
+
+export component DebugView inherits Rectangle {
+    in property <int> stored-packets: 0;
+    in property <int> ring-capacity: 0;
+    in property <string> ring-memory: "0 KB";
+    in property <string> last-seed-info;
+    in-out property <string> seed-count: "10000";
+
+    callback refresh();
+    callback seed-packets();
+
+    background: Palette.content;
+
+    VerticalLayout {
+        Toolbar {
+            ViewTitle {
+                title: "Debug";
+                detail: @tr("Only included in debug builds");
+            }
+            Rectangle { horizontal-stretch: 1; }
+            IconButton {
+                icon: @image-url("icons/arrows-clockwise.svg");
+                hint: @tr("Refresh");
+                clicked => { root.refresh(); }
+            }
+        }
+
+        ScrollView {
+            vertical-stretch: 1;
+
+            HorizontalLayout {
+                alignment: center;
+                padding: Space.s6;
+
+                VerticalLayout {
+                    width: min(Size.column, root.width - Space.s6 * 2);
+                    spacing: Space.s6;
+                    alignment: start;
+
+                    SettingGroup {
+                        title: @tr("Packet storage");
+                        SettingRow {
+                            label: @tr("Stored packets");
+                            Mono { text: Format.count(root.stored-packets); color: Palette.text-secondary; }
+                        }
+                        SettingRow {
+                            label: @tr("Ring capacity");
+                            Mono { text: Format.count(root.ring-capacity); color: Palette.text-secondary; }
+                        }
+                        SettingRow {
+                            label: @tr("Memory usage");
+                            last: true;
+                            Mono { text: root.ring-memory; color: Palette.text-secondary; }
+                        }
+                    }
+
+                    SettingGroup {
+                        title: @tr("Load test");
+                        detail: @tr("Adds synthetic packets to the log.");
+                        SettingRow {
+                            label: @tr("Count");
+                            detail: root.last-seed-info;
+                            last: true;
+                            TextField {
+                                width: Size.field-short;
+                                text <=> root.seed-count;
+                                mono: true;
+                            }
+                            Button {
+                                label: @tr("Generate");
+                                kind: ButtonKind.primary;
+                                clicked => { root.seed-packets(); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

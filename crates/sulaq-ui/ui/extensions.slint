@@ -1,0 +1,809 @@
+import { ListView, ScrollView } from "std-widgets.slint";
+import { Palette, Type, Space, Radius, Size, Overlay } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Select, Segmented, Switch, Toolbar, Heading, Body, Caption, Mono, Title, Icon, Spinner, EmptyState, InfoBar, Tag, MenuSurface, MenuItem, MenuSeparator, ExtIcon, VerticalSeparator, Separator } from "components.slint";
+
+export struct InstalledExtData {
+    filename: string,
+    title: string,
+    description: string,
+    summary: string,
+    author: string,
+    version: string,
+    status-label: string,
+    status-tone: string,
+    running: bool,
+    connected-id: int,
+    on-click-used: bool,
+    external: bool,
+    can-leave: bool,
+    can-delete: bool,
+    icon: image,
+    source-url: string,
+    readme-url: string,
+}
+
+export struct StoreExtData {
+    title: string,
+    description: string,
+    summary: string,
+    framework: string,
+    version: string,
+    clients: string,
+    install-state: string,
+    authors: string,
+    rating: int,
+    categories: string,
+    updated: string,
+    outdated: bool,
+    stable: bool,
+    language: string,
+    systems: string,
+    source-url: string,
+    readme-url: string,
+    icon: image,
+}
+
+export struct LogLineData {
+    text: string,
+    tone: string,
+}
+
+global ExtState {
+    public pure function label(ext: InstalledExtData) -> string {
+        return ext.external ? @tr("External") : ext.status-tone == "in" ? @tr("Connected") : ext.status-tone == "accent" ? @tr("Starting …") : ext.running ? @tr("Running") : @tr("Stopped");
+    }
+}
+
+component ExtRow inherits Rectangle {
+    in property <bool> selected: false;
+    callback clicked();
+
+    height: 60px;
+    clip: true;
+    background: root.selected ? Palette.select : touch.has-hover ? Palette.hover : transparent;
+
+    touch := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+        clicked => { root.clicked(); }
+    }
+
+    Rectangle {
+        x: Space.s4;
+        y: parent.height - 1px;
+        width: parent.width - Space.s4 * 2;
+        height: 1px;
+        background: Palette.line;
+        visible: !root.selected;
+    }
+
+    HorizontalLayout {
+        padding-left: Space.s4;
+        padding-right: Space.s3;
+        spacing: Space.s3;
+        @children
+    }
+}
+
+component DetailLine inherits HorizontalLayout {
+    in property <string> label;
+    in property <string> value;
+    in property <bool> mono: false;
+    spacing: Space.s3;
+    height: 22px;
+
+    Caption {
+        width: 92px;
+        text: root.label;
+        color: Palette.text-tertiary;
+    }
+    Text {
+        horizontal-stretch: 1;
+        min-width: 0px;
+        text: root.value != "" ? root.value : "–";
+        font-family: root.mono ? Type.mono : Type.ui;
+        font-size: Type.caption;
+        color: Palette.text;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+}
+
+component LogList inherits Rectangle {
+    in property <string> text;
+    in property <string> source;
+
+    property <bool> follow: true;
+    property <length> seen-height: 0px;
+    property <length> seen-y: 0px;
+
+    min-height: 0px;
+    clip: true;
+
+    changed source => {
+        root.follow = true;
+        scroll.content-y = min(0px, scroll.visible-height - scroll.content-height);
+        root.seen-y = scroll.content-y;
+    }
+
+    if root.text == "": EmptyState {
+        width: 100%;
+        height: 100%;
+        icon: @image-url("icons/scroll.svg");
+        title: @tr("No log entries yet");
+        detail: @tr("Output of the extension appears here.");
+        max-text: 240px;
+    }
+
+    scroll := ScrollView {
+        visible: root.text != "";
+        width: 100%;
+        height: 100%;
+        content-width: self.visible-width;
+        content-height: max(self.visible-height, log-input.preferred-height + Space.s2 * 2);
+
+        changed content-height => {
+            root.seen-height = self.content-height;
+            if root.follow {
+                self.content-y = min(0px, self.visible-height - self.content-height);
+                root.seen-y = self.content-y;
+            }
+        }
+
+        changed content-y => {
+            if self.content-y <= self.visible-height - self.content-height + 8px {
+                root.follow = true;
+            } else if root.follow && self.content-height == root.seen-height && self.content-y > root.seen-y + 1px {
+                root.follow = false;
+            }
+            root.seen-y = self.content-y;
+        }
+
+        log-input := TextInput {
+            x: Space.s4;
+            y: Space.s2;
+            width: max(0px, scroll.visible-width - Space.s4 - Space.s3);
+            height: max(self.preferred-height, scroll.visible-height - Space.s2 * 2);
+            text: root.text;
+            read-only: true;
+            single-line: false;
+            wrap: TextWrap.word-wrap;
+            font-family: Type.mono;
+            font-size: Type.caption;
+            color: Palette.text-secondary;
+            selection-background-color: Palette.text-selection;
+            selection-foreground-color: Palette.text;
+            vertical-alignment: top;
+        }
+    }
+}
+
+export component ExtensionsView inherits Rectangle {
+    in property <[InstalledExtData]> installed;
+    in property <[StoreExtData]> store-items;
+    in property <[LogLineData]> logs;
+    in property <string> log-text;
+    in property <int> extension-port: 9092;
+    in property <bool> store-loading: false;
+    in property <bool> store-stale: false;
+    in property <string> store-error;
+    in property <string> busy-key;
+    in-out property <string> action-error;
+
+    in-out property <int> subtab: 0;
+    in-out property <string> store-query;
+    in-out property <bool> compatible-only: true;
+    in-out property <bool> logs-open: false;
+    in-out property <string> log-filter;
+
+    callback open-store();
+    callback refresh-store();
+    callback store-filter-changed();
+    in property <[string]> store-categories;
+    in-out property <int> store-category: 0;
+    in-out property <int> store-sort: 0;
+    callback open-url(string);
+    callback open-ext-folder();
+    callback open-ext-dir(string);
+    callback install-ext-file();
+    callback leave-ext(int);
+    callback start-ext(string);
+    callback stop-ext(string);
+    callback restart-ext(string);
+    callback uninstall-ext(string);
+    callback click-ext(int);
+    callback install-store-ext(string);
+    callback update-store-ext(string);
+    callback filter-logs(string);
+    callback copy-logs();
+
+    in-out property <int> selected: -1;
+    property <bool> logs-copied: false;
+    property <int> store-selected: -1;
+
+    changed log-filter => { root.logs-copied = false; }
+    changed log-text => { root.logs-copied = false; }
+    property <bool> has-selection: root.subtab == 0 && root.selected >= 0 && root.selected < root.installed.length && root.installed[root.selected].filename == root.log-filter;
+    property <InstalledExtData> current: root.has-selection ? root.installed[root.selected] : { };
+    property <bool> has-store-selection: root.subtab == 1 && root.store-selected >= 0 && root.store-selected < root.store-items.length;
+    property <StoreExtData> store-current: root.has-store-selection ? root.store-items[root.store-selected] : { };
+    property <length> pane: root.width < 1000px ? 300px : Size.inspector;
+
+    function choose(index: int) {
+        if index == root.selected && root.has-selection {
+            root.selected = -1;
+            root.filter-logs("");
+        } else {
+            root.selected = index;
+            root.filter-logs(root.installed[index].filename);
+        }
+        root.logs-open = true;
+    }
+
+    function install(item: StoreExtData) {
+        if item.install-state == "different" {
+            root.update-store-ext(item.title);
+        } else {
+            root.install-store-ext(item.title);
+        }
+    }
+
+    init => {
+        if root.subtab == 0 {
+            root.logs-open = true;
+        }
+    }
+
+    background: Palette.content;
+
+    VerticalLayout {
+        Toolbar {
+            divider: root.subtab == 0;
+            Segmented {
+                options: [@tr("Installed"), @tr("Store")];
+                current <=> root.subtab;
+                changed(index) => {
+                    if index == 1 {
+                        root.logs-open = false;
+                        root.open-store();
+                    } else {
+                        root.logs-open = true;
+                    }
+                }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            if root.subtab == 0: Button {
+                has-icon: true;
+                icon: @image-url("icons/file-arrow-up.svg");
+                label: @tr("Install from file …");
+                clicked => { root.install-ext-file(); }
+            }
+            if root.subtab == 0: IconButton {
+                icon: @image-url("icons/folder-open.svg");
+                hint: @tr("Open extensions folder");
+                clicked => { root.open-ext-folder(); }
+            }
+            if root.subtab == 1 && root.store-loading: Spinner {
+                y: (parent.height - self.height) / 2;
+            }
+            if root.subtab == 1: IconButton {
+                icon: @image-url("icons/arrows-clockwise.svg");
+                hint: root.store-loading ? @tr("Loading …") : @tr("Reload store");
+                enabled: !root.store-loading;
+                clicked => { root.refresh-store(); }
+            }
+        }
+
+        if root.subtab == 1: Toolbar {
+            TextField {
+                min-width: Size.search-min;
+                preferred-width: Size.search;
+                max-width: 320px;
+                horizontal-stretch: 1;
+                text <=> root.store-query;
+                placeholder: @tr("Search the store");
+                has-icon: true;
+                icon: @image-url("icons/magnifying-glass.svg");
+                clearable: true;
+                edited => {
+                    root.store-selected = -1;
+                    root.store-filter-changed();
+                }
+            }
+            Select {
+                options: root.store-categories;
+                current <=> root.store-category;
+                hint: @tr("Category");
+                changed => {
+                    root.store-selected = -1;
+                    root.store-filter-changed();
+                }
+            }
+            Select {
+                options: [@tr("Most popular"), @tr("Recently updated"), @tr("Name")];
+                current <=> root.store-sort;
+                hint: @tr("Sort by");
+                changed => {
+                    root.store-selected = -1;
+                    root.store-filter-changed();
+                }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            Switch {
+                y: (parent.height - self.height) / 2;
+                label: @tr("Fits current client");
+                on <=> root.compatible-only;
+                toggled => {
+                    root.store-selected = -1;
+                    root.store-filter-changed();
+                }
+            }
+        }
+
+        if root.action-error != "": HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: 2;
+                text: root.action-error;
+                closed => { root.action-error = ""; }
+            }
+        }
+        if root.subtab == 1 && root.store-stale && !root.store-loading && root.store-items.length > 0: HorizontalLayout {
+            padding-left: Space.s3;
+            padding-right: Space.s3;
+            padding-top: Space.s2;
+            InfoBar {
+                kind: 0;
+                closable: false;
+                text: @tr("The store is unreachable. Showing the last saved list.");
+                action: @tr("Retry");
+                acted => { root.refresh-store(); }
+            }
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+
+            Rectangle {
+                horizontal-stretch: 1;
+                min-width: 320px;
+
+                if root.subtab == 0 && root.installed.length == 0: EmptyState {
+                    width: 100%;
+                    height: 100%;
+                    icon: @image-url("icons/puzzle-piece.svg");
+                    title: @tr("No extensions installed");
+                    detail: @tr("Install extensions from the store or from a file. Running extensions connect on port {}.", root.extension-port);
+                }
+
+                if root.subtab == 0 && root.installed.length > 0: ListView {
+                    width: 100%;
+                    height: 100%;
+                    for ext[index] in root.installed: ExtRow {
+                        selected: root.has-selection && index == root.selected;
+                        clicked => { root.choose(index); }
+
+                        ExtIcon {
+                            y: (parent.height - self.height) / 2;
+                            source: ext.icon;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            alignment: center;
+                            spacing: 2px;
+                            HorizontalLayout {
+                                spacing: Space.s2;
+                                Body {
+                                    horizontal-stretch: 0;
+                                    text: ext.title;
+                                    font-weight: Type.medium;
+                                }
+                                if ext.status-tone == "accent" || root.busy-key == ext.filename: Spinner {
+                                    size: 12px;
+                                    y: (parent.height - self.height) / 2;
+                                }
+                                Caption {
+                                    horizontal-stretch: 0;
+                                    text: ExtState.label(ext);
+                                    color: ext.status-tone == "in" || ext.external ? Palette.text-secondary : Palette.text-tertiary;
+                                }
+                                Rectangle { horizontal-stretch: 1; }
+                            }
+                            Caption {
+                                text: ext.summary;
+                            }
+                        }
+                        VerticalLayout {
+                            width: 96px;
+                            alignment: center;
+                            spacing: 2px;
+                            Caption {
+                                text: ext.version != "" ? "v" + ext.version : "";
+                                color: Palette.text-secondary;
+                                horizontal-alignment: right;
+                            }
+                            Caption {
+                                text: ext.author;
+                                color: Palette.text-tertiary;
+                                horizontal-alignment: right;
+                            }
+                        }
+                        if ext.connected-id >= 0 && ext.on-click-used: IconButton {
+                            y: (parent.height - self.height) / 2;
+                            icon: @image-url("icons/arrow-square-out.svg");
+                            hint: @tr("Open window");
+                            clicked => { root.click-ext(ext.connected-id); }
+                        }
+                        if !ext.external: IconButton {
+                            y: (parent.height - self.height) / 2;
+                            icon: ext.running ? @image-url("icons/stop.svg") : @image-url("icons/play.svg");
+                            hint: ext.running ? @tr("Stop") : @tr("Start");
+                            enabled: root.busy-key != ext.filename;
+                            clicked => {
+                                if ext.running {
+                                    root.stop-ext(ext.filename);
+                                } else {
+                                    root.start-ext(ext.filename);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if root.subtab == 1 && root.store-items.length == 0: EmptyState {
+                    width: 100%;
+                    height: 100%;
+                    icon: root.store-error != "" ? @image-url("icons/warning-circle.svg") : @image-url("icons/puzzle-piece.svg");
+                    title: root.store-loading ? @tr("Loading store …") : root.store-error != "" ? @tr("Store unreachable") : @tr("No matching extensions");
+                    detail: root.store-loading ? "" : root.store-error != "" ? root.store-error : @tr("Change the search or the filters.");
+                    if root.store-error != "" && !root.store-loading: Button {
+                        label: @tr("Retry");
+                        clicked => { root.refresh-store(); }
+                    }
+                }
+
+                if root.subtab == 1 && root.store-items.length > 0: ListView {
+                    width: 100%;
+                    height: 100%;
+                    for item[index] in root.store-items: ExtRow {
+                        selected: index == root.store-selected;
+                        clicked => { root.store-selected = index == root.store-selected ? -1 : index; }
+
+                        ExtIcon {
+                            y: (parent.height - self.height) / 2;
+                            source: item.icon;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            alignment: center;
+                            spacing: 2px;
+                            HorizontalLayout {
+                                spacing: Space.s2;
+                                Body {
+                                    horizontal-stretch: 0;
+                                    text: item.title;
+                                    font-weight: Type.medium;
+                                }
+                                if item.outdated: Tag {
+                                    y: (parent.height - self.height) / 2;
+                                    text: @tr("Outdated");
+                                }
+                                Rectangle { horizontal-stretch: 1; }
+                            }
+                            Caption {
+                                text: item.summary;
+                            }
+                        }
+                        VerticalLayout {
+                            width: 112px;
+                            alignment: center;
+                            spacing: 2px;
+                            Caption {
+                                text: item.authors;
+                                color: Palette.text-secondary;
+                                horizontal-alignment: right;
+                            }
+                            Caption {
+                                text: (item.framework != "" ? item.framework + " · " : "") + "★ " + item.rating;
+                                color: Palette.text-tertiary;
+                                horizontal-alignment: right;
+                            }
+                        }
+                    }
+                }
+            }
+
+            VerticalSeparator { }
+
+            Rectangle {
+                width: root.pane;
+                background: Palette.content;
+
+                if root.subtab == 0 && !root.has-selection: EmptyState {
+                    width: 100%;
+                    height: 100%;
+                    icon: @image-url("icons/puzzle-piece.svg");
+                    title: @tr("No extension selected");
+                    detail: @tr("Select an extension to see its details and log.");
+                    max-text: 240px;
+                }
+
+                if root.subtab == 0 && root.has-selection: VerticalLayout {
+                    padding-top: Space.s4;
+                    spacing: Space.s3;
+
+                    HorizontalLayout {
+                        padding-left: Space.s4;
+                        padding-right: Space.s3;
+                        spacing: Space.s3;
+                        ExtIcon {
+                            size: Size.ext-icon-large;
+                            source: root.current.icon;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            alignment: center;
+                            spacing: 2px;
+                            Title {
+                                text: root.current.title;
+                                wrap: word-wrap;
+                            }
+                            Caption {
+                                text: (root.current.version != "" ? "v" + root.current.version + " · " : "") + root.current.author;
+                                color: Palette.text-tertiary;
+                            }
+                            Caption {
+                                text: ExtState.label(root.current);
+                            }
+                        }
+                        IconButton {
+                            icon: @image-url("icons/x.svg");
+                            hint: @tr("Close");
+                            clicked => {
+                                root.selected = -1;
+                                root.filter-logs("");
+                            }
+                        }
+                    }
+
+                    if root.current.description != "": HorizontalLayout {
+                        padding-left: Space.s4;
+                        padding-right: Space.s4;
+                        Text {
+                            text: root.current.description;
+                            font-family: Type.ui;
+                            font-size: Type.body;
+                            color: Palette.text-secondary;
+                            wrap: word-wrap;
+                            overflow: elide;
+                            max-height: 72px;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        padding-left: Space.s4;
+                        padding-right: Space.s3;
+                        spacing: Space.s2;
+                        if !root.current.external: Button {
+                            kind: root.current.running ? ButtonKind.secondary : ButtonKind.primary;
+                            has-icon: true;
+                            icon: root.current.running ? @image-url("icons/stop.svg") : @image-url("icons/play.svg");
+                            label: root.current.running ? @tr("Stop") : @tr("Start");
+                            busy: root.busy-key == root.current.filename;
+                            clicked => {
+                                if root.current.running {
+                                    root.stop-ext(root.current.filename);
+                                } else {
+                                    root.start-ext(root.current.filename);
+                                }
+                            }
+                        }
+                        if root.current.connected-id >= 0 && root.current.on-click-used: Button {
+                            has-icon: true;
+                            icon: @image-url("icons/arrow-square-out.svg");
+                            label: @tr("Open window");
+                            clicked => { root.click-ext(root.current.connected-id); }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                        IconButton {
+                            icon: @image-url("icons/dots-three.svg");
+                            hint: @tr("More actions");
+                            clicked => { ext-menu.show(); }
+                        }
+                    }
+
+                    Separator { }
+
+                    HorizontalLayout {
+                        padding-left: Space.s4;
+                        padding-right: Space.s3;
+                        spacing: Space.s2;
+                        Heading {
+                            horizontal-stretch: 1;
+                            text: @tr("Log");
+                        }
+                        if root.log-text != "": IconButton {
+                            small: true;
+                            icon: root.logs-copied ? @image-url("icons/check.svg") : @image-url("icons/copy.svg");
+                            hint: root.logs-copied ? @tr("Copied") : @tr("Copy");
+                            clicked => {
+                                root.copy-logs();
+                                root.logs-copied = true;
+                                Overlay.show-toast(@tr("Copied"));
+                            }
+                        }
+                    }
+                    LogList {
+                        vertical-stretch: 1;
+                        text: root.log-text;
+                        source: root.log-filter;
+                    }
+                }
+
+                if root.subtab == 1 && !root.has-store-selection: EmptyState {
+                    width: 100%;
+                    height: 100%;
+                    icon: @image-url("icons/puzzle-piece.svg");
+                    title: @tr("No extension selected");
+                    detail: @tr("Select an extension to see details, supported clients and links.");
+                    max-text: 240px;
+                }
+
+                if root.has-store-selection: VerticalLayout {
+                    padding: Space.s4;
+                    spacing: Space.s3;
+
+                    HorizontalLayout {
+                        spacing: Space.s3;
+                        ExtIcon {
+                            size: Size.ext-icon-large;
+                            source: root.store-current.icon;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            alignment: center;
+                            spacing: 2px;
+                            Title {
+                                text: root.store-current.title;
+                                wrap: word-wrap;
+                            }
+                            Caption {
+                                text: root.store-current.authors;
+                                color: Palette.text-secondary;
+                            }
+                            Caption {
+                                text: root.store-current.version != "" ? "v" + root.store-current.version : "";
+                                color: Palette.text-tertiary;
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: root.store-current.description;
+                        font-family: Type.ui;
+                        font-size: Type.body;
+                        color: Palette.text-secondary;
+                        wrap: word-wrap;
+                        overflow: elide;
+                        max-height: 96px;
+                    }
+
+                    VerticalLayout {
+                        DetailLine { label: @tr("Framework"); value: root.store-current.language == "" || root.store-current.language == root.store-current.framework ? root.store-current.framework : root.store-current.framework + " · " + root.store-current.language; }
+                        DetailLine { label: @tr("Clients"); value: root.store-current.clients; }
+                        DetailLine { label: @tr("Systems"); value: root.store-current.systems; }
+                        DetailLine { label: @tr("Categories"); value: root.store-current.categories; }
+                        DetailLine { label: @tr("Updated"); value: root.store-current.updated; }
+                        DetailLine { label: @tr("Rating"); value: "★ " + root.store-current.rating; }
+                    }
+
+                    if root.store-current.outdated || !root.store-current.stable: HorizontalLayout {
+                        spacing: 6px;
+                        Icon {
+                            size: Size.icon-small;
+                            y: (parent.height - self.height) / 2;
+                            source: @image-url("icons/warning.svg");
+                            colorize: Palette.warning;
+                        }
+                        Caption {
+                            horizontal-stretch: 1;
+                            text: root.store-current.outdated ? @tr("Marked as outdated in the store.") : @tr("Marked as unstable in the store.");
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    Rectangle { vertical-stretch: 1; }
+
+                    if root.store-current.readme-url != "" || root.store-current.source-url != "": HorizontalLayout {
+                        spacing: Space.s1;
+                        if root.store-current.readme-url != "": Button {
+                            kind: ButtonKind.ghost;
+                            label: @tr("Readme");
+                            has-icon: true;
+                            icon: @image-url("icons/book-open.svg");
+                            clicked => { root.open-url(root.store-current.readme-url); }
+                        }
+                        if root.store-current.source-url != "": Button {
+                            kind: ButtonKind.ghost;
+                            label: @tr("Source code");
+                            has-icon: true;
+                            icon: @image-url("icons/code.svg");
+                            clicked => { root.open-url(root.store-current.source-url); }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    if root.store-current.install-state != "current": Button {
+                        fill: true;
+                        kind: ButtonKind.primary;
+                        busy: root.busy-key == root.store-current.title;
+                        label: root.busy-key == root.store-current.title ? (root.store-current.install-state == "different" ? @tr("Updating …") : @tr("Installing …")) :
+                            root.store-current.install-state == "different" ? @tr("Update") : @tr("Install");
+                        clicked => { root.install(root.store-current); }
+                    }
+                    if root.store-current.install-state == "current": Caption {
+                        height: Size.control;
+                        text: @tr("Installed");
+                        color: Palette.text-tertiary;
+                        horizontal-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+
+    ext-menu := PopupWindow {
+        x: root.width - Size.menu - Space.s3;
+        y: Space.s4 + Size.ext-icon-large + Space.s3 + 80px;
+        width: Size.menu;
+
+        MenuSurface {
+            if !root.current.external && root.current.running: MenuItem {
+                label: @tr("Restart");
+                has-icon: true;
+                icon: @image-url("icons/arrow-clockwise.svg");
+                clicked => { root.restart-ext(root.current.filename); }
+            }
+            if root.current.connected-id >= 0 && root.current.can-leave: MenuItem {
+                label: @tr("Disconnect");
+                has-icon: true;
+                icon: @image-url("icons/sign-out.svg");
+                clicked => { root.leave-ext(root.current.connected-id); }
+            }
+            if root.current.source-url != "": MenuItem {
+                label: @tr("Source code");
+                has-icon: true;
+                icon: @image-url("icons/code.svg");
+                clicked => { root.open-url(root.current.source-url); }
+            }
+            if root.current.readme-url != "": MenuItem {
+                label: @tr("Readme");
+                has-icon: true;
+                icon: @image-url("icons/book-open.svg");
+                clicked => { root.open-url(root.current.readme-url); }
+            }
+            if !root.current.external: MenuItem {
+                label: @tr("Open folder");
+                has-icon: true;
+                icon: @image-url("icons/folder-open.svg");
+                clicked => { root.open-ext-dir(root.current.filename); }
+            }
+            if !root.current.external && root.current.can-delete: MenuSeparator { }
+            if !root.current.external && root.current.can-delete: MenuItem {
+                label: @tr("Uninstall");
+                has-icon: true;
+                icon: @image-url("icons/trash.svg");
+                destructive: true;
+                clicked => {
+                    root.uninstall-ext(root.current.filename);
+                    root.selected = -1;
+                    root.filter-logs("");
+                }
+            }
+        }
+    }
+}

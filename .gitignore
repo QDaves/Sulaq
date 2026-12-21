@@ -1,0 +1,12 @@
+target/
+dist/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.rs.bk
+*.swp
+*.swo
+*~
+*.ppm
+*.key

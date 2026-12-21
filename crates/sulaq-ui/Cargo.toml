@@ -1,0 +1,17 @@
+[package]
+name = "sulaq-ui"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+debug-tools = []
+
+[dependencies]
+slint.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true
+
+[lints]
+workspace = true

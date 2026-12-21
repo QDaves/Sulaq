@@ -1,0 +1,1055 @@
+import { Palette, Type, Space, Radius, Size, Overlay, Format, Motion, Platform, System } from "tokens.slint";
+import { Button, ButtonKind, IconButton, TextField, Select, NavItem, TitleBar, Dialog, DialogActions, Body, Caption, Icon, Spinner, HintArea, TooltipLayer, ToastLayer, MenuSurface, MenuItem } from "components.slint";
+import { TrafficView, PacketRowData, PacketDetailData, ExcludeItemData } from "traffic.slint";
+import { RepeatsView, ScheduleDialog, HistoryItem, ScheduleRowData, ExpressionCheck } from "repeats.slint";
+import { RulesView, RuleRowData, RuleHeaderSuggestion } from "rules.slint";
+import { ExtensionsView, InstalledExtData, StoreExtData, LogLineData } from "extensions.slint";
+import { ToolsView, HeaderRowData } from "tools.slint";
+import { SettingsView, SessionRowData, RevokedRowData } from "settings.slint";
+import { DebugNavItem, BuildTag } from "@debug-slot";
+
+import { SessionItemData, SessionItem, ConnectionBlock } from "sidebar.slint";
+
+export { SessionItemData }
+
+export component SulaqShell inherits Rectangle {
+    in property <string> app-version;
+    in property <string> update-version;
+    in property <bool> update-offered: false;
+    in-out property <bool> update-check: true;
+    callback open-update();
+    callback update-check-changed(bool);
+    in property <bool> window-maximized: false;
+    callback window-drag();
+    callback window-resize(int);
+    property <bool> own-frame: Platform.system != System.macos;
+    callback window-minimize();
+    callback window-toggle-maximized();
+    callback window-close();
+
+    in-out property <bool> sidebar-open: true;
+    in-out property <int> active-tab: 0;
+    in property <[string]> client-options;
+    in-out property <int> client-index: 0;
+    in property <[string]> hotel-options: ["All Hotels (Auto)"];
+    in-out property <int> hotel-index: 0;
+    in property <bool> custom-hotel-visible: false;
+    in-out property <string> custom-hotel: "127.0.0.1:30000";
+    in property <bool> proxy-running: false;
+    in property <bool> session-connected: false;
+    in property <string> status-primary;
+    in property <string> status-version;
+    in-out property <string> connect-error;
+    in property <int> wait-elapsed;
+
+    in-out property <string> notice-text;
+    in-out property <int> notice-kind: 0;
+    in-out property <int> notice-tab: -1;
+
+    in property <int> ext-badge: 0;
+    in property <int> rules-active: 0;
+    in property <int> schedules-active: 0;
+    in property <bool> catalog-verified: false;
+    in property <string> catalog-version: "pending";
+    in property <int> catalog-entries: 0;
+    in property <bool> catalog-loading: false;
+    in property <int> confirmed-headers: 0;
+    in property <int> revoked-count: 0;
+    in property <int> extension-port: 9092;
+    in property <string> pac-url;
+
+    in property <[PacketRowData]> packet-rows;
+    in property <PacketDetailData> packet-detail;
+    in property <int> selected-seq: -1;
+    in-out property <int> selected-index: -1;
+    in property <int> incoming-count: 0;
+    in property <int> outgoing-count: 0;
+    in property <int> blocked-count: 0;
+    in property <int> stored-count: 0;
+    in property <[ExcludeItemData]> exclude-items;
+    in-out property <string> filter-query;
+    in-out property <int> filter-dir: 0;
+    in-out property <bool> filter-blocked: false;
+    in-out property <bool> filter-edited: false;
+    in-out property <bool> auto-scroll: true;
+    in-out property <int> inspector-tab: 0;
+    in-out property <int> packet-view: 0;
+    in-out property <bool> packet-wrap: true;
+    in property <[SessionItemData]> session-items;
+    in property <[SessionItemData]> session-overflow;
+    in property <int> session-count: 1;
+    in-out property <int> active-slot: 0;
+    in-out property <int> close-pending: -1;
+    in property <string> close-pending-name;
+    in property <bool> close-pending-live;
+    callback active-slot-changed();
+    callback new-session();
+    callback close-session(int);
+    callback close-session-confirmed();
+    callback cycle-session(int);
+    callback connect-error-dismissed();
+
+    pure function session-label(item: SessionItemData) -> string {
+        return item.state == 2 ? (item.account != "" ? item.account : item.host) : @tr("Session {}", item.slot + 1);
+    }
+    in-out property <bool> inspector-open: true;
+    in-out property <length> inspector-width: Size.inspector;
+
+    in-out property <int> inject-dir: 0;
+    in property <int> inject-auto-dir: -1;
+    in-out property <string> inject-expr;
+    in property <string> inject-validation;
+    in property <bool> inject-valid: true;
+    in-out property <string> inject-feedback;
+    in property <[HistoryItem]> inject-history;
+
+    in property <[RuleRowData]> rules;
+    in property <[RuleHeaderSuggestion]> rule-header-suggestions;
+    in-out property <int> rule-dir: 0;
+    in-out property <string> rule-header;
+    in-out property <int> rule-kind: 0;
+    in-out property <string> rule-find;
+    in-out property <string> rule-replace;
+    in-out property <int> rule-editing-id: 0;
+    in-out property <string> rule-error;
+
+    in property <[ScheduleRowData]> schedules;
+    in-out property <string> sched-label;
+    in-out property <int> sched-dir: 0;
+    in-out property <string> sched-expr;
+    in-out property <string> sched-interval: "1000";
+    in-out property <bool> schedule-dialog-open: false;
+
+    in property <[InstalledExtData]> installed-exts;
+    in property <[StoreExtData]> store-exts;
+    in property <[LogLineData]> ext-logs;
+    in property <string> ext-log-text;
+    in property <bool> store-loading: false;
+    in property <bool> store-stale: false;
+    in property <string> store-error;
+    in property <string> ext-busy-key;
+    in-out property <string> ext-action-error;
+    in-out property <int> ext-subtab: 0;
+    in-out property <string> store-query;
+    in-out property <bool> store-compatible-only: true;
+    in-out property <bool> logs-open: false;
+    in-out property <string> log-filter;
+    in-out property <int> ext-selected: -1;
+    in property <string> extension-ports;
+
+    in-out property <int> proxy-mode: 0;
+    in-out property <int> language-index: 0;
+    in-out property <int> theme-mode: 0;
+    in-out property <bool> keep-on-top: false;
+    in-out property <bool> always-admin: false;
+    in-out property <string> tool-int;
+    in-out property <string> tool-int-bytes;
+    in-out property <string> tool-short;
+    in-out property <string> tool-short-bytes;
+    in-out property <string> tool-packet;
+    in-out property <string> tool-expression;
+    in-out property <int> tools-tab: 0;
+    in property <bool> ca-installed: false;
+    in property <string> ca-message;
+    in property <bool> ca-required-prompt: false;
+    in property <bool> ca-busy: false;
+    in-out property <bool> runtime-prompt-open: false;
+    in property <string> runtime-prompt-title;
+    in property <string> runtime-prompt-detail;
+    in property <string> runtime-prompt-action;
+    in property <string> runtime-prompt-url;
+    in-out property <bool> socks-enabled: false;
+    in-out property <string> socks-host: "127.0.0.1";
+    in-out property <string> socks-port: "1080";
+    in-out property <string> socks-user;
+    in-out property <string> socks-pass;
+    in-out property <string> api-url: "";
+    in-out property <bool> use-custom-server: false;
+    in-out property <bool> use-sulek: false;
+    in property <string> api-message;
+    in property <[RevokedRowData]> revoked-headers;
+    in property <[HeaderRowData]> catalog-rows;
+    in-out property <string> header-query;
+    in-out property <int> header-dir: 0;
+    in property <[SessionRowData]> sessions;
+
+    callback client-changed(int);
+    callback hotel-changed(int);
+    callback toggle-proxy();
+
+    callback filter-changed();
+    callback select-packet(int);
+    callback close-inspector();
+    callback clear-log();
+    callback export-packets();
+    callback import-packets();
+    callback copy-detail(int);
+    callback inject-detail();
+    callback resend-detail();
+    callback hide-header(int);
+    callback add-exclude(int, string);
+    callback remove-exclude(int);
+    callback clear-excludes();
+    callback block-detail();
+    callback packet-view-changed(int);
+    callback packet-wrap-changed(bool);
+
+    callback validate-inject();
+    callback send-inject();
+    callback send-inject-to(int);
+    callback pick-history(int);
+    pure callback check-expression(string) -> ExpressionCheck;
+    pure callback describe-header(string, int) -> string;
+
+    callback add-rule();
+    callback cancel-rule-edit();
+    callback edit-rule(int);
+    callback toggle-rule(int, bool);
+    callback remove-rule(int);
+    callback toggle-all-rules(bool);
+    callback clear-rules();
+    callback rule-header-search(string, int);
+
+    callback add-schedule();
+    callback toggle-schedule(int, bool);
+    callback remove-schedule(int);
+    callback save-schedules();
+    callback load-schedules();
+
+    callback open-store();
+    callback refresh-store();
+    callback store-filter-changed();
+    callback open-ext-folder();
+    callback open-ext-dir(string);
+    callback open-url(string);
+    in property <[string]> store-categories;
+    in-out property <int> store-category: 0;
+    in-out property <int> store-sort: 0;
+    callback install-ext-file();
+    callback leave-ext(int);
+    callback header-search-changed();
+    callback start-ext(string);
+    callback stop-ext(string);
+    callback restart-ext(string);
+    callback uninstall-ext(string);
+    callback click-ext(int);
+    callback install-store-ext(string);
+    callback update-store-ext(string);
+    callback filter-logs(string);
+    callback copy-ext-logs();
+
+    callback mode-changed(int);
+    callback copy-pac();
+    callback install-ca();
+    callback remove-ca();
+    callback ca-accept();
+    callback ca-decline();
+    callback save-api-url();
+    callback use-custom-server-changed(bool);
+    callback use-sulek-changed(bool);
+    callback language-changed(int);
+    callback theme-mode-changed(int);
+    callback keep-on-top-changed(bool);
+    callback always-admin-changed(bool);
+    callback tool-edited(int, string);
+
+    property <bool> any-dialog: root.ca-required-prompt || root.runtime-prompt-open || root.schedule-dialog-open || root.close-pending >= 0;
+    property <length> sidebar-width: root.sidebar-open ? Size.sidebar : Size.sidebar-collapsed;
+
+    send-inject-to(direction) => {
+        root.inject-dir = direction;
+        root.send-inject();
+    }
+
+    function show(tab: int) {
+        if root.active-tab != tab {
+            Overlay.toast = "";
+        }
+        root.active-tab = tab;
+        Overlay.tip = "";
+        keys.focus();
+    }
+
+    init => { keys.focus(); }
+
+    changed any-dialog => {
+        if root.any-dialog {
+            Overlay.toast = "";
+        } else {
+            keys.focus();
+        }
+    }
+
+    public function open-rule-composer(header: string, direction: int) {
+        root.rule-editing-id = 0;
+        root.rule-header = header;
+        root.rule-dir = direction;
+        root.rule-kind = 0;
+        root.rule-find = "";
+        root.rule-replace = "";
+        root.rule-error = "";
+        root.show(2);
+    }
+
+    background: Palette.base;
+
+    keys := FocusScope {
+        enabled: !root.any-dialog;
+
+        KeyBinding { keys: @keys(Control + "1"); activated => { root.show(0); } }
+        KeyBinding { keys: @keys(Control + "2"); activated => { root.show(2); } }
+        KeyBinding { keys: @keys(Control + "3"); activated => { root.show(1); } }
+        KeyBinding { keys: @keys(Control + "4"); activated => { root.show(4); } }
+        KeyBinding { keys: @keys(Control + "5"); activated => { root.show(7); } }
+        KeyBinding { keys: @keys(Control + ","); activated => { root.show(5); } }
+        KeyBinding { keys: @keys(Control + "b"); activated => { root.sidebar-open = !root.sidebar-open; } }
+        KeyBinding { keys: @keys(Control + "t"); activated => { root.new-session(); } }
+        KeyBinding { keys: @keys(Control + Tab); activated => { root.cycle-session(1); } }
+        KeyBinding { keys: @keys(Control + Shift + Tab); activated => { root.cycle-session(-1); } }
+        KeyBinding {
+            keys: @keys(Control + "f");
+            activated => {
+                root.show(0);
+                traffic.focus-search();
+            }
+        }
+        KeyBinding {
+            keys: @keys(Control + "i");
+            enabled: root.active-tab == 0;
+            activated => { root.inspector-open = !root.inspector-open; }
+        }
+        KeyBinding {
+            keys: @keys(Control + "l");
+            enabled: root.active-tab == 0 && !traffic.typing;
+            activated => { root.clear-log(); }
+        }
+        KeyBinding {
+            keys: @keys(Control + "e");
+            enabled: root.active-tab == 0;
+            activated => { traffic.focus-composer(); }
+        }
+
+        VerticalLayout {
+            TitleBar {
+                maximized: root.window-maximized;
+                build-suffix: BuildTag.suffix;
+                language-index <=> root.language-index;
+                keep-on-top <=> root.keep-on-top;
+                language-changed(index) => { root.language-changed(index); }
+                keep-on-top-changed(value) => { root.keep-on-top-changed(value); }
+                theme-changed(mode) => {
+                    root.theme-mode = mode;
+                    root.theme-mode-changed(mode);
+                }
+                drag-started => { root.window-drag(); }
+                toggle-maximized => { root.window-toggle-maximized(); }
+                minimize => { root.window-minimize(); }
+                close => { root.window-close(); }
+            }
+
+            HorizontalLayout {
+                vertical-stretch: 1;
+
+                Rectangle {
+                    width: root.sidebar-width;
+                    background: Palette.base;
+
+                    VerticalLayout {
+                        padding-left: Space.s2;
+                        padding-right: Space.s2;
+                        padding-top: Space.s1;
+                        padding-bottom: Space.s2;
+                        spacing: 2px;
+
+                        ConnectionBlock {
+                            collapsed: !root.sidebar-open;
+                            client-options: root.client-options;
+                            client-index <=> root.client-index;
+                            hotel-options: root.hotel-options;
+                            hotel-index <=> root.hotel-index;
+                            custom-hotel-visible: root.custom-hotel-visible;
+                            custom-hotel <=> root.custom-hotel;
+                            proxy-running: root.proxy-running;
+                            session-connected: root.session-connected;
+                            status-primary: root.status-primary;
+                            status-version: root.status-version;
+                            connect-error <=> root.connect-error;
+                            wait-elapsed: root.wait-elapsed;
+                            client-changed(index) => { root.client-changed(index); }
+                            hotel-changed(index) => { root.hotel-changed(index); }
+                            toggle-proxy => { root.toggle-proxy(); }
+                            error-dismissed => { root.connect-error-dismissed(); }
+                        }
+
+                        Rectangle { height: Space.s3; }
+
+                        Rectangle {
+                            vertical-stretch: 0;
+                            clip: true;
+                            height: root.sidebar-open ?
+                                (Size.control-small + root.session-items.length * (Size.nav-item + 2px)) :
+                                ((root.session-items.length + (root.session-overflow.length > 0 ? 1 : 0) + 1) * (Size.nav-item + 2px) - 2px);
+                            animate height { duration: Motion.normal; easing: cubic-bezier(0.22, 1, 0.36, 1); }
+
+                            VerticalLayout {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                alignment: start;
+                                spacing: 2px;
+                                if root.sidebar-open: HorizontalLayout {
+                                    height: Size.control-small;
+                                    padding-left: Space.s2;
+                                    spacing: 2px;
+                                    Text {
+                                        horizontal-stretch: 1;
+                                        text: @tr("Sessions");
+                                        font-family: Type.ui;
+                                        font-size: Type.caption;
+                                        font-weight: Type.medium;
+                                        color: Palette.text-tertiary;
+                                        vertical-alignment: center;
+                                    }
+                                    if root.session-overflow.length > 0: Rectangle {
+                                        width: more-row.preferred-width;
+                                        height: Size.control-small;
+                                        border-radius: Radius.control;
+                                        background: more-touch.pressed ? Palette.base-active : more-touch.has-hover ? Palette.base-hover : transparent;
+                                        accessible-role: button;
+                                        accessible-label: @tr("{n} more session" | "{n} more sessions" % root.session-overflow.length);
+                                        accessible-action-default => { session-menu.show(); }
+
+                                        more-row := HorizontalLayout {
+                                            padding-left: Space.s2;
+                                            padding-right: 6px;
+                                            spacing: 3px;
+                                            Text {
+                                                text: @tr("{n} more" | "{n} more" % root.session-overflow.length);
+                                                font-family: Type.ui;
+                                                font-size: Type.caption;
+                                                font-weight: Type.medium;
+                                                color: more-touch.has-hover ? Palette.text : Palette.text-secondary;
+                                                vertical-alignment: center;
+                                            }
+                                            Icon {
+                                                y: (parent.height - self.height) / 2;
+                                                size: 12px;
+                                                source: @image-url("icons/caret-down.svg");
+                                                colorize: more-touch.has-hover ? Palette.text : Palette.text-secondary;
+                                            }
+                                        }
+                                        more-touch := HintArea {
+                                            hint: @tr("{n} more session" | "{n} more sessions" % root.session-overflow.length);
+                                            side: 2;
+                                            mouse-cursor: MouseCursor.pointer;
+                                            clicked => { session-menu.show(); }
+                                        }
+                                        session-menu := PopupWindow {
+                                            x: 0px;
+                                            y: parent.height + 4px;
+                                            width: Size.menu;
+                                            MenuSurface {
+                                                for item in root.session-overflow: MenuItem {
+                                                    label: item.state == 2 ? @tr("{} · Session {}", root.session-label(item), item.slot + 1) : root.session-label(item);
+                                                    shortcut: item.client;
+                                                    clicked => {
+                                                        root.active-slot = item.slot;
+                                                        root.active-slot-changed();
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    IconButton {
+                                        y: (parent.height - self.height) / 2;
+                                        small: true;
+                                        on-base: true;
+                                        icon: @image-url("icons/plus.svg");
+                                        hint: @tr("New session (Ctrl+T)");
+                                        hint-side: 1;
+                                        clicked => { root.new-session(); }
+                                    }
+                                }
+                                for item in root.session-items: SessionItem {
+                                    number: item.slot + 1;
+                                    label: root.session-label(item);
+                                    hint: root.session-label(item) + " · " + item.client + (item.port > 0 ? " · " + @tr("Port {}", item.port) : "");
+                                    state: item.state;
+                                    active: root.active-slot == item.slot;
+                                    collapsed: !root.sidebar-open;
+                                    closable: root.session-count > 1;
+                                    clicked => {
+                                        root.active-slot = item.slot;
+                                        root.active-slot-changed();
+                                    }
+                                    close => { root.close-session(item.slot); }
+                                }
+                                if !root.sidebar-open && root.session-overflow.length > 0: NavItem {
+                                    collapsed: true;
+                                    label: @tr("{n} more session" | "{n} more sessions" % root.session-overflow.length);
+                                    icon: @image-url("icons/dots-three.svg");
+                                    clicked => { collapsed-menu.show(); }
+
+                                    collapsed-menu := PopupWindow {
+                                        x: parent.width + 4px;
+                                        y: 0px;
+                                        width: Size.menu;
+                                        MenuSurface {
+                                            for item in root.session-overflow: MenuItem {
+                                                label: item.state == 2 ? @tr("{} · Session {}", root.session-label(item), item.slot + 1) : root.session-label(item);
+                                                shortcut: item.client;
+                                                clicked => {
+                                                    root.active-slot = item.slot;
+                                                    root.active-slot-changed();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if !root.sidebar-open: NavItem {
+                                    collapsed: true;
+                                    label: @tr("New session");
+                                    hint: @tr("New session (Ctrl+T)");
+                                    icon: @image-url("icons/plus.svg");
+                                    clicked => { root.new-session(); }
+                                }
+                            }
+                        }
+
+                        Rectangle { height: Space.s2; }
+
+                        NavItem {
+                            collapsed: !root.sidebar-open;
+                            label: @tr("Packets");
+                            hint: root.sidebar-open ? "" : @tr("Packets (Ctrl+1)");
+                            icon: @image-url("icons/pulse.svg");
+                            active: root.active-tab == 0;
+                            clicked => { root.show(0); }
+                        }
+                        NavItem {
+                            collapsed: !root.sidebar-open;
+                            label: @tr("Rules");
+                            hint: root.sidebar-open ? "" : @tr("Rules (Ctrl+2)");
+                            icon: @image-url("icons/list-checks.svg");
+                            count: root.rules-active > 0 ? root.rules-active : "";
+                            active: root.active-tab == 2;
+                            clicked => { root.show(2); }
+                        }
+                        NavItem {
+                            collapsed: !root.sidebar-open;
+                            label: @tr("Repeats");
+                            hint: root.sidebar-open ? "" : @tr("Repeats (Ctrl+3)");
+                            icon: @image-url("icons/repeat.svg");
+                            count: root.schedules-active > 0 ? root.schedules-active : "";
+                            active: root.active-tab == 1;
+                            clicked => { root.show(1); }
+                        }
+
+                        Rectangle { height: Space.s3; }
+
+                        NavItem {
+                            collapsed: !root.sidebar-open;
+                            label: @tr("Extensions");
+                            hint: root.sidebar-open ? "" : @tr("Extensions (Ctrl+4)");
+                            icon: @image-url("icons/puzzle-piece.svg");
+                            active: root.active-tab == 4;
+                            clicked => { root.show(4); }
+                        }
+                        NavItem {
+                            collapsed: !root.sidebar-open;
+                            label: @tr("Tools");
+                            hint: root.sidebar-open ? "" : @tr("Tools (Ctrl+5)");
+                            icon: @image-url("icons/wrench.svg");
+                            active: root.active-tab == 7;
+                            clicked => { root.show(7); }
+                        }
+                        DebugNavItem {
+                            collapsed: !root.sidebar-open;
+                            active: root.active-tab == 6;
+                            clicked => { root.show(6); }
+                        }
+
+                        Rectangle { vertical-stretch: 1; }
+
+                        if root.update-version != "": NavItem {
+                            collapsed: !root.sidebar-open;
+                            strong: true;
+                            label: @tr("Update {}", root.update-version);
+                            hint: @tr("Sulaq {} is available. Opens the download page.", root.update-version);
+                            icon: @image-url("icons/download-simple.svg");
+                            clicked => { root.open-update(); }
+                        }
+                        if root.sidebar-open: HorizontalLayout {
+                            spacing: Space.s1;
+                            NavItem {
+                                horizontal-stretch: 1;
+                                label: @tr("Settings");
+                                icon: @image-url("icons/gear-six.svg");
+                                active: root.active-tab == 5;
+                                clicked => { root.show(5); }
+                            }
+                            IconButton {
+                                y: (parent.height - self.height) / 2;
+                                small: true;
+                                on-base: true;
+                                icon: @image-url("icons/sidebar-simple.svg");
+                                hint: @tr("Collapse sidebar (Ctrl+B)");
+                                hint-side: 1;
+                                clicked => { root.sidebar-open = false; }
+                            }
+                        }
+                        if !root.sidebar-open: NavItem {
+                            collapsed: true;
+                            label: @tr("Settings");
+                            hint: @tr("Settings (Ctrl+,)");
+                            icon: @image-url("icons/gear-six.svg");
+                            active: root.active-tab == 5;
+                            clicked => { root.show(5); }
+                        }
+                        if !root.sidebar-open: NavItem {
+                            collapsed: true;
+                            label: @tr("Expand sidebar (Ctrl+B)");
+                            icon: @image-url("icons/sidebar-simple.svg");
+                            clicked => { root.sidebar-open = true; }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    horizontal-stretch: 1;
+
+                    panel := Rectangle {
+                        x: 0;
+                        y: 0;
+                        width: parent.width + 1px;
+                        height: parent.height + 1px;
+                        background: Palette.content;
+                        border-top-left-radius: Radius.panel;
+                        border-width: 1px;
+                        border-color: Palette.stroke;
+                        clip: true;
+
+                        Rectangle {
+                            x: 1px;
+                            y: 1px;
+                            width: parent.width - 2px;
+                            height: parent.height - 2px;
+                            border-top-left-radius: Radius.panel - 1px;
+                            clip: true;
+
+                            traffic := TrafficView {
+                                visible: root.active-tab == 0;
+                                width: parent.width;
+                                height: parent.height;
+                                rows: root.packet-rows;
+                                connected: root.session-connected;
+                                waiting: root.proxy-running && !root.session-connected;
+                                detail: root.packet-detail;
+                                selected-seq: root.selected-seq;
+                                selected-index <=> root.selected-index;
+                                session: root.active-slot;
+                                exclude-items: root.exclude-items;
+                                stored-count: root.stored-count;
+                                catalog-version: root.catalog-version;
+                                catalog-entries: root.catalog-entries;
+                                catalog-loading: root.catalog-loading;
+                                notice-text: root.notice-tab == 0 ? root.notice-text : "";
+                                notice-kind: root.notice-kind;
+                                filter-query <=> root.filter-query;
+                                filter-dir <=> root.filter-dir;
+                                filter-blocked <=> root.filter-blocked;
+                                filter-edited <=> root.filter-edited;
+                                auto-scroll <=> root.auto-scroll;
+                                inspector-tab <=> root.inspector-tab;
+                                packet-view <=> root.packet-view;
+                                packet-wrap <=> root.packet-wrap;
+                                inspector-open <=> root.inspector-open;
+                                inspector-width <=> root.inspector-width;
+                                inject-dir <=> root.inject-dir;
+                                inject-auto-dir: root.inject-auto-dir;
+                                inject-expr <=> root.inject-expr;
+                                inject-validation: root.inject-validation;
+                                inject-valid: root.inject-valid;
+                                inject-feedback <=> root.inject-feedback;
+                                inject-history: root.inject-history;
+                                schedules-active: root.schedules-active;
+                                sched-interval <=> root.sched-interval;
+                                packet-view-changed(index) => { root.packet-view-changed(index); }
+                                packet-wrap-changed(wrap) => { root.packet-wrap-changed(wrap); }
+                                filter-changed => { root.filter-changed(); }
+                                select-packet(seq) => { root.select-packet(seq); }
+                                close-inspector => { root.close-inspector(); }
+                                clear-log => { root.clear-log(); }
+                                export-packets => { root.export-packets(); }
+                                import-packets => { root.import-packets(); }
+                                copy-detail(tab) => { root.copy-detail(tab); }
+                                inject-detail => { root.inject-detail(); }
+                                resend-detail => { root.resend-detail(); }
+                                hide-header(id) => { root.hide-header(id); }
+                                add-exclude(kind, value) => { root.add-exclude(kind, value); }
+                                remove-exclude(id) => { root.remove-exclude(id); }
+                                clear-excludes => { root.clear-excludes(); }
+                                block-detail => { root.block-detail(); }
+                                create-rule(header, direction) => { root.open-rule-composer(header, direction); }
+                                validate-inject => { root.validate-inject(); }
+                                send-inject-to(direction) => { root.send-inject-to(direction); }
+                                pick-history(index) => { root.pick-history(index); }
+                                start-repeat(direction) => {
+                                    root.sched-label = "";
+                                    root.sched-expr = root.inject-expr;
+                                    root.sched-dir = direction;
+                                    root.add-schedule();
+                                }
+                                dismiss-notice => { root.notice-text = ""; }
+                                open-settings => { root.show(5); }
+                                connect => { root.toggle-proxy(); }
+                            }
+
+                            if root.active-tab == 1: RepeatsView {
+                                width: parent.width;
+                                height: parent.height;
+                                connected: root.session-connected;
+                                schedules: root.schedules;
+                                active-count: root.schedules-active;
+                                notice-text: root.notice-tab == 1 ? root.notice-text : "";
+                                notice-kind: root.notice-kind;
+                                new-schedule => {
+                                    root.sched-label = "";
+                                    root.sched-expr = "";
+                                    root.sched-dir = 0;
+                                    root.schedule-dialog-open = true;
+                                }
+                                toggle-schedule(id, enabled) => { root.toggle-schedule(id, enabled); }
+                                remove-schedule(id) => { root.remove-schedule(id); }
+                                save-schedules => { root.save-schedules(); }
+                                load-schedules => { root.load-schedules(); }
+                                dismiss-notice => { root.notice-text = ""; }
+                            }
+
+                            if root.active-tab == 2: RulesView {
+                                width: parent.width;
+                                height: parent.height;
+                                rules: root.rules;
+                                active-count: root.rules-active;
+                                notice-text: root.notice-tab == 2 ? root.notice-text : "";
+                                notice-kind: root.notice-kind;
+                                catalog-loaded: root.session-connected && root.catalog-entries > 0 && root.catalog-version != "" && root.catalog-version != "pending";
+                                header-suggestions: root.rule-header-suggestions;
+                                draft-kind <=> root.rule-kind;
+                                draft-dir <=> root.rule-dir;
+                                draft-header <=> root.rule-header;
+                                draft-find <=> root.rule-find;
+                                draft-replace <=> root.rule-replace;
+                                editing-id <=> root.rule-editing-id;
+                                error: root.rule-error;
+                                describe-header(text, direction) => { return root.describe-header(text, direction); }
+                                check-expression(text) => { return root.check-expression(text); }
+                                header-query-changed(text, direction) => { root.rule-header-search(text, direction); }
+                                submit-rule => { root.add-rule(); }
+                                cancel-edit => { root.cancel-rule-edit(); }
+                                edit-rule(id) => { root.edit-rule(id); }
+                                toggle-rule(id, enabled) => { root.toggle-rule(id, enabled); }
+                                remove-rule(id) => { root.remove-rule(id); }
+                                toggle-all-rules(enabled) => { root.toggle-all-rules(enabled); }
+                                clear-rules => { root.clear-rules(); }
+                                dismiss-notice => { root.notice-text = ""; }
+                            }
+
+                            if root.active-tab == 7: ToolsView {
+                                width: parent.width;
+                                height: parent.height;
+                                tab <=> root.tools-tab;
+                                int-value <=> root.tool-int;
+                                int-bytes <=> root.tool-int-bytes;
+                                short-value <=> root.tool-short;
+                                short-bytes <=> root.tool-short-bytes;
+                                packet <=> root.tool-packet;
+                                expression <=> root.tool-expression;
+                                header-query <=> root.header-query;
+                                header-dir <=> root.header-dir;
+                                catalog-rows: root.catalog-rows;
+                                catalog-verified: root.catalog-verified;
+                                catalog-version: root.catalog-version;
+                                catalog-entries: root.catalog-entries;
+                                edited(index, value) => { root.tool-edited(index, value); }
+                                header-search-changed => { root.header-search-changed(); }
+                                compose(expression, direction) => {
+                                    root.inject-expr = expression;
+                                    root.inject-dir = direction;
+                                    root.validate-inject();
+                                    root.show(0);
+                                    traffic.focus-composer();
+                                }
+                            }
+
+                            if root.active-tab == 4: ExtensionsView {
+                                width: parent.width;
+                                height: parent.height;
+                                installed: root.installed-exts;
+                                store-items: root.store-exts;
+                                logs: root.ext-logs;
+                                log-text: root.ext-log-text;
+                                extension-port: root.extension-port;
+                                store-loading: root.store-loading;
+                                store-stale: root.store-stale;
+                                store-error: root.store-error;
+                                busy-key: root.ext-busy-key;
+                                action-error <=> root.ext-action-error;
+                                subtab <=> root.ext-subtab;
+                                store-query <=> root.store-query;
+                                compatible-only <=> root.store-compatible-only;
+                                logs-open <=> root.logs-open;
+                                log-filter <=> root.log-filter;
+                                selected <=> root.ext-selected;
+                                store-categories: root.store-categories;
+                                store-category <=> root.store-category;
+                                store-sort <=> root.store-sort;
+                                open-store => { root.open-store(); }
+                                refresh-store => { root.refresh-store(); }
+                                store-filter-changed => { root.store-filter-changed(); }
+                                open-ext-folder => { root.open-ext-folder(); }
+                                open-ext-dir(name) => { root.open-ext-dir(name); }
+                                open-url(url) => { root.open-url(url); }
+                                install-ext-file => { root.install-ext-file(); }
+                                leave-ext(id) => { root.leave-ext(id); }
+                                start-ext(name) => { root.start-ext(name); }
+                                stop-ext(name) => { root.stop-ext(name); }
+                                restart-ext(name) => { root.restart-ext(name); }
+                                uninstall-ext(name) => { root.uninstall-ext(name); }
+                                click-ext(id) => { root.click-ext(id); }
+                                install-store-ext(title) => { root.install-store-ext(title); }
+                                update-store-ext(title) => { root.update-store-ext(title); }
+                                filter-logs(source) => { root.filter-logs(source); }
+                                copy-logs => { root.copy-ext-logs(); }
+                            }
+
+                            if root.active-tab == 5: SettingsView {
+                                width: parent.width;
+                                height: parent.height;
+                                always-admin <=> root.always-admin;
+                                theme-mode <=> root.theme-mode;
+                                always-admin-changed(value) => { root.always-admin-changed(value); }
+                                theme-mode-changed(value) => { root.theme-mode-changed(value); }
+                                update-offered: root.update-offered;
+                                update-check <=> root.update-check;
+                                update-check-changed(value) => { root.update-check-changed(value); }
+                                proxy-running: root.proxy-running;
+                                app-version: root.app-version;
+                                build-suffix: BuildTag.suffix;
+                                extension-ports: root.extension-ports;
+                                proxy-mode <=> root.proxy-mode;
+                                pac-url: root.pac-url;
+                                ca-installed: root.ca-installed;
+                                ca-message: root.ca-message;
+                                ca-busy: root.ca-busy;
+                                socks-enabled <=> root.socks-enabled;
+                                socks-host <=> root.socks-host;
+                                socks-port <=> root.socks-port;
+                                socks-user <=> root.socks-user;
+                                socks-pass <=> root.socks-pass;
+                                api-url <=> root.api-url;
+                                use-custom-server <=> root.use-custom-server;
+                                use-sulek <=> root.use-sulek;
+                                api-message: root.api-message;
+                                catalog-verified: root.catalog-verified;
+                                catalog-version: root.catalog-version;
+                                catalog-entries: root.catalog-entries;
+                                confirmed-headers: root.confirmed-headers;
+                                mode-changed(mode) => { root.mode-changed(mode); }
+                                copy-pac => { root.copy-pac(); }
+                                install-ca => { root.install-ca(); }
+                                remove-ca => { root.remove-ca(); }
+                                save-api-url => { root.save-api-url(); }
+                                use-custom-server-changed(value) => { root.use-custom-server-changed(value); }
+                                use-sulek-changed(value) => { root.use-sulek-changed(value); }
+                            }
+
+                            Rectangle {
+                                visible: root.active-tab == 6;
+                                width: parent.width;
+                                height: parent.height;
+                                VerticalLayout {
+                                    @children
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if root.runtime-prompt-open: Dialog {
+        title: root.runtime-prompt-title;
+        detail: root.runtime-prompt-detail;
+        has-icon: true;
+        icon: @image-url("icons/download-simple.svg");
+        dismissed => { root.runtime-prompt-open = false; }
+        DialogActions {
+            Button {
+                label: @tr("Cancel");
+                kind: ButtonKind.ghost;
+                clicked => { root.runtime-prompt-open = false; }
+            }
+            Button {
+                label: root.runtime-prompt-action != "" ? root.runtime-prompt-action : @tr("Download");
+                kind: ButtonKind.primary;
+                clicked => {
+                    root.open-url(root.runtime-prompt-url);
+                    root.runtime-prompt-open = false;
+                }
+            }
+        }
+    }
+
+    if root.ca-required-prompt: Dialog {
+        title: @tr("Certificate required");
+        detail: Platform.system == System.windows ? @tr("The HTML5 client uses an encrypted connection. To read it, Sulaq installs a local root certificate in your user certificate store. Windows asks you to confirm it once.") :
+            Platform.system == System.macos ? @tr("The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to your login keychain. macOS asks for your password once.") :
+            @tr("The HTML5 client uses an encrypted connection. To read it, Sulaq adds a local root certificate to the certificate stores of your browsers. Restart the browser afterwards.");
+        has-icon: true;
+        icon: @image-url("icons/shield-check.svg");
+        dismissed => { root.ca-decline(); }
+        DialogActions {
+            Button {
+                label: @tr("Cancel");
+                kind: ButtonKind.ghost;
+                clicked => { root.ca-decline(); }
+            }
+            Button {
+                label: @tr("Install and connect");
+                kind: ButtonKind.primary;
+                clicked => { root.ca-accept(); }
+            }
+        }
+    }
+
+    if root.close-pending >= 0: Dialog {
+        title: root.close-pending-live ? @tr("Disconnect and close {}?", root.close-pending-name) : @tr("Close {}?", root.close-pending-name);
+        detail: root.close-pending-live ? @tr("The game connection of this session ends, its extensions stop and its repeats are removed.") : @tr("The extensions of this session stop and its repeats are removed.");
+        dismissed => { root.close-pending = -1; }
+        DialogActions {
+            Button {
+                label: @tr("Keep open");
+                kind: ButtonKind.ghost;
+                clicked => { root.close-pending = -1; }
+            }
+            Button {
+                label: root.close-pending-live ? @tr("Disconnect and close") : @tr("Close session");
+                kind: ButtonKind.danger;
+                clicked => { root.close-session-confirmed(); }
+            }
+        }
+    }
+
+    if root.schedule-dialog-open: ScheduleDialog {
+        connected: root.session-connected;
+        draft-label <=> root.sched-label;
+        draft-dir <=> root.sched-dir;
+        draft-expr <=> root.sched-expr;
+        draft-interval <=> root.sched-interval;
+        check-expression(text) => { return root.check-expression(text); }
+        start => {
+            root.add-schedule();
+            root.schedule-dialog-open = false;
+        }
+        dismissed => { root.schedule-dialog-open = false; }
+    }
+
+    TooltipLayer {
+        width: root.width;
+        height: root.height;
+    }
+
+    ToastLayer {
+        x: root.sidebar-width;
+        width: root.width - root.sidebar-width;
+        height: root.height;
+        top: root.height - 34px - 76px;
+    }
+
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: 6px;
+        y: 0;
+        width: parent.width - 12px;
+        height: 4px;
+        mouse-cursor: ns-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(0);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: 6px;
+        y: parent.height - 5px;
+        width: parent.width - 12px;
+        height: 5px;
+        mouse-cursor: ns-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(1);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: parent.width - 5px;
+        y: Size.titlebar;
+        width: 5px;
+        height: parent.height - Size.titlebar - 6px;
+        mouse-cursor: ew-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(2);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: 0;
+        y: 6px;
+        width: 5px;
+        height: parent.height - 12px;
+        mouse-cursor: ew-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(3);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: 0;
+        y: 0;
+        width: 6px;
+        height: 6px;
+        mouse-cursor: nwse-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(4);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: 0;
+        y: parent.height - 6px;
+        width: 6px;
+        height: 6px;
+        mouse-cursor: nesw-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(6);
+            }
+        }
+    }
+    if root.own-frame && !root.window-maximized: TouchArea {
+        x: parent.width - 6px;
+        y: parent.height - 6px;
+        width: 6px;
+        height: 6px;
+        mouse-cursor: nwse-resize;
+        pointer-event(event) => {
+            if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                root.window-resize(7);
+            }
+        }
+    }
+}

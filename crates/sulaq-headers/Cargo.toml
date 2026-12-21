@@ -1,0 +1,29 @@
+[package]
+name = "sulaq-headers"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+debug-tools = ["sulaq-packet/debug-tools"]
+
+[dependencies]
+base64 = { workspace = true }
+ed25519-dalek = { workspace = true }
+tracing = { workspace = true }
+flate2 = { workspace = true }
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_span = { workspace = true }
+rayon = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sulaq-packet = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

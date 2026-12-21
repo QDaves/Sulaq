@@ -1,0 +1,5746 @@
+[
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 7,
+    "name": "SilverBalance",
+    "marker": "probe:1892",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 147,
+    "name": "OfficialRooms",
+    "marker": "probe:1175",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 341,
+    "name": "FurniListRemove",
+    "marker": "sq04",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 370,
+    "name": "ExtendedProfileChanged",
+    "marker": "sq11",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 502,
+    "name": "FaqSearchResults",
+    "marker": "probe:3642",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 675,
+    "name": "ObjectUpdate",
+    "marker": "probe:2644",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 686,
+    "name": "ItemAdd",
+    "marker": "sq04",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 775,
+    "name": "MarketplaceCanMakeOfferResult",
+    "marker": "probe:721",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 776,
+    "name": "GuestRoomSearchResult",
+    "marker": "probe:2020",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 911,
+    "name": "Ping",
+    "marker": "interval:60s",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 933,
+    "name": "GroupDetailsChanged",
+    "marker": "dual:flash949",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 937,
+    "name": "CarryObject",
+    "marker": "air:3732",
+    "basis": "content"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 957,
+    "name": "FurnitureLabelsAndRegions",
+    "marker": "dual:entryorder",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1183,
+    "name": "FurniListRemoveMultiple",
+    "marker": "dual:trade",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1235,
+    "name": "RoomProperty",
+    "marker": "air:1825",
+    "basis": "content"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1269,
+    "name": "TradingItemList",
+    "marker": "sq07",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1284,
+    "name": "DiceValue",
+    "marker": "sq03",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1479,
+    "name": "TradingClose",
+    "marker": "sq07",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1669,
+    "name": "UserChange",
+    "marker": "sq06",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1675,
+    "name": "PetAddedToInventory",
+    "marker": "probe:944",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1711,
+    "name": "Sleep",
+    "marker": "probe:1244",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1830,
+    "name": "BotRemovedFromInventory",
+    "marker": "probe:715",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1860,
+    "name": "FriendListUpdate",
+    "marker": "probe:3286",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 1899,
+    "name": "Shout",
+    "marker": "sq02",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2430,
+    "name": "EmeraldBalance",
+    "marker": "dual:flashpair",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2477,
+    "name": "RecyclerPrizes",
+    "marker": "probe:41",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2565,
+    "name": "PostItPlaced",
+    "marker": "probe:3964",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2619,
+    "name": "ShowEnforceRoomCategoryDialog",
+    "marker": "probe:category0",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2648,
+    "name": "WiredFurniSelector",
+    "marker": "ui:wiredselector",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2669,
+    "name": "PetReceived",
+    "marker": "probe:435",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2671,
+    "name": "TradingConfirmation",
+    "marker": "dual:flash2323",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2792,
+    "name": "Whisper",
+    "marker": "sq06",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2886,
+    "name": "GuildMembershipRejected",
+    "marker": "dual:flash3798",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2919,
+    "name": "PetInventory",
+    "marker": "sq06",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 2985,
+    "name": "UserUnbannedFromRoom",
+    "marker": "probe:898",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3223,
+    "name": "Chat",
+    "marker": "sq01",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3288,
+    "name": "UserUpdate",
+    "marker": "sq06",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3313,
+    "name": "ItemUpdate",
+    "marker": "sq05",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3358,
+    "name": "GetGuestRoomResult",
+    "marker": "air:3821",
+    "basis": "content"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3434,
+    "name": "FaqText",
+    "marker": "probe:3571",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3473,
+    "name": "IsBadgeRequestFulfilled",
+    "marker": "probe:2521",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3733,
+    "name": "HabboGroupDeactivated",
+    "marker": "probe:3995",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3834,
+    "name": "PetRespectNotification",
+    "marker": "dual:flash874",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3855,
+    "name": "TradingCompleted",
+    "marker": "dual:flash2302",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3890,
+    "name": "VoucherRedeemError",
+    "marker": "sq15",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3915,
+    "name": "WiredSaveSuccess",
+    "marker": "ui:wiredsave",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "in",
+    "id": 3978,
+    "name": "PetRemovedFromInventory",
+    "marker": "probe:3082",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 26,
+    "name": "SpinWheelOfFortune",
+    "marker": "probe:3313",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 31,
+    "name": "PassCarryItemToPet",
+    "marker": "probe:937+petconsume",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 209,
+    "name": "UpdateGuildColors",
+    "marker": "sq12",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 255,
+    "name": "VariableLeaderboardReplaceSubscription",
+    "marker": "air:3027",
+    "basis": "content"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 260,
+    "name": "WiredGetErrorLogs",
+    "marker": "probe:3628",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 274,
+    "name": "GetFurnitureAliases",
+    "marker": "probe:2117",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 368,
+    "name": "AddItemToTrade",
+    "marker": "sq07",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 421,
+    "name": "AddAdminRightsToMember",
+    "marker": "dual:2359+YouAreController",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 428,
+    "name": "VersionCheck",
+    "marker": "air:2057",
+    "basis": "content"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 436,
+    "name": "GetFaqCategory",
+    "marker": "probe:1670",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 440,
+    "name": "SelectFavouriteHabboGroup",
+    "marker": "sq11",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 469,
+    "name": "GetOccupiedTiles",
+    "marker": "probe:3471",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 610,
+    "name": "RequestFurniInventoryWhenNotInRoom",
+    "marker": "probe:1263",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 636,
+    "name": "HabboSearch",
+    "marker": "probe:3487",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 654,
+    "name": "ApproveMembershipRequest",
+    "marker": "dual:2359",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 687,
+    "name": "PassCarryItem",
+    "marker": "ui:drink",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 980,
+    "name": "RedeemVoucher",
+    "marker": "sq15",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1034,
+    "name": "GetUserEventCats",
+    "marker": "probe:2120",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1424,
+    "name": "RemoveItemFromTrade",
+    "marker": "sq07",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1465,
+    "name": "RemoveAdminRightsFromMember",
+    "marker": "dual:2359+YouAreNotController",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1500,
+    "name": "UpdateGuildSettings",
+    "marker": "sq12",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1509,
+    "name": "GetRoomEntryTile",
+    "marker": "probe:1150",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1674,
+    "name": "MovePet",
+    "marker": "ui:petmove",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1751,
+    "name": "GetFriendRequests",
+    "marker": "probe:529",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1892,
+    "name": "GetSilver",
+    "marker": "probe:7",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1974,
+    "name": "InfoRetrieve",
+    "marker": "probe:1385",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 1993,
+    "name": "GetNftCredits",
+    "marker": "dual:flashpair",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2032,
+    "name": "GetMarketplaceOffers",
+    "marker": "sq14",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2084,
+    "name": "SetActivatedBadges",
+    "marker": "ui:badges",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2094,
+    "name": "UpdateGuildIdentity",
+    "marker": "sq12",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2305,
+    "name": "DeselectFavouriteHabboGroup",
+    "marker": "sq11",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2321,
+    "name": "Disconnect",
+    "marker": "probe:sessionclosed",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2329,
+    "name": "AddItemsToTrade",
+    "marker": "dual:1269",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2471,
+    "name": "RoomDimmerGetPresets",
+    "marker": "probe:3502",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2817,
+    "name": "GetPetInventory",
+    "marker": "sq06",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 2923,
+    "name": "PollStart",
+    "marker": "probe:381",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3007,
+    "name": "RoomDimmerChangeState",
+    "marker": "probe:3313",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3095,
+    "name": "GetBadgePointLimits",
+    "marker": "probe:833",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3123,
+    "name": "GetUserFlatCats",
+    "marker": "probe:3973",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3204,
+    "name": "WiredGetRoomStats",
+    "marker": "probe:2152",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3210,
+    "name": "RoomDimmerSavePreset",
+    "marker": "sq05",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3308,
+    "name": "ThrowDice",
+    "marker": "sq03",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3352,
+    "name": "GetCreditsInfo",
+    "marker": "probe:2831",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3356,
+    "name": "GetEmailStatus",
+    "marker": "probe:1765",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3490,
+    "name": "MessengerInit",
+    "marker": "probe:3198",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3571,
+    "name": "GetFaqText",
+    "marker": "probe:3434",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3749,
+    "name": "GetDiscordPreferences",
+    "marker": "probe:1912",
+    "basis": "sequence"
+  },
+  {
+    "target": "cdc267883e4d8f9ebc4e2c99dd1c4574dcc30c6ae3ec340005c40a7b3f77b36d",
+    "build": "126_classic-js-5e2419ee8cc2",
+    "side": "out",
+    "id": 3860,
+    "name": "GetBotInventory",
+    "marker": "probe:1124",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 98,
+    "name": "Game2GameCancelled",
+    "marker": "code-review:Parser _ib203803dc75539 is empty: parse returns false and reads nothing. There are two free empty Flash directory messages, Game2GameCancelled (usage _-41B onGameCancelled) and Game2GameNotFound (no usage). 98 is listened in the snowwar manager: handler _r810de699fe51a8 calls manager._re | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 176,
+    "name": "PetHolidayCreditValue",
+    "marker": "pair:3145 live (answer to out 3145, one int) | code-review:Event pI (_iee0e33a87842fc) with parser g0e (_ic6013eaf781ead), which reads a single readInt. The handler (~6304659) calls PetsModel._r5f09cc6a149fb5(value), the only setter of _rf71031b8080e59 (initialised null). That field gates the holiday feature: _r5357faffd3676b requires _rf71031b8",
+    "basis": "assigned",
+    "confidence": 0.99
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 214,
+    "name": "ShowEnforceRoomCategoryDialog",
+    "marker": "carry:126:2619",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 318,
+    "name": "LinkedAccounts",
+    "marker": "pair:2371|memenu.settings.accounts.title",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 320,
+    "name": "CfhChatlog",
+    "marker": "code-review:Parser _i6522815c8c1849 sets data=new N0e(e). N0e (_i2bb8b36297317a) reads 4x readInt and then new pl(e). pl (_i0a09cbaf2d42c8) reads a byte, a short-counted context map of (string key, byte type, bool/int/string value), then a short-counted list of D0e entries (timeStamp:string, int, st",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 330,
+    "name": "EmeraldBalance",
+    "marker": "carry:126:2430",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 332,
+    "name": "NftMarketplaceMakeOfferResult",
+    "marker": "code-review:ZQ (_i4becf9d71138ac), parser qre (_ibbf65116e94b9f) has one readInt exposed as plaintext `result`, which matches Flash NftMarketplaceMakeOfferResult (tokens 'i', members [result]), a free name. Definition block @2710242..2712405 contains exactly ig = NftMarketplaceBuyOfferResult, ng = N",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 359,
+    "name": "GroupDetailsChanged",
+    "marker": "carry:126:933",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 383,
+    "name": "VoucherRedeemError",
+    "marker": "carry:126:3890",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 453,
+    "name": "PrivateMarketplaceOffers",
+    "marker": "pair:382",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 475,
+    "name": "Game2GameEnding",
+    "marker": "code-review:Parser _i02f63f1475ab2c reads: an int (timeToNextState), then a uT struct {readBoolean, int, int} with the plaintext getters isDeathMatch and resultType (the GameResult part). Next comes a counted list of ube teams (teamId, plaintext getter 'score', a nested player list) and an lbe stats",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 496,
+    "name": "FigureSetIdRemoved",
+    "marker": "code-review:Event o0e (_i18b650be31e7ac) with parser s0e (_i7c97fc642613a3): one readInt with the same itemId getter _r746094024f44b9 as BotRemovedFromInventory. It is registered but has no H5 handler, which matches the unused Flash FigureSetIdRemoved (usage [], field _-e2X = itemId, package _-S2E w | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 501,
+    "name": "SendPetToHolidayResult",
+    "marker": "code-review:Event mI (_id7daa4e6100530) with parser v0e (_i9d3c032c5db289), which reads readInt and then readBoolean into plaintext getter 'success'. The handler (inventory component, bundle offset ~6304819) calls PetsModel._r308c5d4f458b9b(petId, success). That method removes the petId from the hol",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 551,
+    "name": "WiredTransactionFail",
+    "marker": "inject:wired_transactions.fail",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 554,
+    "name": "FaqSearchResults",
+    "marker": "carry:126:502",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 556,
+    "name": "PetReceived",
+    "marker": "carry:126:2669",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 570,
+    "name": "TeleportRelinkResult",
+    "marker": "pair:2733|teleport_relink_xml",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 577,
+    "name": "FurniListRemove",
+    "marker": "carry:126:341",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 624,
+    "name": "GuideSessionDetached",
+    "marker": "colocate:GuideSessionController+neighbors",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 629,
+    "name": "BotRemovedFromInventory",
+    "marker": "carry:126:1830",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 709,
+    "name": "UseObject",
+    "marker": "colocate:_-Pz elimination+userId",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 720,
+    "name": "TradingCompleted",
+    "marker": "carry:126:3855",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 722,
+    "name": "Shout",
+    "marker": "carry:126:1899",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 759,
+    "name": "Whisper",
+    "marker": "carry:126:2792",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 795,
+    "name": "Game2InArenaQueue",
+    "marker": "field:position",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 801,
+    "name": "TradingConfirmation",
+    "marker": "carry:126:2671",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 840,
+    "name": "Game2GameCreated",
+    "marker": "code-review:Parser _id5329d6673803a parses a single D4 (GameLobbyData: gameId int, levelName str, 4 ints, owner str, int, then a counted list of M2 players with userId/name/figure/... skillLevel/totalScore). Its getter _r225f2883383db4 is the same obfuscated name as in 1607. In Flash, only GameCreat | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 856,
+    "name": "ItemAdd",
+    "marker": "carry:126:686",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 873,
+    "name": "IsBadgeRequestFulfilled",
+    "marker": "carry:126:3473",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 880,
+    "name": "RoomChatlog",
+    "marker": "code-review:Parser _ib1d717660f9845 sets data=new pl(e) directly: ChatRecordData with context map plus a chatlog list, and plaintext getters chatlog/roomId/roomName. This matches the Flash RoomChatlog tokens exactly: (Bh[sBb?i?s]h[(sissb)]). Handler _r7203e1907e8614 in moderation component Oxe opens",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 967,
+    "name": "PetRespectNotification",
+    "marker": "carry:126:3834",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 987,
+    "name": "FaqText",
+    "marker": "carry:126:3434",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1108,
+    "name": "TradingItemList",
+    "marker": "carry:126:1269",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1151,
+    "name": "UserChange",
+    "marker": "carry:126:1669",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1272,
+    "name": "ExtendedProfileChanged",
+    "marker": "carry:126:370",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1293,
+    "name": "FigureSetIdAdded",
+    "marker": "code-review:Event n0e (_iecccfeff0751cf) with parser i0e (_ic8e025561006cb): one readInt into field _r8d9579f81b9549 with getter _r746094024f44b9. This is the same obfuscated getter as BotRemovedFromInventory's parser xR, whose Flash member is itemId, so the getter is 'itemId'. No H5 handler exists  | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1312,
+    "name": "MarketplaceMakeOfferResult",
+    "marker": "code-review:v6 (_i4f4f182e1c4e4a), parser gS (_i9611c926ca01c4) has one readInt exposed as plaintext getter `result`, which matches Flash members [result] and tokens 'i'. In the Flash _-GR marketplace-incoming package (13 msgs), 11 names are already used in 127. The only free ones are MarketplaceMak | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1339,
+    "name": "Game2StageEnding",
+    "marker": "code-review:Parser wbe reads one int into _rbe96d6ab5b29bb with getter _r0e3c06d7839bec. That is the same hash pair as the first int (timeToNextState) of hbe, the parser for in:475, which has the Game2GameEnding shape. Flash uses _-Sc=timeToNextState in both StageEnding and GameEnding. The handler _",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1354,
+    "name": "ChatReviewSessionDetached",
+    "marker": "colocate:GuideSessionController+neighbors",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1379,
+    "name": "OfficialRooms",
+    "marker": "carry:126:147",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1436,
+    "name": "PetRemovedFromInventory",
+    "marker": "carry:126:3978",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1477,
+    "name": "WiredFurniAction",
+    "marker": "carry:126:2894",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1486,
+    "name": "Game2WeeklyFriendsLeaderboard",
+    "marker": "probe:57 -> this, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1489,
+    "name": "HabboGroupDeactivated",
+    "marker": "carry:126:3733",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1559,
+    "name": "WiredUserVisualizationState",
+    "marker": "handler:roomIndex",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1574,
+    "name": "Game2GameStarted",
+    "marker": "code-review:Parser _i1ab74d64bfe753 parses one D4 GameLobbyData, but its field and getter names differ from the 840/1607 twins: _r3e1560905a9650 / _r87dd52be7b567f instead of _r248f59ba7fc838 / _r225f2883383db4. Its flush also differs (it nulls the field and returns true). This matches Flash, where  | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1607,
+    "name": "Game2GameLongData",
+    "marker": "code-review:Parser _if14a1c206e733a is a byte-identical twin of 840: one D4 GameLobbyData and the same getter _r225f2883383db4 (Flash 'gameLobbyData', shared only by GameCreated and GameLongData). Handler _r440d3c9eecea96 is identical to 840's and calls manager._rd65e18d66f70c0(lobbyData). The alpha | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1630,
+    "name": "CarryObject",
+    "marker": "carry:126:937",
+    "basis": "content"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1631,
+    "name": "TradingNoSuchItem",
+    "marker": "AIR WIN63 in 101 (_-P2K._-G2j) is the only unnamed class in the AIR trading package; original Habbo client source incoming/inventory/trading lists exactly one class missing from the AIR names: TradingNoSuchItem (empty parser TradingNoSuchItemParser); H5 empty parser, alphabetical slot TradingItemList<x<TradingNotOpen",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1633,
+    "name": "GuildMembershipRejected",
+    "marker": "carry:126:2886",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1635,
+    "name": "PurchaseUserNameChangeOffer",
+    "marker": "code-review:There is no Flash counterpart. Every Flash name-change message (CheckUserName/Result, ChangeUserName/Result, ChangeUserNameInRoom, UserNameChanged) is already in use, and Flash has no paid name change. In the H5 bundle the class _i3f82ac84c755be (Xy) uses parser _i6458e482456b60 (mfe), w | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1653,
+    "name": "Game2ArenaEntered",
+    "marker": "field:player",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1666,
+    "name": "Game2PlayerExitedGameArena",
+    "marker": "code-review:mT (_i9ead58e9f1bf0c) is registered in the snowwar component handler block; the handler _r853fe1d3babe2a has an empty body. Its parser gbe reads two ints: _userId with the plaintext getter userId, and a second int (_r43ea5a89c30103) that no other class uses. Flash Game2PlayerExitedGameAr | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1688,
+    "name": "UserChatlog",
+    "marker": "code-review:Parser _i1369e78e421e36 sets data=new X0e(e). X0e (_iffcc84cfc5ca07) has plaintext fields userId (readInt), userName (readString) and rooms (an int-counted list of new pl(e)). This matches the Flash UserChatlog tokens (isi[(Bh[sBb?i?s]h[(sissb)])]) and its Flash fields _rooms/_userName. ",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1776,
+    "name": "FriendListUpdate",
+    "marker": "carry:126:1860",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1784,
+    "name": "CitizenshipVipOfferPromoEnabled",
+    "marker": "code-review:Event QP=_i71c756be07bd1d uses parser Nue=_i018a4c75ad40c9, which is empty (parse(e){return!0}), matching the Flash parser with empty tokens. The only H5 registration is in class Ske (_i2cfc021fb751f5): new QP(this._r4f3dbdddd8864e). That class reads property \"citizenship.vip.tutorial.qu",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1842,
+    "name": "Sleep",
+    "marker": "carry:126:1711",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1850,
+    "name": "PostItPlaced",
+    "marker": "carry:126:2565",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1873,
+    "name": "CameraSnapshot",
+    "marker": "field:roomId,roomType",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1880,
+    "name": "GetGuestRoomResult",
+    "marker": "carry:126:3358",
+    "basis": "content"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1945,
+    "name": "FurnitureLabelsAndRegions",
+    "marker": "carry:126:957",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 1974,
+    "name": "PurchaseUserNameChangeResult",
+    "marker": "code-review:There is no Flash counterpart, because Flash has no paid name change. The class _ic1d1d477c888b9 (Yy) uses parser _id2a935e141d3eb (Mre), which reads readShort as `result` and then `name` (readString, only if bytesAvailable>0); the getters result and name are plaintext. The result codes  | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2006,
+    "name": "RecyclerPrizes",
+    "marker": "carry:126:2477",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2081,
+    "name": "Game2WeeklyLeaderboard",
+    "marker": "probe:262 -> this, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2197,
+    "name": "SendPrivateMarketplaceOfferResult",
+    "marker": "pair:391",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2233,
+    "name": "CraftingResult",
+    "marker": "colocate:CraftingWidgetHandler+field",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2270,
+    "name": "GuildMemberMgmtFailed",
+    "marker": "inject:group.membermgmt.fail",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2279,
+    "name": "PetInventory",
+    "marker": "carry:126:2919",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2282,
+    "name": "WiredSaveSuccess",
+    "marker": "carry:126:3915",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2301,
+    "name": "TradingClose",
+    "marker": "carry:126:1479",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2401,
+    "name": "WiredFurniVisualizationState",
+    "marker": "handler:object id",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2425,
+    "name": "TradingYouAreNotAllowed",
+    "marker": "code-review:H5 class p6 (_i218c89bd884c5f) has the empty parser S0e (_i7e8bb2fe097ff5, parse(){return!0}). The inventory incoming-handler class $Ie (_ida25164aae713f) subscribes it with new p6(this._r43eae2e99d31f1), and that handler forwards to the trading model _rb68ee7e2fabd70. The model's branch",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2457,
+    "name": "GamePlayerValue",
+    "marker": "handler:parser.value",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2529,
+    "name": "Game2EnterArena",
+    "marker": "inject:snowwar",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2600,
+    "name": "RoomForward",
+    "marker": "inject:roomentry",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2615,
+    "name": "Ping",
+    "marker": "carry:126:911",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2662,
+    "name": "MarketplaceMakePrivateOfferResult",
+    "marker": "code-review:vS (_i132929770f79ea) = `class extends v6{}`: same parser gS (int `result`), no own code. Registered in _ida25164aae713f with the same callback as v6 (_r9e1c331e8f164a, leading to the inventory.marketplace.result.<code> dialog), so the client does not tell them apart. No free Flash name  | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2665,
+    "name": "UserUnbannedFromRoom",
+    "marker": "carry:126:2985",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2751,
+    "name": "ItemUpdate",
+    "marker": "carry:126:3313",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2759,
+    "name": "WiredFurniSelector",
+    "marker": "carry:126:2648",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2896,
+    "name": "PetAddedToInventory",
+    "marker": "carry:126:1675",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 2938,
+    "name": "Game2GameNotFound",
+    "marker": "code-review:Abe (_i3c2d4ec227c5ff) uses parser Bbe, which has flush(){return!1} and parse(e){return!1} and reads nothing. Abe appears only at its definition and at events[2938]; nothing registers a handler for it. That matches Flash Game2GameNotFound: its parser also has flush and parse returning fa | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3010,
+    "name": "WiredTradeTransactionNotification",
+    "marker": "inject:wired_transactions.trade_error",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3019,
+    "name": "Chat",
+    "marker": "carry:126:3223",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3081,
+    "name": "UserGameAchievements",
+    "marker": "field:achievements",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3084,
+    "name": "IssueDeleted",
+    "marker": "colocate:ModerationMessageHandler+elimination",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3090,
+    "name": "HotelMergeNameChange",
+    "marker": "AIR WIN63 in 1668 (_-g1y._-D1S) is the only unnamed class in the AIR help package; original Habbo client source incoming/help lists exactly one class missing from the AIR names: HotelMergeNameChange (empty parser HotelMergeNameChangeParser); H5 empty parser in the help block",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3157,
+    "name": "RecallPrivateMarketplaceOfferResult",
+    "marker": "pair:1864,415",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3158,
+    "name": "TalentTrack",
+    "marker": "colocate:TalentTrackController",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3183,
+    "name": "TradingOtherNotAllowed",
+    "marker": "code-review:H5 class h6 (_i6e2bbbd402d702) has the empty parser R0e (_i86f0ab3a82166e). $Ie (_ida25164aae713f) subscribes it with new h6(this._r51873b9886a9dc), which forwards to TradingModel _rb68ee7e2fabd70. The model's branch reads: else if(e instanceof h6)this._r3640da718ab269?._r82c4a343427d80(",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3201,
+    "name": "FurniListRemoveMultiple",
+    "marker": "carry:126:1183",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3218,
+    "name": "UnlinkAccountResult",
+    "marker": "code:settings.identification.unlink_action",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3239,
+    "name": "WeeklyCompetitiveFriendsLeaderboard",
+    "marker": "probe:302 -> this, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3297,
+    "name": "ModerationCaution",
+    "marker": "inject:mod.alert",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3302,
+    "name": "WeeklyCompetitiveLeaderboard",
+    "marker": "probe:813 -> this, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3303,
+    "name": "Game2StageLoad",
+    "marker": "code-review:Parser ybe reads one int into _ra963eb19557328 with getter _r26cd83989339cb. That is the same private field and getter hash used for gameType in the Game2StageStarting parser xT (first int) and the Game2EnterArena parser cbe (first int). The Flash equivalent is _-eo=gameType in StageStar",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3362,
+    "name": "CampaignCalendarData",
+    "marker": "code-review:Event aB (_i5d2532b2326661) uses parser Pfe (_i72ad05075c0729). Pfe parses into data class Sfe (_i36437d3e571b45) and exposes a clone method (_r4257ca7996b2af returns _data.clone()). This matches Flash CampaignCalendarData's parser members parse/flush/cloneData, and that name is free. Sf",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3388,
+    "name": "MarketplaceCanMakeOfferResult",
+    "marker": "carry:126:775",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3415,
+    "name": "RenamePetResult",
+    "marker": "code:infostand.pet.rename.rejected|parser.success",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3507,
+    "name": "GuestRoomSearchResult",
+    "marker": "carry:126:776",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3512,
+    "name": "ChangeEmailResult",
+    "marker": "colocate:TalentTrackController+field result",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3532,
+    "name": "Game2UserLeftGame",
+    "marker": "code-review:Parser _i9f16c3446da8e4 has the plaintext field _userId and the getter userId, and reads one int. This matches Flash Game2UserLeftGame (members userId; field _-O1J; one int). Handler _r38bf0ec4181fb6 calls manager._r12ac1a5db998aa(parser.userId), which removes the player from the lobby. ",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3585,
+    "name": "RoomProperty",
+    "marker": "carry:126:1235",
+    "basis": "content"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3610,
+    "name": "TradingNotOpen",
+    "marker": "code-review:H5 class u6 (_i4e0d240f933141) has the empty parser T0e (_ic859f825a1798c). Flash _-41B registers 12 trading events. In H5, $Ie (_ida25164aae713f) subscribes 12 trading events in this order: qR=TradingOpen 3461, s6=TradeOpenFailed 1370, f6=TradingClose 2301, l6=TradingCompleted 720, c6=T | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3624,
+    "name": "InfoFeedEnable",
+    "marker": "login:order",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3655,
+    "name": "Game2FullGameStatus",
+    "marker": "code-review:FT (_i62a0da3e42b719) is registered in the snowwar component next to the other Game2 events. Its parser Fbe creates Obe, which reads int(skip), int, int, IT(gameObjects), int(skip), int numberOfTeams, then OT. OT is the same class Game2GameStatus 2302 (HT/Hbe) uses: turn, checksum, then ",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3673,
+    "name": "Game2WeeklyGroupLeaderboard",
+    "marker": "field:year,week,maxOffset+groupid",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3682,
+    "name": "FurnitureLabelsAndRegionsUpdate",
+    "marker": "colocate:room handler+elimination",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3694,
+    "name": "TargetedOffer",
+    "marker": "colocate:OfferController 5/5",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3702,
+    "name": "NftStorePurchase",
+    "marker": "inject:nft.purchase",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3716,
+    "name": "RestoreClient",
+    "marker": "code-review:H5 event class FP (_icae3e94975ee41) uses parser Aue (_ie985e269111242), whose parse(e){return!0} reads nothing. That matches Flash RestoreClient (_-028._-PM, tokens \"\", fields [], members only getParser/flush/parse). In H5 the notifications component OCe (_ida25164aae713f, which holds t",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3731,
+    "name": "Game2GameDirectoryStatus",
+    "marker": "field:status",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3739,
+    "name": "PrivateMarketplaceOfferCount",
+    "marker": "pair:783",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3751,
+    "name": "UserUpdate",
+    "marker": "carry:126:3288",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3757,
+    "name": "SilverBalance",
+    "marker": "carry:126:7",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3796,
+    "name": "UserNameReservations",
+    "marker": "pair:1753|avatareditor.name.reserved_names",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3847,
+    "name": "ObjectUpdate",
+    "marker": "carry:126:675",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3891,
+    "name": "DiceValue",
+    "marker": "carry:126:1284",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3904,
+    "name": "BuildersClubPlacementWarning",
+    "marker": "inject:room.confirm.hide_room",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 26,
+    "name": "SetChatPreferences",
+    "marker": "colocate:HabboFreeFlowChat+arity3",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 44,
+    "name": "LookToDirection",
+    "marker": "code-review:Composer 44 is TG=class extends Om {_i758a1b74b1af44}, and Om (_i19d64cb09fc2ad) is the composer for out:3537 LookTo, so it carries the same payload: two ints (x|0, y|0). There is exactly one send site, in the room-view drag handler at bundle offset ~8417818. Here is how that handler wor | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 57,
+    "name": "Game2GetWeeklyFriendsLeaderboard",
+    "marker": "probe:6 args -> 1486, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 102,
+    "name": "PassCarryItem",
+    "marker": "carry:126:687",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 105,
+    "name": "RoomDimmerSavePreset",
+    "marker": "carry:126:3210",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 160,
+    "name": "GetNftCredits",
+    "marker": "carry:126:1993",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 234,
+    "name": "PhotoCompetition",
+    "marker": "code-review:Class _i169c7f67da0950 (var YO) is a composer with no arguments, which matches Flash PhotoCompetition (arity 0, CameraWidgetHandler|confirmPhotoCompetitionSubmit). It is sent only from the camera handler method _r009d4d26fbf87d(){connection.send(new YO)}. That method's only caller is cas",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 262,
+    "name": "Game2GetWeeklyLeaderboard",
+    "marker": "probe:6 args -> 2081, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 299,
+    "name": "ClientSuspend",
+    "marker": "code-review:Composer OH=_i7f5bb34e496d4f is an empty class with _rb4096e48e031c3(){return[]}, so it has no fields and arity 0. It is registered as this.composers[299]=OH right after the custom-filter entries (66/1906/2494). The only call site is in session data manager class $Te=_i7618192a4775e5 (it | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 302,
+    "name": "GetFriendsWeeklyCompetitiveLeaderboard",
+    "marker": "probe:-> 3239, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 310,
+    "name": "GetPetInventory",
+    "marker": "carry:126:2817",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 317,
+    "name": "GetWeeklyGameRewardWinners",
+    "marker": "code-review:Y3e (_i86b15f6b095a2d) takes 1 argument (gameTypeId), the same as Flash GetWeeklyGameRewardWinners (arity 1, free). The class is never instantiated in 127. In the registry, composer 317 follows 3124 in the slot that parallels events[2495] = WeeklyGameRewardWinners, which follows events[2 | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 332,
+    "name": "Game2GetTotalGroupLeaderboard",
+    "marker": "probe:199 Game2TotalGroupLeaderboard",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 382,
+    "name": "GetPrivateMarketplaceOffers",
+    "marker": "pair:453|marketplace private window",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 391,
+    "name": "SendPrivateMarketplaceOffer",
+    "marker": "pair:2197|catalog.marketplace.private.send_failed",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 415,
+    "name": "RecallAllPrivateMarketplaceOffers",
+    "marker": "pair:3157|recall_all_button",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 441,
+    "name": "MoveEntityInFlat",
+    "marker": "colocate:room object handler+arity4",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 447,
+    "name": "LagWarningReport",
+    "marker": "code-review:Class _i56df954604d974 (min. Kj) has constructor(e) with one field (arity 1). Flash LagWarningReport also has arity 1. Its only call site is class _i31d7976771e3b2, which counts warnings in _rb07ffe772515b7 and tracks _lastWarning. That class sends new Kj(warningCount) once the interval ",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 473,
+    "name": "CompostPlant",
+    "marker": "code-review:Class _i6a97950b293a80 (min. HG) is an empty subclass of the single-int base FG. That matches Flash CompostPlant: arity 1, members [], same empty-subclass shape as HarvestPet. Call site is the room-session method _r38c29785384d25(e){send(new HG(e))}. Its only caller is widget handler cas",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 517,
+    "name": "InfoRetrieve",
+    "marker": "carry:126:1974",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 554,
+    "name": "HarvestPet",
+    "marker": "code-review:Class _i5d92c20610d553 (min. jG) is an empty subclass of the single-int base FG (_id9aa6737f90fa2). That matches Flash HarvestPet: arity 1, members [], so it is an empty subclass of a base composer too. Call site is the room-session method _r8266331db890b3(e){send(new jG(e))}, which sits",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 555,
+    "name": "RenamePet",
+    "marker": "code:infostand.pet.rename.name",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 575,
+    "name": "SelectFavouriteHabboGroup",
+    "marker": "carry:126:440",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 582,
+    "name": "GetUserFlatCats",
+    "marker": "carry:126:3123",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 622,
+    "name": "GetFaqCategory",
+    "marker": "carry:126:436",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 689,
+    "name": "RoomAdEventTabAdClicked",
+    "marker": "code-review:The only construction site is `new WV(` at bundle offset 6708794, where WV is composers[689] (_i5679b3ab2efaaf). It sits in class uCe extends rw, which is the H5 counterpart of Flash RoomAdListCtrl extends GuestRoomListCtrl. Its list-entry builder loads the asset \"grs_room_ads_details_ph",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 696,
+    "name": "GetConcurrentUsersReward",
+    "marker": "code-review:Composer dG (_i28c8c0bb7ae8d1) has arity 0, sends an empty array and has a plaintext `get disposed(){return!0}`. Its only neighbour with the same shape is Bx (_i779d26ec706e34), registered as out733 GetConcurrentUsersGoalProgress. This matches Flash GetConcurrentUsersReward: arity 0, mem",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 739,
+    "name": "SendPetToHoliday",
+    "marker": "code-review:Composer XR (_i10ac007e17a4c9, arity 1 = petId). Its only send site is the PetsModel ('PetsModel has been disposed.') method _r9a442897c2e4f1(petId): it checks _r5357faffd3676b (pet in inventory, not in a room, holiday value known, not already pending), sends new XR(e) and adds the petId",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 756,
+    "name": "RoomAdEventTabViewed",
+    "marker": "code-review:BV (_i030d54337658db) is arity 0 (`_rb4096e48e031c3(){return[]}`). Its single send site is in the class with plaintext label n(this,\"MainViewCtrl\"), in tab-click handler _r9d8e72de8f18fb: in `case De._r87eca7b051ff01` it dispatches HABBO_NAVIGATOR_TRACKING_EVENT_EVENTS and then send(new ",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 783,
+    "name": "GetPrivateMarketplaceOfferCount",
+    "marker": "pair:3739|marketplace private",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 797,
+    "name": "HabboSearch",
+    "marker": "carry:126:636",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 813,
+    "name": "GetWeeklyCompetitiveLeaderboard",
+    "marker": "probe:-> 3302, alphabetical source slot",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 826,
+    "name": "SetFurnitureRegionData",
+    "marker": "code-review:The H5 composer j5e (_iebf992126963ea), registered at composers[826], has constructor(e) and pushes e._r561e5df794fb03 (the furnitureId hash, also the furnitureId getter in the FurnitureLabel event classes), title, description, xOffset, yOffset, minWidth, minHeight, color and areas.lengt",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 839,
+    "name": "GetGuildFurniContextMenuInfo",
+    "marker": "probe:3935",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 842,
+    "name": "UseWallItem",
+    "marker": "probe:2751 ItemUpdate dimmer",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 857,
+    "name": "RequestFurniInventoryWhenNotInRoom",
+    "marker": "carry:126:610",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 902,
+    "name": "GetFriendRequests",
+    "marker": "carry:126:1751",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 918,
+    "name": "MakePrivateMarketplaceOffer",
+    "marker": "code-review:FU (_i10f8ed3b266671) = `class extends o3` (o3 = out:454 MakeOffer: price, furniType 1/2, count + item refs) and appends a 4th value (arity 4). Single send site in _iea5ae77b73719a._r1c4410646dcd80(price, amount, target): if target==null it sends new o3(e,o,s); if the friend lookup catal | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1028,
+    "name": "DeselectFavouriteHabboGroup",
+    "marker": "carry:126:2305",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1098,
+    "name": "Game2GetTotalLeaderboard",
+    "marker": "probe:914 Game2TotalLeaderboard",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1106,
+    "name": "ChangeEmail",
+    "marker": "colocate:TalentTrackController+arity1",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1130,
+    "name": "GetSilver",
+    "marker": "carry:126:1892",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1155,
+    "name": "PickUpAllItemsFromRoom",
+    "marker": "pair:1419 PickUpAllItemsFromRoomResult|inventory.furnibyroom.pickupall",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1184,
+    "name": "GetFurnitureAliases",
+    "marker": "carry:126:274",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1193,
+    "name": "InterstitialShown",
+    "marker": "code-review:Class _i561dd6a2396754 (min. HO) takes no arguments and _data is empty, so arity 0. That matches Flash InterstitialShown (arity 0). Its only call site is the room UI callback _r2b434fd9a54e7a: e.status===\"complete\"&&connection.send(new HO). That callback is registered on the IIDHabboAdMa",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1233,
+    "name": "SetRandomState",
+    "marker": "colocate:_-k16 elimination",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1247,
+    "name": "NftCollectiblesClaimRewardItem",
+    "marker": "probe:3602 NftRewardItemClaimResult",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1277,
+    "name": "MovePet",
+    "marker": "carry:126:1674",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1312,
+    "name": "RedeemMarketplaceOfferCredits",
+    "marker": "code-review:a5e (_i967f390d5adf93) has zero call sites (never instantiated), so the name comes from elimination and shape. Flash _-62g marketplace composers: 15 total, 14 already mapped to the H5 marketplace out-cluster (454, 2580, 3486, 2467, 1093, 3348, 2909, 2597, 1395, 3400, 3464, 2991, 3073, 12 | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1319,
+    "name": "GetEmailStatus",
+    "marker": "carry:126:3356",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1327,
+    "name": "Game2GetWeeklyGroupLeaderboard",
+    "marker": "probe:3673 Game2WeeklyGroupLeaderboard",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1331,
+    "name": "Game2StartSnowWar",
+    "marker": "code-review:The composer hH (_i7dd338d7d8c912) takes 1 argument. It is sent only from the game-manager method _r0a4d94898f4ddb(e){this._r2abcce162820e6();this.send(new hH(e))}. _r2abcce162820e6 sends _H = composers[3524] = Game2CheckGameDirectoryStatus. This is the Flash HabboGameManager pattern sta | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1382,
+    "name": "VoteForRoom",
+    "marker": "colocate:RoomCompetitionController+arity1",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1387,
+    "name": "GuideSessionRequesterCancels",
+    "marker": "code-review:Composer aU=_i230ea3bd076238 takes no arguments and has a _disposed field. Flash GuideSessionRequesterCancels also takes no arguments, has the _disposed member and is used only in GuideSessionController|onUserPendingEvent. The only H5 send site is the window click handler, guarded by thi",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1423,
+    "name": "AddItemToTrade",
+    "marker": "carry:126:368",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1432,
+    "name": "NftCollectiblesClaimBonusItem",
+    "marker": "probe:2985 NftBonusItemClaimResult",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1548,
+    "name": "UpdateThread",
+    "marker": "code-review:composers[1548]=hx (_i1cc50b79b22a42), arity 4. The controller sends it only from two methods, _r9a5529d342c2cf and _r13c36a99e34eab, both as new hx(e.groupId,r,t,i). The thread-view buttons 'thread_lock' (assets forum_forum_locked/forum_forum_unlocked) and 'thread_pin' (assets forum_for",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1551,
+    "name": "ClientResume",
+    "marker": "code-review:Composer NH=_i9e45ca22f5a30e is an empty class with _rb4096e48e031c3(){return[]}, so arity 0, and it is registered as this.composers[1551]=NH. Its only call site is in the same session data manager $Te=_i7618192a4775e5: _rcfd0bc71b6453d=()=>{this._rd52ee3a896dd06&&(this._rd52ee3a896dd06= | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1595,
+    "name": "RemoveItemFromTrade",
+    "marker": "carry:126:1424",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1631,
+    "name": "GetUserGameAchievements",
+    "marker": "probe:3081 UserGameAchievements",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1652,
+    "name": "UpdateGuildIdentity",
+    "marker": "carry:126:2094",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1705,
+    "name": "RoomUsersClassification",
+    "marker": "code-review:composers[1705]=ez (_i33f0bf767cf5ac), constructor(e) with 1 field. It is sent by room-session method _ra7746adfa30da1(e). That method sits right after the Poll senders (PollStart 3133 JV, ? 2422 qV, PollAnswer 297 ZV) and the 2100 sender, and before OpenFlatConnection/VisitUser/Ambassad",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1719,
+    "name": "Game2GameChat",
+    "marker": "code-review:The composer fH (_ibb8964fb0ff0dd) takes 1 argument and returns [text]. It has exactly one send site, the room-session chat method _ref42ea7eb42486(e,r=0): if(this._r2579931c15e401){send(new fH(e));return} else send(new Fm(e,r,counter)). Fm is composers[2274] = Chat. The flag _r2579931c1",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1753,
+    "name": "ReleaseUserName",
+    "marker": "pair:3796|profile.notification.freeupname",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1756,
+    "name": "Disconnect",
+    "marker": "carry:126:2321",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1767,
+    "name": "PublishPhoto",
+    "marker": "code-review:Class _i364d67ee5f7aa2 (var KO) is a composer with no arguments, which matches Flash PublishPhoto (arity 0, CameraWidgetHandler|confirmPhotoPublish). It is sent only from the camera handler method _r3ed93a4c73e2ef(){connection.send(new KO)}. That method's only caller is case \"publish_but",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1784,
+    "name": "OpenCampaignCalendarDoor",
+    "marker": "code-review:Composer eF (_i4324822938f36e) takes (e,r), arity 2, with plaintext getter 'disposed'. It matches Flash OpenCampaignCalendarDoor (arity 2, members disposed; usage HabboCampaigns|openPackage|campaignName), and that name is free. The only send site is in campaign component _ke (_ia722c8f64",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1785,
+    "name": "RedeemVoucher",
+    "marker": "carry:126:980",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1786,
+    "name": "PassCarryItemToPet",
+    "marker": "carry:126:31",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1813,
+    "name": "SpinWheelOfFortune",
+    "marker": "carry:126:26",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1864,
+    "name": "RecallPrivateMarketplaceOffer",
+    "marker": "pair:3157|shop.marketplace.recall.item",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1877,
+    "name": "PostMessage",
+    "marker": "code-review:The forum compose window's submit handler (loc key 'groupforum.compose.posting') calls the forum controller. If a thread is open it calls _rbfdd6eddd76735(groupId, thread.threadId, text), which sends new _x(e,r,\"\",t). Otherwise it calls _r149421c9506b43(groupId, subjectText, text), which",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1889,
+    "name": "GetUserEventCats",
+    "marker": "carry:126:1034",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1900,
+    "name": "CallForHelpFromIM",
+    "marker": "colocate+composer arity 6 with message array",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1901,
+    "name": "GetFaqText",
+    "marker": "carry:126:3571",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1920,
+    "name": "UnblockGroupMember",
+    "marker": "colocate:GuildMembersWindowCtrl",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1942,
+    "name": "CallForHelp",
+    "marker": "colocate+composer arity 7 with chat array",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1972,
+    "name": "VariableLeaderboardReplaceSubscription",
+    "marker": "carry:126:255",
+    "basis": "content"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1979,
+    "name": "GetRoomEntryTile",
+    "marker": "carry:126:1509",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 1993,
+    "name": "RemoveAdminRightsFromMember",
+    "marker": "carry:126:1465",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2078,
+    "name": "AddItemsToTrade",
+    "marker": "carry:126:2329",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2100,
+    "name": "PeerUsersClassification",
+    "marker": "code-review:composers[2100]=Jj (_ief3e88b7cc8b22), constructor(e) with 1 field. It is sent by room-session method _r99e3835ef1663b(e), which sits after the Poll senders and before the 1705 sender, the same order as Flash IRoomSession: sendPeerUsersClassificationMessage, then sendRoomUsersClassificat",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2126,
+    "name": "Game2QuickJoinGame",
+    "marker": "code-review:The composer uH (_i80ffd10e2ea318) has the constructor (e=2, r=M_(e)). Its message array returns r===2?[2,2]:e===1?[1]:[], so classic mode sends an empty payload. That matches Flash Game2QuickJoinGame (arity 0); the [1] and [2,2] SnowStorm mode payloads (cooperative/deathmatch) are an H5 | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2227,
+    "name": "UpdateGuildColors",
+    "marker": "carry:126:209",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2355,
+    "name": "GetFurniByRoomInventory",
+    "marker": "pair:855 FurniByRoomInventory",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2366,
+    "name": "PurchaseUserNameChange",
+    "marker": "code:profile.namechange.beforepurchase01",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2371,
+    "name": "GetLinkedAccounts",
+    "marker": "pair:318|memenu.settings.accounts",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2394,
+    "name": "ForwardToASubmittableRoom",
+    "marker": "probe:2600 RoomForward",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2422,
+    "name": "PollReject",
+    "marker": "code:RoomSession send order PollStart|this|PollAnswer",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2458,
+    "name": "GuideAdvertisementRead",
+    "marker": "code-review:Composer H8=_i2aa34647f0390b takes no arguments and has no _disposed field, matching the Flash members [getMessageArray, dispose]. It has three send sites: (1) _r108721ba18e28c, together with new $H, which is the H5 version of HabboHelp.queryForGuideReportingStatus; (2) the take_tour_but",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2497,
+    "name": "GuideSessionInviteRequester",
+    "marker": "code-review:Composer JH=_i81d1d3cd8b2786 takes no arguments and has _disposed. Its only send site is the \"guide_ongoing\" window handler (Nt._r9ad3516dff2d24), case \"invite_button\", which sends t._ree4f2ba648e2d4(new JH) and tracks `${window}_clickInvite`. Flash GuideSessionInviteRequester takes no a",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2527,
+    "name": "VersionCheck",
+    "marker": "carry:126:428",
+    "basis": "content"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2532,
+    "name": "GetBadgePointLimits",
+    "marker": "carry:126:3095",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2546,
+    "name": "RemoveNftFromTrade",
+    "marker": "code-review:Composer kU (_i44d4b63e487be5) has ctor(e) holding one value, arity 1. It matches Flash RemoveNftFromTrade (arity 1, field _-91w, usage TradingModel|requestRemoveItemFromTrading). The only send site is the trading model's _r864ab98bda2ed6(e), the H5 requestRemoveItemFromTrading. If the i",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2643,
+    "name": "WiredGetRoomStats",
+    "marker": "carry:126:3204",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2706,
+    "name": "AddNftToTrade",
+    "marker": "code-review:Composer AU (_i1991e7124b6dc1) has ctor(e) and pushes e.length followed by each element, giving an int list (arity 1). It matches Flash AddNftToTrade (arity 1, usage TradingModel|requestAddNftsToTrading). Independent code path: the only send site is the trading model's _r254d1ed6364d29(e",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2733,
+    "name": "TeleportRelink",
+    "marker": "pair:570|teleport.relink.success",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2799,
+    "name": "GetCatalogPageExpiration",
+    "marker": "probe:2481 CatalogPageExpiration",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2817,
+    "name": "CallForHelpFromForumMessage",
+    "marker": "colocate+composer arity 7 plain",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2871,
+    "name": "UpdateGuildSettings",
+    "marker": "carry:126:1500",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2873,
+    "name": "SetDiscordPreferences",
+    "marker": "probe:2824 DiscordPreferences changed and restored",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2909,
+    "name": "GetMarketplaceOffers",
+    "marker": "carry:126:2032",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 2991,
+    "name": "NftMarketplaceMakeOffer",
+    "marker": "colocate:MarketplaceModel+arity3",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3031,
+    "name": "MessengerInit",
+    "marker": "carry:126:3490",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3044,
+    "name": "ResetResolutionAchievement",
+    "marker": "code-review:The composer yH (_iab1ad932b927bd) takes 1 argument. Its only send site is inside windowManager.confirm(\"${resolution.reset.confirmation.title}\",\"${resolution.reset.confirmation.text}\",...). On confirm it sends new yH(e) (stuffId) and then new Oh(stuffId,0), where Oh = composers[3091] = ",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3073,
+    "name": "NftMarketplaceBuyOffer",
+    "marker": "colocate:HabboCatalog+arity2",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3077,
+    "name": "GetOccupiedTiles",
+    "marker": "carry:126:469",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3088,
+    "name": "ApproveMembershipRequest",
+    "marker": "carry:126:654",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3124,
+    "name": "GetWeeklyGameReward",
+    "marker": "probe:2397 WeeklyGameReward",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3133,
+    "name": "PollStart",
+    "marker": "carry:126:2923",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3145,
+    "name": "GetPetHolidayCreditValue",
+    "marker": "pair:176 live (out 3145 without arguments answered by in 176 with one int) | code-review:Composer QR (_i4214baa9c0e60e, arity 0, returns []). Its only send site is PetsModel.requestInitialization(): this._r6d034d9e6cfe9e() (sends GetPetInventory gU) followed by connection.send(new QR). The pairing with in:176 is inferred, not direct. QR is defined right before parser g0e and | flash-side confirmed",
+    "basis": "assigned",
+    "confidence": 0.99
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3167,
+    "name": "UnlinkAccount",
+    "marker": "code:memenu.settings.accounts.unlink_confirm",
+    "basis": "assigned"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3279,
+    "name": "OpenCampaignCalendarDoorAsStaff",
+    "marker": "code-review:Composer JO (_i27017d63d11c38) takes (e,r), arity 2, with plaintext 'disposed'. It matches Flash OpenCampaignCalendarDoorAsStaff (arity 2, usage HabboCampaigns|openPackageAsStaff|campaignName), and that name is free. The only send site is _ke._r68a62e0dd6bc11(e), which sends new JO(calen",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3281,
+    "name": "CallForHelpFromForumThread",
+    "marker": "colocate+composer arity 6 plain",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3373,
+    "name": "GuideSessionGetRequesterRoom",
+    "marker": "code-review:Composer vx=_i1e00b2f6d50eb3 takes no arguments and has _disposed. In the click handler for window \"guide_ongoing\" (Nt._r9ad3516dff2d24), case \"visit_button\" sends new vx and tracks _clickVisit. It is also sent from the confirm dialog \"guide.help.request.join.room.title\"/\"guide.help.requ",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3409,
+    "name": "GetCreditsInfo",
+    "marker": "carry:126:3352",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3414,
+    "name": "OpenMysteryTrophy",
+    "marker": "code-review:Composer lj (_i9b2a532af57147, registered as composers[3414]) has a constructor with 2 params (e,r) and _rb4096e48e031c3 returns [e,r]. It is constructed in exactly one place in the bundle: class Aie (_ib19604ace59daf). That class loads the asset 'mysterytrophy_xml' (the only 'mysterytro",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3461,
+    "name": "AddAdminRightsToMember",
+    "marker": "carry:126:421",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3511,
+    "name": "GetUserHabbicons",
+    "marker": "AIR WIN63 out 1735 (_-E2U._-9G) is the only unnamed composer in the AIR habbicon package, arity 0 and never sent, same as H5 (no call site, server does not answer); original name obfuscated in every client; alphabetical slot GetHabbiconShopData<x<TriggerHabbicon, pairs with UserHabbicons",
+    "basis": "assigned",
+    "confidence": 0.8
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3568,
+    "name": "RoomDimmerGetPresets",
+    "marker": "carry:126:2471",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3610,
+    "name": "GetBotInventory",
+    "marker": "carry:126:3860",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3640,
+    "name": "UniqueID",
+    "marker": "login:order",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3659,
+    "name": "ChangeUserName",
+    "marker": "colocate:NameChangeDialog+arity1",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3740,
+    "name": "GetDiscordPreferences",
+    "marker": "carry:126:3749",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3756,
+    "name": "Game2GetFriendsLeaderboard",
+    "marker": "probe:2560 Game2FriendsLeaderboard",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3788,
+    "name": "GetUserNftChatStyles",
+    "marker": "code-review:H5: qz (_id28c057680bf04) is an arity-0 composer (_rb4096e48e031c3(){return[]}). Its only send site is SessionDataManager-equivalent $Te (_i7618192a4775e5), method _r8986fdc0d33ecc(): this.send(new qz),this.send(new Lm),this.getIncomeRewardStatus(). Lm is composer 4100 = GetDailyTasks (s",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3808,
+    "name": "GetGuideReportingStatus",
+    "marker": "code-review:Composer $H=_i18e3b023899786 takes no arguments and has no _disposed field, which matches the Flash members [getMessageArray, dispose]. Its only send site is the habboHelp method _r108721ba18e28c(e){this._r229d69f0adc5ab=e; send(new H8); send(new $H)}. This mirrors Flash HabboHelp|queryF",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3832,
+    "name": "ThrowDice",
+    "marker": "carry:126:3308",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3855,
+    "name": "SetActivatedBadges",
+    "marker": "carry:126:2084",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3900,
+    "name": "WiredGetErrorLogs",
+    "marker": "carry:126:260",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3908,
+    "name": "PurchasePhoto",
+    "marker": "code-review:Class _i7bbef5ba85d120 (var $O) is a composer with no arguments (_data=[]), which matches Flash PurchasePhoto (arity 0, used in CameraWidgetHandler|confirmPhotoPurchase). It is sent only from the camera handler method _r09ea6628a3e007(){connection.send(new $O)}. That method's only caller",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "out",
+    "id": 3911,
+    "name": "RoomDimmerChangeState",
+    "marker": "carry:126:3007",
+    "basis": "sequence"
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 926,
+    "name": "TradeSilverFee",
+    "marker": "code-review:_i5bc5e657bd730a (build 134: _i145b23762b3a4f, id 1817) has one readInt. It is listened in the trading block next to TradeSilverSet; the trading model stores the value and its check is ownSilver + otherSilver >= value, the view shows inventory.trading.note_silver_fee and the free text when the value is 0. Flash callback onTradeSilverFee, tokens 'i' | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "3659e88d30b81d25bb061c0d684670f7a0d27e5ed1ce3a1ac44d78d5942f693b",
+    "build": "127_classic-js-6292586199a8",
+    "side": "in",
+    "id": 3432,
+    "name": "NoOwnedRoomsAlert",
+    "marker": "code-review:_icb50ec1135d360 (build 134: _i07fc182e86cf25, id 2104) has an empty parser. It is listened in the navigator; the handler only calls the navigator method that runs createRoom(). Flash callback onNoOwnedRoomsAlert starts the room creation the same way | flash-side confirmed",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1,
+    "name": "Game2GameEnding",
+    "marker": "carry:127:475",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 53,
+    "name": "WiredTransactionFail",
+    "marker": "carry:127:551",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 62,
+    "name": "CraftingResult",
+    "marker": "carry:127:2233",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 114,
+    "name": "RestoreClient",
+    "marker": "carry:127:3716",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 132,
+    "name": "UnlinkAccountResult",
+    "marker": "carry:127:3218",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 181,
+    "name": "WiredUIUpdateResult",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIUpdateResultMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 215,
+    "name": "WeeklyCompetitiveLeaderboard",
+    "marker": "carry:127:3302",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 224,
+    "name": "GroupInvitationChanged",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupInvitationChangedMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 278,
+    "name": "GuildEditFailed",
+    "marker": "swf44:WIN63-202612171457-167960893:GuildEditFailedMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 279,
+    "name": "NoOwnedRoomsAlert",
+    "marker": "carry:127:3432",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 299,
+    "name": "GuildMemberMgmtFailed",
+    "marker": "carry:127:2270",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 332,
+    "name": "BotRemovedFromInventory",
+    "marker": "carry:127:629",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 342,
+    "name": "WeeklyCompetitiveFriendsLeaderboard",
+    "marker": "carry:127:3239",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 392,
+    "name": "Game2StageLoad",
+    "marker": "carry:127:3303",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 406,
+    "name": "SendPetToHolidayResult",
+    "marker": "carry:127:501",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 466,
+    "name": "IsBadgeRequestFulfilled",
+    "marker": "carry:127:873",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 490,
+    "name": "Game2GameDirectoryStatus",
+    "marker": "carry:127:3731",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 497,
+    "name": "NftMarketplaceMakeOfferResult",
+    "marker": "carry:127:332",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 507,
+    "name": "ItemAdd",
+    "marker": "carry:127:856",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 550,
+    "name": "SilverBalance",
+    "marker": "carry:127:3757",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 551,
+    "name": "WiredClickUserResponse",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredClickUserResponseEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 571,
+    "name": "UserUnbannedFromRoom",
+    "marker": "carry:127:2665",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 574,
+    "name": "WiredSaveSuccess",
+    "marker": "carry:127:2282",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 648,
+    "name": "FigureSetIdAdded",
+    "marker": "carry:127:1293",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 682,
+    "name": "CfhChatlog",
+    "marker": "carry:127:320",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 735,
+    "name": "RoomForward",
+    "marker": "carry:127:2600",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 736,
+    "name": "GuildMembershipRejected",
+    "marker": "carry:127:1633",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 745,
+    "name": "FigureSetIdRemoved",
+    "marker": "carry:127:496",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 770,
+    "name": "PurchaseUserNameChangeOffer",
+    "marker": "carry:127:1635",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 777,
+    "name": "InfoFeedEnable",
+    "marker": "carry:127:3624",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 880,
+    "name": "PetInventory",
+    "marker": "carry:127:2279",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 887,
+    "name": "WiredFurniVisualizationState",
+    "marker": "carry:127:2401",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 903,
+    "name": "WiredUIClose",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUICloseMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 941,
+    "name": "ConfigurationItemStates",
+    "marker": "swf44:WIN63-202612171457-167960893:ConfigurationItemStates",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1010,
+    "name": "DiceValue",
+    "marker": "carry:127:3891",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1071,
+    "name": "WiredPlayTraxSound",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredPlayTraxSoundEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1075,
+    "name": "Ping",
+    "marker": "carry:127:2615",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1101,
+    "name": "UserChatlog",
+    "marker": "carry:127:1688",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1105,
+    "name": "FaqSearchResults",
+    "marker": "carry:127:554",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1157,
+    "name": "RenamePetResult",
+    "marker": "carry:127:3415",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1163,
+    "name": "PetRemovedFromInventory",
+    "marker": "carry:127:1436",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1222,
+    "name": "TalentTrack",
+    "marker": "carry:127:3158",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1287,
+    "name": "ExtendedProfileChanged",
+    "marker": "carry:127:1272",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1294,
+    "name": "RecyclerPrizes",
+    "marker": "carry:127:2006",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1352,
+    "name": "CarryObject",
+    "marker": "carry:127:1630",
+    "basis": "content"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1400,
+    "name": "TargetedOffer",
+    "marker": "carry:127:3694",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1404,
+    "name": "BuildersClubPlacementWarning",
+    "marker": "carry:127:3904",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1427,
+    "name": "GroupInvitationSettings",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupInvitationSettingsMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1453,
+    "name": "PetRespectNotification",
+    "marker": "carry:127:967",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1485,
+    "name": "Game2StageEnding",
+    "marker": "carry:127:1339",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1577,
+    "name": "RecallPrivateMarketplaceOfferResult",
+    "marker": "carry:127:3157",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1580,
+    "name": "GamePlayerValue",
+    "marker": "carry:127:2457",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1598,
+    "name": "CitizenshipVipOfferPromoEnabled",
+    "marker": "carry:127:1784",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1627,
+    "name": "NftStorePurchase",
+    "marker": "carry:127:3702",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1630,
+    "name": "UserChange",
+    "marker": "carry:127:1151",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1654,
+    "name": "WiredEnvironment",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredEnvironmentMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1700,
+    "name": "GuestRoomSearchResult",
+    "marker": "carry:127:3507",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1723,
+    "name": "TradeSilverFee",
+    "marker": "carry:127:926",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1730,
+    "name": "Sleep",
+    "marker": "carry:127:1842",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1817,
+    "name": "WiredUIInputResult",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIInputResultMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1846,
+    "name": "GroupInvitationActionResult",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupInvitationActionResultMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1884,
+    "name": "PetReceived",
+    "marker": "carry:127:556",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1911,
+    "name": "PlayList",
+    "marker": "swf44:WIN63-202612171457-167960893:PlayListMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1915,
+    "name": "WiredUIConfiguration",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIConfigurationMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1934,
+    "name": "CampaignCalendarData",
+    "marker": "carry:127:3362",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 1989,
+    "name": "PetHolidayCreditValue",
+    "marker": "carry:127:176",
+    "basis": "assigned",
+    "confidence": 0.99
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2020,
+    "name": "GroupInvitationCount",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupInvitationCountMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2026,
+    "name": "GetGuestRoomResult",
+    "marker": "carry:127:1880",
+    "basis": "content"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2033,
+    "name": "UseObject",
+    "marker": "carry:127:709",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2075,
+    "name": "WiredUIShow",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIShowMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2080,
+    "name": "Game2UserLeftGame",
+    "marker": "carry:127:3532",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2090,
+    "name": "UserGameAchievements",
+    "marker": "carry:127:3081",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2112,
+    "name": "RoomProperty",
+    "marker": "carry:127:3585",
+    "basis": "content"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2127,
+    "name": "FaqText",
+    "marker": "carry:127:987",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2202,
+    "name": "Game2GameCreated",
+    "marker": "carry:127:840",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2213,
+    "name": "GroupListResult",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupListResultMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2220,
+    "name": "Game2GameStarted",
+    "marker": "carry:127:1574",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2304,
+    "name": "PetAddedToInventory",
+    "marker": "carry:127:2896",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2400,
+    "name": "TradingItemList",
+    "marker": "carry:127:1108",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2447,
+    "name": "Game2GameLongData",
+    "marker": "carry:127:1607",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2449,
+    "name": "Game2WeeklyLeaderboard",
+    "marker": "carry:127:2081",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2457,
+    "name": "TradingYouAreNotAllowed",
+    "marker": "carry:127:2425",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2484,
+    "name": "SendPrivateMarketplaceOfferResult",
+    "marker": "carry:127:2197",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2550,
+    "name": "EmeraldBalance",
+    "marker": "carry:127:330",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2573,
+    "name": "OfficialRooms",
+    "marker": "carry:127:1379",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2611,
+    "name": "GuildMembershipUpdated",
+    "marker": "swf44:WIN63-202612171457-167960893:GuildMembershipUpdatedMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2654,
+    "name": "WiredUIOpenConfiguration",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIOpenConfigurationMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2664,
+    "name": "WiredFurniSelector",
+    "marker": "carry:127:2759",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2731,
+    "name": "CameraSnapshot",
+    "marker": "carry:127:1873",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2783,
+    "name": "CinematicWired",
+    "marker": "swf44:WIN63-202612171457-167960893:CinematicWiredMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2821,
+    "name": "Game2FullGameStatus",
+    "marker": "carry:127:3655",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2835,
+    "name": "TeleportRelinkResult",
+    "marker": "carry:127:570",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 2934,
+    "name": "FurnitureLabelsAndRegions",
+    "marker": "swf44:WIN63-202612171457-167960893:FurnitureLabelsAndRegionsMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3033,
+    "name": "MarketplaceMakeOfferResult",
+    "marker": "carry:127:1312",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3047,
+    "name": "FurnitureLabelsAndRegionsUpdate",
+    "marker": "swf44:WIN63-202612171457-167960893:FurnitureLabelsAndRegionsUpdateMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3053,
+    "name": "WiredUserVisualizationState",
+    "marker": "carry:127:1559",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3057,
+    "name": "GroupInvitationSent",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupInvitationSentMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3076,
+    "name": "PostItPlaced",
+    "marker": "carry:127:1850",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3116,
+    "name": "WiredClickFurniResponse",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredClickFurniResponseEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3177,
+    "name": "ShowEnforceRoomCategoryDialog",
+    "marker": "carry:127:214",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3232,
+    "name": "HabboGroupJoinFailed",
+    "marker": "swf44:WIN63-202612171457-167960893:HabboGroupJoinFailedMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3236,
+    "name": "Game2GameNotFound",
+    "marker": "carry:127:2938",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3240,
+    "name": "UserUpdate",
+    "marker": "carry:127:3751",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3280,
+    "name": "FurniListRemoveMultiple",
+    "marker": "carry:127:3201",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3312,
+    "name": "IssueDeleted",
+    "marker": "carry:127:3084",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3318,
+    "name": "GuildMembers",
+    "marker": "swf44:WIN63-202612171457-167960893:GuildMembersMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3355,
+    "name": "Game2WeeklyFriendsLeaderboard",
+    "marker": "carry:127:1486",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3383,
+    "name": "GroupMembershipRequested",
+    "marker": "swf44:WIN63-202612171457-167960893:GroupMembershipRequestedMessageEvent",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3399,
+    "name": "PrivateMarketplaceOfferCount",
+    "marker": "carry:127:3739",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3404,
+    "name": "LinkedAccounts",
+    "marker": "carry:127:318",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3406,
+    "name": "Chat",
+    "marker": "carry:127:3019",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3440,
+    "name": "TradingOtherNotAllowed",
+    "marker": "carry:127:3183",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3464,
+    "name": "ObjectUpdate",
+    "marker": "carry:127:3847",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3477,
+    "name": "Shout",
+    "marker": "carry:127:722",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3481,
+    "name": "Game2InArenaQueue",
+    "marker": "carry:127:795",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3562,
+    "name": "MarketplaceMakePrivateOfferResult",
+    "marker": "carry:127:2662",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3593,
+    "name": "Game2EnterArena",
+    "marker": "carry:127:2529",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3620,
+    "name": "Game2GameCancelled",
+    "marker": "carry:127:98",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3648,
+    "name": "Game2WeeklyGroupLeaderboard",
+    "marker": "carry:127:3673",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3674,
+    "name": "ItemUpdate",
+    "marker": "carry:127:2751",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3735,
+    "name": "Whisper",
+    "marker": "carry:127:759",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3751,
+    "name": "PurchaseUserNameChangeResult",
+    "marker": "carry:127:1974",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3773,
+    "name": "WiredTradeTransactionNotification",
+    "marker": "carry:127:3010",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3787,
+    "name": "MarketplaceCanMakeOfferResult",
+    "marker": "carry:127:3388",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3832,
+    "name": "UserNameReservations",
+    "marker": "carry:127:3796",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3877,
+    "name": "RoomChatlog",
+    "marker": "carry:127:880",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3908,
+    "name": "VoucherRedeemError",
+    "marker": "carry:127:383",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3949,
+    "name": "Game2ArenaEntered",
+    "marker": "carry:127:1653",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "in",
+    "id": 3959,
+    "name": "PrivateMarketplaceOffers",
+    "marker": "carry:127:453",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2,
+    "name": "OpenCampaignCalendarDoor",
+    "marker": "carry:127:1784",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 4,
+    "name": "WiredGetErrorLogs",
+    "marker": "carry:127:3900",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 14,
+    "name": "InviteRoomUserToGroup",
+    "marker": "swf44:WIN63-202612171457-167960893:InviteRoomUserToGroupMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 37,
+    "name": "ClientResume",
+    "marker": "carry:127:1551",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 54,
+    "name": "OpenCampaignCalendarDoorAsStaff",
+    "marker": "carry:127:3279",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 62,
+    "name": "GetGroupList",
+    "marker": "swf44:WIN63-202612171457-167960893:GetGroupListMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 63,
+    "name": "CallForHelpFromForumMessage",
+    "marker": "carry:127:2817",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 125,
+    "name": "UnblockGroupMember",
+    "marker": "carry:127:1920",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 131,
+    "name": "RejectAllGroupInvitations",
+    "marker": "swf44:WIN63-202612171457-167960893:RejectAllGroupInvitationsMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 218,
+    "name": "MovePet",
+    "marker": "carry:127:1277",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 246,
+    "name": "RoomDimmerSavePreset",
+    "marker": "carry:127:105",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 248,
+    "name": "VersionCheck",
+    "marker": "carry:127:2527",
+    "basis": "content"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 269,
+    "name": "GetUserNftChatStyles",
+    "marker": "carry:127:3788",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 284,
+    "name": "GetGroupInvitationSettings",
+    "marker": "swf44:WIN63-202612171457-167960893:GetGroupInvitationSettingsMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 311,
+    "name": "GuideSessionGetRequesterRoom",
+    "marker": "carry:127:3373",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 322,
+    "name": "PhotoCompetition",
+    "marker": "carry:127:234",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 341,
+    "name": "MessengerInit",
+    "marker": "carry:127:3031",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 346,
+    "name": "SetKeyboardLayoutPreference",
+    "marker": "swf44:WIN63-202612171457-167960893:SetKeyboardLayoutPreferenceMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 385,
+    "name": "ResetResolutionAchievement",
+    "marker": "carry:127:3044",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 399,
+    "name": "ThrowDice",
+    "marker": "carry:127:3832",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 405,
+    "name": "GetFriendsWeeklyCompetitiveLeaderboard",
+    "marker": "carry:127:302",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 440,
+    "name": "Game2GetWeeklyFriendsLeaderboard",
+    "marker": "carry:127:57",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 449,
+    "name": "InfoRetrieve",
+    "marker": "carry:127:517",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 509,
+    "name": "Game2GameChat",
+    "marker": "carry:127:1719",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 510,
+    "name": "SetRandomState",
+    "marker": "carry:127:1233",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 529,
+    "name": "GetLinkedAccounts",
+    "marker": "carry:127:2371",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 532,
+    "name": "Game2StartSnowWar",
+    "marker": "carry:127:1331",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 540,
+    "name": "NftCollectiblesClaimRewardItem",
+    "marker": "carry:127:1247",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 552,
+    "name": "GetSoundSettings",
+    "marker": "swf44:WIN63-202612171457-167960893:GetSoundSettingsComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 555,
+    "name": "GetFaqText",
+    "marker": "carry:127:1901",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 560,
+    "name": "SetSoundSettings",
+    "marker": "swf44:WIN63-202612171457-167960893:SetSoundSettingsComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 609,
+    "name": "RedeemVoucher",
+    "marker": "carry:127:1785",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 611,
+    "name": "RemoveItemFromTrade",
+    "marker": "carry:127:1595",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 635,
+    "name": "Game2GetTotalLeaderboard",
+    "marker": "carry:127:1098",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 695,
+    "name": "GetUserHabbicons",
+    "marker": "carry:127:3511",
+    "basis": "assigned",
+    "confidence": 0.8
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 705,
+    "name": "ClientSuspend",
+    "marker": "carry:127:299",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 716,
+    "name": "Disconnect",
+    "marker": "carry:127:1756",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 718,
+    "name": "UnlinkAccount",
+    "marker": "carry:127:3167",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 729,
+    "name": "GetRoomEntryTile",
+    "marker": "carry:127:1979",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 748,
+    "name": "ApproveMembershipRequest",
+    "marker": "carry:127:3088",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 889,
+    "name": "GuideSessionRequesterCancels",
+    "marker": "carry:127:1387",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 894,
+    "name": "GetFaqCategory",
+    "marker": "carry:127:622",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 898,
+    "name": "GetPetHolidayCreditValue",
+    "marker": "carry:127:3145",
+    "basis": "assigned",
+    "confidence": 0.99
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 921,
+    "name": "HabboSearch",
+    "marker": "carry:127:797",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 960,
+    "name": "DeselectFavouriteHabboGroup",
+    "marker": "carry:127:1028",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1032,
+    "name": "PollReject",
+    "marker": "carry:127:2422",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1048,
+    "name": "SendPrivateMarketplaceOffer",
+    "marker": "carry:127:391",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1096,
+    "name": "GetBotInventory",
+    "marker": "carry:127:3610",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1120,
+    "name": "VoteForRoom",
+    "marker": "carry:127:1382",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1140,
+    "name": "SelfDonateItem",
+    "marker": "swf44:WIN63-202612171457-167960893:SelfDonateItemMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1156,
+    "name": "Game2GetWeeklyGroupLeaderboard",
+    "marker": "carry:127:1327",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1188,
+    "name": "GetCreditsInfo",
+    "marker": "carry:127:3409",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1195,
+    "name": "WiredUIInput",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIInputMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1319,
+    "name": "RespondToGroupInvitation",
+    "marker": "swf44:WIN63-202612171457-167960893:RespondToGroupInvitationMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1355,
+    "name": "GetUserFlatCats",
+    "marker": "carry:127:582",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1488,
+    "name": "GetFurnitureAliases",
+    "marker": "carry:127:1184",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1524,
+    "name": "WiredContextMenuClick",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredContextMenuClickMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1551,
+    "name": "PickUpAllItemsFromRoom",
+    "marker": "carry:127:1155",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1554,
+    "name": "CallForHelpFromForumThread",
+    "marker": "carry:127:3281",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1561,
+    "name": "MoveEntityInFlat",
+    "marker": "carry:127:441",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1582,
+    "name": "GetFriendRequests",
+    "marker": "carry:127:902",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1615,
+    "name": "UseWallItem",
+    "marker": "carry:127:842",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1620,
+    "name": "GetWeeklyGameRewardWinners",
+    "marker": "carry:127:317",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1624,
+    "name": "GetWeeklyCompetitiveLeaderboard",
+    "marker": "carry:127:813",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1627,
+    "name": "HarvestPet",
+    "marker": "carry:127:554",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1640,
+    "name": "GetUserGameAchievements",
+    "marker": "carry:127:1631",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1649,
+    "name": "PurchasePhoto",
+    "marker": "carry:127:3908",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1704,
+    "name": "GuideSessionInviteRequester",
+    "marker": "carry:127:2497",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1712,
+    "name": "ReleaseUserName",
+    "marker": "carry:127:1753",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1715,
+    "name": "GetCatalogPageExpiration",
+    "marker": "carry:127:2799",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1772,
+    "name": "CompleteCinematicSpeech",
+    "marker": "swf44:WIN63-202612171457-167960893:CompleteCinematicSpeechMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1779,
+    "name": "SendPetToHoliday",
+    "marker": "carry:127:739",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1802,
+    "name": "CancelGroupInvitation",
+    "marker": "swf44:WIN63-202612171457-167960893:CancelGroupInvitationMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1847,
+    "name": "GetUserEventCats",
+    "marker": "carry:127:1889",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1855,
+    "name": "RedeemMarketplaceOfferCredits",
+    "marker": "carry:127:1312",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1901,
+    "name": "Game2GetTotalGroupLeaderboard",
+    "marker": "carry:127:332",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 1990,
+    "name": "OpenMysteryTrophy",
+    "marker": "carry:127:3414",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2010,
+    "name": "UpdateGuildColors",
+    "marker": "carry:127:2227",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2025,
+    "name": "RoomAdEventTabAdClicked",
+    "marker": "carry:127:689",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2046,
+    "name": "LagWarningReport",
+    "marker": "carry:127:447",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2150,
+    "name": "SelectFavouriteHabboGroup",
+    "marker": "carry:127:575",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2158,
+    "name": "GetGuildFurniContextMenuInfo",
+    "marker": "carry:127:839",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2181,
+    "name": "WiredUIUpdateConfiguration",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIUpdateConfigurationMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2212,
+    "name": "WiredGetRoomStats",
+    "marker": "carry:127:2643",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2285,
+    "name": "CompostPlant",
+    "marker": "carry:127:473",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2336,
+    "name": "RenamePet",
+    "marker": "carry:127:555",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2362,
+    "name": "GetPrivateMarketplaceOfferCount",
+    "marker": "carry:127:783",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2369,
+    "name": "PostMessage",
+    "marker": "carry:127:1877",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2374,
+    "name": "GetPetInventory",
+    "marker": "carry:127:310",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2424,
+    "name": "RoomAdEventTabViewed",
+    "marker": "carry:127:756",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2425,
+    "name": "TeleportRelink",
+    "marker": "carry:127:2733",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2442,
+    "name": "RequestFurniInventoryWhenNotInRoom",
+    "marker": "carry:127:857",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2459,
+    "name": "SetGroupInvitationSettings",
+    "marker": "swf44:WIN63-202612171457-167960893:SetGroupInvitationSettingsMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2467,
+    "name": "SetFurnitureRegionData",
+    "marker": "carry:127:826",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2485,
+    "name": "SetDiscordPreferences",
+    "marker": "carry:127:2873",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2515,
+    "name": "RoomUsersClassification",
+    "marker": "carry:127:1705",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2608,
+    "name": "ForwardToASubmittableRoom",
+    "marker": "carry:127:2394",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2611,
+    "name": "UpdateThread",
+    "marker": "carry:127:1548",
+    "basis": "code",
+    "confidence": 0.96
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2663,
+    "name": "VariableLeaderboardReplaceSubscription",
+    "marker": "carry:127:1972",
+    "basis": "content"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2669,
+    "name": "CallForHelpFromIM",
+    "marker": "carry:127:1900",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2680,
+    "name": "WiredUIGetConfiguration",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUIGetConfigurationMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2681,
+    "name": "PassCarryItemToPet",
+    "marker": "carry:127:1786",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2706,
+    "name": "RecallAllPrivateMarketplaceOffers",
+    "marker": "carry:127:415",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2790,
+    "name": "RemoveAdminRightsFromMember",
+    "marker": "carry:127:1993",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2834,
+    "name": "SpinWheelOfFortune",
+    "marker": "carry:127:1813",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2854,
+    "name": "Game2GetFriendsLeaderboard",
+    "marker": "carry:127:3756",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2864,
+    "name": "GetFurniByRoomInventory",
+    "marker": "carry:127:2355",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2883,
+    "name": "AddAdminRightsToMember",
+    "marker": "carry:127:3461",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2890,
+    "name": "RoomDimmerGetPresets",
+    "marker": "carry:127:3568",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2902,
+    "name": "ChangeUserName",
+    "marker": "carry:127:3659",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2926,
+    "name": "RemoveNftFromTrade",
+    "marker": "carry:127:2546",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 2994,
+    "name": "UpdateGuildSettings",
+    "marker": "carry:127:2871",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3015,
+    "name": "GetPrivateMarketplaceOffers",
+    "marker": "carry:127:382",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3024,
+    "name": "GetBadgePointLimits",
+    "marker": "carry:127:2532",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3089,
+    "name": "GetWeeklyGameReward",
+    "marker": "carry:127:3124",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3116,
+    "name": "SetOnlineIndicatorPreference",
+    "marker": "swf44:WIN63-202612171457-167960893:SetOnlineIndicatorPreferenceMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3177,
+    "name": "UniqueID",
+    "marker": "carry:127:3640",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3188,
+    "name": "RoomDimmerChangeState",
+    "marker": "carry:127:3911",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3251,
+    "name": "PeerUsersClassification",
+    "marker": "carry:127:2100",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3255,
+    "name": "NftCollectiblesClaimBonusItem",
+    "marker": "carry:127:1432",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3308,
+    "name": "SetActivatedBadges",
+    "marker": "carry:127:3855",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3324,
+    "name": "PollStart",
+    "marker": "carry:127:3133",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3339,
+    "name": "GetDiscordPreferences",
+    "marker": "carry:127:3740",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3358,
+    "name": "WiredUIClose",
+    "marker": "swf44:WIN63-202612171457-167960893:WiredUICloseMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3369,
+    "name": "GetOccupiedTiles",
+    "marker": "carry:127:3077",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3390,
+    "name": "RecallPrivateMarketplaceOffer",
+    "marker": "carry:127:1864",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3431,
+    "name": "GetSilver",
+    "marker": "carry:127:1130",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3451,
+    "name": "PurchaseUserNameChange",
+    "marker": "carry:127:2366",
+    "basis": "assigned"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3467,
+    "name": "PublishPhoto",
+    "marker": "carry:127:1767",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3468,
+    "name": "Game2GetWeeklyLeaderboard",
+    "marker": "carry:127:262",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3488,
+    "name": "SkipCinematic",
+    "marker": "js140:CinematicCameraController.skip",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3526,
+    "name": "MakePrivateMarketplaceOffer",
+    "marker": "carry:127:918",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3573,
+    "name": "UpdateGuildIdentity",
+    "marker": "carry:127:1652",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3621,
+    "name": "Game2QuickJoinGame",
+    "marker": "carry:127:2126",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3743,
+    "name": "SetChatPreferences",
+    "marker": "carry:127:26",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3755,
+    "name": "InviteUserToGroup",
+    "marker": "swf44:WIN63-202612171457-167960893:InviteUserToGroupMessageComposer",
+    "basis": "code",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3828,
+    "name": "GetNftCredits",
+    "marker": "carry:127:160",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3867,
+    "name": "GetConcurrentUsersReward",
+    "marker": "carry:127:696",
+    "basis": "code",
+    "confidence": 0.98
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3919,
+    "name": "PassCarryItem",
+    "marker": "carry:127:102",
+    "basis": "sequence"
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3961,
+    "name": "LookToDirection",
+    "marker": "carry:127:44",
+    "basis": "assigned",
+    "confidence": 0.97
+  },
+  {
+    "target": "94ec7ad7979eb9cf02f4f32fd5e3c5d085af8ace3cf5a4110f592f51c725671a",
+    "build": "140_classic-js-017c98ab5911",
+    "side": "out",
+    "id": 3975,
+    "name": "CallForHelp",
+    "marker": "carry:127:1942",
+    "basis": "sequence"
+  }
+]
