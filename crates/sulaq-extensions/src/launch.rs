@@ -76,6 +76,7 @@ struct Plan {
     args: Vec<String>,
     workdir: Option<PathBuf>,
     required: bool,
+    stamp_files: &'static [&'static str],
 }
 
 struct Running {
@@ -314,6 +315,13 @@ impl Launcher {
                 let _ = group.adopt(&child);
                 let (finished, interrupted) = watch(child, &mut stopped).await;
                 code = finished;
+                if !interrupted
+                    && finished == Some(0)
+                    && !step.stamp_files.is_empty()
+                    && let Some(workdir) = &step.workdir
+                {
+                    setup::save_stamp(workdir, step.stamp_files);
+                }
                 if interrupted || (index < last && finished != Some(0) && step.required) {
                     break;
                 }
@@ -551,22 +559,30 @@ impl Plan {
             return None;
         }
         let program = argv.remove(0);
-        Some(Self { program, args: argv, workdir, required: true })
+        Some(Self { program, args: argv, workdir, required: true, stamp_files: &[] })
     }
 
     fn optional(mut self) -> Self {
         self.required = false;
         self
     }
+
+    fn with_stamp_files(mut self, files: &'static [&'static str]) -> Self {
+        self.stamp_files = files;
+        self
+    }
 }
 
 mod setup {
-    use std::path::Path;
+    use std::path::{Path, PathBuf};
 
     use super::Plan;
 
     const NODE_SETUP: &str = "NodeExtensionSetup.jar";
     const PYTHON_SETUP: &str = "PyExtensionSetup.jar";
+    const DEPS_STAMP: &str = ".sulaq-deps-stamp";
+    const NODE_MANIFESTS: &[&str] = &["package.json", "package-lock.json"];
+    const PYTHON_MANIFESTS: &[&str] = &["requirements.txt"];
 
     pub(super) fn replace(argv: &[String], workdir: &Path) -> Option<Vec<Plan>> {
         if argv.first().map(String::as_str) != Some("java") || argv.get(1).map(String::as_str) != Some("-jar") {
@@ -577,6 +593,14 @@ mod setup {
             NODE_SETUP => node(rest, workdir),
             PYTHON_SETUP => python(rest, workdir),
             _ => None,
+        }
+    }
+
+    pub(super) fn save_stamp(workdir: &Path, files: &[&str]) {
+        if let Some((path, value)) = manifest_stamp(workdir, files)
+            && let Err(error) = std::fs::write(&path, value)
+        {
+            tracing::warn!(path = %path.display(), %error, "failed to write extension dependency stamp");
         }
     }
 
@@ -600,9 +624,61 @@ mod setup {
         if cfg!(windows) { "npm.cmd" } else { "npm" }
     }
 
+    fn manifest_stamp(workdir: &Path, files: &[&str]) -> Option<(PathBuf, String)> {
+        let mut hash: u64 = 0xcbf29ce484222325;
+        let mut any = false;
+        let mut total_len: u64 = 0;
+        for name in files {
+            let Ok(bytes) = std::fs::read(workdir.join(name)) else {
+                continue;
+            };
+            if bytes.iter().all(u8::is_ascii_whitespace) {
+                continue;
+            }
+            any = true;
+            total_len = total_len.wrapping_add(bytes.len() as u64);
+            for &byte in name.as_bytes() {
+                hash ^= u64::from(byte);
+                hash = hash.wrapping_mul(0x100000001b3);
+            }
+            hash ^= 0xff;
+            hash = hash.wrapping_mul(0x100000001b3);
+            for &byte in &bytes {
+                hash ^= u64::from(byte);
+                hash = hash.wrapping_mul(0x100000001b3);
+            }
+        }
+        any.then(|| (workdir.join(DEPS_STAMP), format!("{total_len}:{hash:016x}")))
+    }
+
+    fn stamp_matches(path: &Path, expected: &str) -> bool {
+        std::fs::read_to_string(path).is_ok_and(|saved| saved.trim() == expected)
+    }
+
+    fn needs_node_modules(workdir: &Path) -> bool {
+        let Ok(raw) = std::fs::read_to_string(workdir.join("package.json")) else {
+            return false;
+        };
+        let Ok(doc) = serde_json::from_str::<serde_json::Value>(&raw) else {
+            return true;
+        };
+        ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]
+            .iter()
+            .any(|key| doc.get(*key).and_then(|val| val.as_object()).is_some_and(|map| !map.is_empty()))
+    }
+
     fn node(args: &[String], workdir: &Path) -> Option<Vec<Plan>> {
         let identity = identity(args)?;
-        let install = Plan::new(vec![npm().into(), "install".into()], Some(workdir.to_path_buf()))?.optional();
+        let mut steps = Vec::new();
+        if needs_node_modules(workdir)
+            && let Some((stamp_path, stamp_value)) = manifest_stamp(workdir, NODE_MANIFESTS)
+            && !(workdir.join("node_modules").is_dir() && stamp_matches(&stamp_path, &stamp_value))
+        {
+            let install = Plan::new(vec![npm().into(), "install".into()], Some(workdir.to_path_buf()))?
+                .optional()
+                .with_stamp_files(NODE_MANIFESTS);
+            steps.push(install);
+        }
         let run = if let Some(script) = argument(args, &["-npm", "--npm-run"]) {
             let mut argv = vec![npm().to_owned(), "run".into(), script.to_owned(), "--".into()];
             argv.extend(identity);
@@ -613,16 +689,25 @@ mod setup {
             argv.extend(identity);
             argv
         };
-        Some(vec![install, Plan::new(run, Some(workdir.to_path_buf()))?])
+        steps.push(Plan::new(run, Some(workdir.to_path_buf()))?);
+        Some(steps)
     }
 
     fn python(args: &[String], workdir: &Path) -> Option<Vec<Plan>> {
         let identity = identity(args)?;
         let entry = argument(args, &["-e", "--extension"])?;
         let mut steps = Vec::new();
-        if workdir.join("requirements.txt").is_file() {
-            let install = [super::PYTHON, "-m", "pip", "install", "-r", "requirements.txt"].map(str::to_owned).to_vec();
-            steps.push(Plan::new(install, Some(workdir.to_path_buf()))?.optional());
+        if let Some((stamp_path, stamp_value)) = manifest_stamp(workdir, PYTHON_MANIFESTS)
+            && !stamp_matches(&stamp_path, &stamp_value)
+        {
+            let install = [super::PYTHON, "-m", "pip", "install", "-r", "requirements.txt"]
+                .map(str::to_owned)
+                .to_vec();
+            steps.push(
+                Plan::new(install, Some(workdir.to_path_buf()))?
+                    .optional()
+                    .with_stamp_files(PYTHON_MANIFESTS),
+            );
         }
         let mut run = vec![super::PYTHON.to_owned(), entry.to_owned()];
         run.extend(identity);
@@ -784,5 +869,68 @@ where
                 std::thread::sleep(std::time::Duration::from_millis(60));
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_workdir(tag: &str) -> PathBuf {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("sulaq_launch_{tag}_{}_{stamp}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        dir
+    }
+
+    #[test]
+    fn skips_npm_install_after_deps_stamp_matches() {
+        let dir = temp_workdir("node");
+        std::fs::write(dir.join("package.json"), r#"{"dependencies":{"ws":"^8.0.0"}}"#).unwrap();
+        let argv: Vec<String> = ["java", "-jar", "NodeExtensionSetup.jar", "-e", "index.js", "-p", "9092"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+
+        let first = setup::replace(&argv, &dir).unwrap();
+        assert_eq!(first.len(), 2);
+        assert!(!first[0].stamp_files.is_empty());
+
+        std::fs::create_dir_all(dir.join("node_modules")).unwrap();
+        std::fs::write(dir.join("package-lock.json"), r#"{"lockfileVersion":3}"#).unwrap();
+        setup::save_stamp(&dir, first[0].stamp_files);
+
+        let second = setup::replace(&argv, &dir).unwrap();
+        assert_eq!(second.len(), 1);
+        assert_eq!(second[0].program, "node");
+
+        std::fs::write(dir.join("package.json"), r#"{"dependencies":{"ws":"^9.0.0"}}"#).unwrap();
+        let third = setup::replace(&argv, &dir).unwrap();
+        assert_eq!(third.len(), 2);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn skips_pip_install_after_requirements_stamp_matches() {
+        let dir = temp_workdir("py");
+        std::fs::write(dir.join("requirements.txt"), "g-python==0.1.0\n").unwrap();
+        let argv: Vec<String> = ["java", "-jar", "PyExtensionSetup.jar", "-e", "main.py", "-p", "9092"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+
+        let first = setup::replace(&argv, &dir).unwrap();
+        assert_eq!(first.len(), 2);
+        setup::save_stamp(&dir, first[0].stamp_files);
+
+        let second = setup::replace(&argv, &dir).unwrap();
+        assert_eq!(second.len(), 1);
+        assert_eq!(second[0].program, PYTHON);
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

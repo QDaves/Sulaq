@@ -1,10 +1,14 @@
+use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant, SystemTime};
 
 const LEGACY_PREFIX: &str = "1.8.0_";
 const LEGACY_BUILD_MAX: u32 = 441;
 const MODERN_MAJOR_MIN: u32 = 21;
+const DISCOVERY_TTL: Duration = Duration::from_secs(60);
 const VENDOR_DIRS: &[&str] = &[
     "Java",
     "Eclipse Adoptium",
@@ -30,6 +34,22 @@ struct JarProfile {
     uses_javafx: bool,
     built_for_java8: bool,
     min_java_major: u32,
+}
+
+struct CachedPathJava {
+    checked: Instant,
+    info: Option<(u32, bool)>,
+}
+
+struct CachedInstalls {
+    checked: Instant,
+    list: Vec<Install>,
+}
+
+struct JarCacheEntry {
+    len: u64,
+    modified: Option<SystemTime>,
+    profile: JarProfile,
 }
 
 impl Install {
@@ -61,7 +81,7 @@ impl Install {
 
 pub fn java_for_jar(jar: &Path) -> Option<PathBuf> {
     let profile = inspect_jar(jar);
-    let installs = discovered();
+    let installs = discovered(false);
     pick_java(&installs, profile).map(Install::binary)
 }
 
@@ -84,16 +104,45 @@ pub fn lts_for_class_version(class_major: u32) -> u32 {
 }
 
 pub fn has_compatible_runtime(min_major: u32, need_javafx: bool) -> bool {
-    let found = discovered();
-    if found.iter().any(|install| {
-        install.major().is_some_and(|major| major >= min_major) && (!need_javafx || install.has_javafx)
-    }) {
+    if matches_runtime(&discovered(false), min_major, need_javafx) {
         return true;
     }
-    probe_path_java().is_some_and(|(major, has_fx)| major >= min_major && (!need_javafx || has_fx))
+    if probe_path_java(false).is_some_and(|(major, has_fx)| major >= min_major && (!need_javafx || has_fx)) {
+        return true;
+    }
+    if matches_runtime(&discovered(true), min_major, need_javafx) {
+        return true;
+    }
+    probe_path_java(true).is_some_and(|(major, has_fx)| major >= min_major && (!need_javafx || has_fx))
 }
 
-fn probe_path_java() -> Option<(u32, bool)> {
+fn matches_runtime(found: &[Install], min_major: u32, need_javafx: bool) -> bool {
+    found.iter().any(|install| {
+        install.major().is_some_and(|major| major >= min_major) && (!need_javafx || install.has_javafx)
+    })
+}
+
+fn probe_path_java(refresh: bool) -> Option<(u32, bool)> {
+    static CACHE: OnceLock<Mutex<Option<CachedPathJava>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(None));
+    if !refresh
+        && let Ok(guard) = cache.lock()
+        && let Some(entry) = guard.as_ref()
+        && entry.checked.elapsed() < DISCOVERY_TTL
+    {
+        return entry.info;
+    }
+    let probed = probe_path_java_uncached();
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some(CachedPathJava {
+            checked: Instant::now(),
+            info: probed,
+        });
+    }
+    probed
+}
+
+fn probe_path_java_uncached() -> Option<(u32, bool)> {
     let props = std::process::Command::new("java")
         .args(["-XshowSettings:properties", "-version"])
         .stdin(std::process::Stdio::null())
@@ -145,7 +194,16 @@ fn parse_major(version: &str) -> Option<u32> {
     }
 }
 
-fn discovered() -> Vec<Install> {
+fn discovered(refresh: bool) -> Vec<Install> {
+    static CACHE: OnceLock<Mutex<Option<CachedInstalls>>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(None));
+    if !refresh
+        && let Ok(guard) = cache.lock()
+        && let Some(entry) = guard.as_ref()
+        && entry.checked.elapsed() < DISCOVERY_TTL
+    {
+        return entry.list.clone();
+    }
     let mut candidates = installs();
     if let Some(home) = std::env::var_os("JAVA_HOME") {
         candidates.extend(read_install(Path::new(&home)));
@@ -155,6 +213,12 @@ fn discovered() -> Vec<Install> {
         if install.binary().is_file() && !unique.iter().any(|known: &Install| known.home == install.home) {
             unique.push(install);
         }
+    }
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some(CachedInstalls {
+            checked: Instant::now(),
+            list: unique.clone(),
+        });
     }
     unique
 }
@@ -301,6 +365,28 @@ fn detect_javafx(home: &Path, release: &str) -> bool {
 }
 
 fn inspect_jar(jar: &Path) -> JarProfile {
+    static CACHE: OnceLock<Mutex<HashMap<PathBuf, JarCacheEntry>>> = OnceLock::new();
+    let stamp = fs::metadata(jar)
+        .ok()
+        .map(|meta| (meta.len(), meta.modified().ok()));
+    if let Some((len, modified)) = stamp
+        && let Ok(guard) = CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock()
+        && let Some(entry) = guard.get(jar)
+        && entry.len == len
+        && entry.modified == modified
+    {
+        return entry.profile;
+    }
+    let profile = inspect_jar_uncached(jar);
+    if let Some((len, modified)) = stamp
+        && let Ok(mut guard) = CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock()
+    {
+        guard.insert(jar.to_path_buf(), JarCacheEntry { len, modified, profile });
+    }
+    profile
+}
+
+fn inspect_jar_uncached(jar: &Path) -> JarProfile {
     let Ok(file) = File::open(jar) else {
         return JarProfile {
             uses_javafx: false,
