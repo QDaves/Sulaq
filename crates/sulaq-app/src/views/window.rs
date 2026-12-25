@@ -16,6 +16,8 @@ pub fn bind(window: &MainWindow, runtime: &Arc<AppRuntime>) {
                 current_window.window().with_winit_window(|winit_window| {
                     let _ = winit_window.drag_window();
                 });
+                #[cfg(all(unix, not(target_os = "macos")))]
+                release_pointer_grab(&current_window);
             }
         });
     }
@@ -30,6 +32,8 @@ pub fn bind(window: &MainWindow, runtime: &Arc<AppRuntime>) {
                 current_window.window().with_winit_window(|winit_window| {
                     let _ = winit_window.drag_resize_window(direction);
                 });
+                #[cfg(all(unix, not(target_os = "macos")))]
+                release_pointer_grab(&current_window);
             }
         });
     }
@@ -147,6 +151,16 @@ pub fn apply_always_on_top(window: &MainWindow, enabled: bool) {
         } else {
             WindowLevel::Normal
         });
+    });
+}
+
+#[cfg(all(unix, not(target_os = "macos")))]
+fn release_pointer_grab(window: &MainWindow) {
+    let weak = window.as_weak();
+    let _ = slint::invoke_from_event_loop(move || {
+        if let Some(target) = weak.upgrade() {
+            target.window().dispatch_event(slint::platform::WindowEvent::PointerExited);
+        }
     });
 }
 

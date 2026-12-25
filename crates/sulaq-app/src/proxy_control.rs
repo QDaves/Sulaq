@@ -143,6 +143,9 @@ pub async fn launch_proxy(
     let effective_mode = route_mode(request);
     let targets = resolve_targets(client_kind, trimmed_target, is_auto)?;
 
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let _ = tokio::task::spawn_blocking(sulaq_transport::rc4::ensure_linux_ptrace_access).await;
+
     if effective_mode == ProxyMode::HttpMitm {
         let intercept_hosts: Vec<String> = targets.iter().map(|(host, _)| host.clone()).collect();
         let first_config = HttpMitmConfig {

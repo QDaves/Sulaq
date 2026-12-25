@@ -19,4 +19,13 @@ mkdir -p "$(dirname "$entry")"
 escaped="$(printf '%s' "$program" | sed 's/[&|\\]/\\&/g')"
 sed "s|^Exec=.*|Exec=\"$escaped\"|" "$here/sulaq.desktop" > "$entry"
 chmod 644 "$entry"
+if command -v setcap >/dev/null 2>&1; then
+    if [ "$(id -u)" = "0" ]; then
+        setcap cap_sys_ptrace=ep "$program" || true
+    elif [ -t 0 ] && command -v sudo >/dev/null 2>&1; then
+        sudo setcap cap_sys_ptrace=ep "$program" || true
+    elif command -v pkexec >/dev/null 2>&1; then
+        pkexec setcap cap_sys_ptrace=ep "$program" || true
+    fi
+fi
 echo "Sulaq is installed in $program"

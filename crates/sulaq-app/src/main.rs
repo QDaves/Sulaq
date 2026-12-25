@@ -37,6 +37,10 @@ fn main() -> ExitCode {
     if let Some(code) = hosts_helper::worker_main() {
         return code;
     }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    if let Some(code) = sulaq_transport::rc4::linux_scan_worker() {
+        return code;
+    }
     crash_guard::install();
     match launch() {
         Ok(()) => {

@@ -13,6 +13,8 @@ pub mod scanner;
 pub use cipher::Rc4;
 pub use cracker::{crack_candidates, crack_fresh, crack_stream, crack_stream_fast};
 pub use memory::RECOVERY_FAILED;
+#[cfg(all(unix, not(target_os = "macos")))]
+pub use memory::{ensure_linux_ptrace_access, linux_scan_worker};
 pub use scanner::{
     CandidateTable, RecoveryHit, ScanProfile, TableEncoding, browser_debugging_ports, debugging_ports,
     recover_from_processes, scan_all_candidate_processes, scan_buffer, scan_buffer_with, scan_client_processes,

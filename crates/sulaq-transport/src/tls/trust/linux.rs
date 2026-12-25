@@ -11,11 +11,17 @@ const TRUSTED_FOR_WEBSITES: &str = "C,,";
 const CHROMIUM_STORES: &[&str] = &[".pki/nssdb", "snap/chromium/current/.pki/nssdb"];
 const PROFILE_ROOTS: &[&str] = &[
     ".mozilla/firefox",
+    ".config/mozilla/firefox",
     "snap/firefox/common/.mozilla/firefox",
     ".var/app/org.mozilla.firefox/.mozilla/firefox",
+    ".var/app/org.mozilla.firefox/.config/mozilla/firefox",
     ".librewolf",
+    ".config/librewolf",
     ".waterfox",
     ".zen",
+    ".config/zen",
+    ".cachy",
+    ".config/cachy",
 ];
 
 pub fn is_trusted(cert_der: &[u8]) -> bool {

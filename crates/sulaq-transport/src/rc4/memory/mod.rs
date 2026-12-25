@@ -13,6 +13,8 @@ use macos as system;
 use windows as system;
 
 pub use system::RECOVERY_FAILED;
+#[cfg(all(unix, not(target_os = "macos")))]
+pub use system::{ensure_ptrace_access as ensure_linux_ptrace_access, scan_worker_main as linux_scan_worker};
 pub(super) use system::{arguments, connection_owner, processes, scan_until};
 
 const MAX_REGION_SIZE: usize = 512 * 1024 * 1024;

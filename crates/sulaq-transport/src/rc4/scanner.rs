@@ -61,7 +61,7 @@ pub enum TableEncoding {
     GeckoInt32,
 }
 
-const GECKO_INT32_TAG: u32 = 0xfff8_8000;
+const GECKO_INT32_TAG: u32 = 0xfff9_0000;
 const CROWDED: usize = 4096;
 
 #[derive(Debug, Clone)]
