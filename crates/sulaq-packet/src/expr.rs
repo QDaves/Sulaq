@@ -5,8 +5,10 @@ use crate::{Direction, HeaderMeta, Packet, PacketError, predict};
 
 pub fn to_display(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len() * 2);
-    for &b in bytes {
-        if b < 32 || (127..=159).contains(&b) || matches!(b, b'[' | b']' | b'{' | b'}') {
+    let last = bytes.len().saturating_sub(1);
+    for (idx, &b) in bytes.iter().enumerate() {
+        let edge_space = b == b' ' && (idx == 0 || idx == last);
+        if edge_space || b < 32 || (127..=160).contains(&b) || b == 173 || matches!(b, b'[' | b']' | b'{' | b'}') {
             let _ = write!(out, "[{b}]");
         } else {
             out.push(char::from(b));
@@ -75,8 +77,13 @@ pub fn parse_expr(input: &str) -> Result<Packet, PacketError> {
                     .chars()
                     .next()
                     .ok_or(PacketError::InvalidExpression)?;
-                let mut buf = [0u8; 4];
-                out.extend_from_slice(ch.encode_utf8(&mut buf).as_bytes());
+                let code = ch as u32;
+                if code <= 0xff {
+                    out.push(code as u8);
+                } else {
+                    let mut buf = [0u8; 4];
+                    out.extend_from_slice(ch.encode_utf8(&mut buf).as_bytes());
+                }
                 pos += ch.len_utf8();
             }
         }
@@ -633,6 +640,26 @@ mod tests {
         pkt.reset();
         assert_eq!(pkt.read_string().as_deref(), Ok("für € 🔥"));
         assert_eq!(format_structure(&pkt, "s", None).as_deref(), Ok("{h:4000}{s:\"für € 🔥\"}"));
+    }
+
+    #[test]
+    fn roundtrips_large_binary_raw_packet_without_corruption() {
+        let mut payload = Vec::with_capacity(65_536);
+        for i in 0..65_535usize {
+            payload.push((i & 0xff) as u8);
+        }
+        payload.push(b' ');
+        let mut raw = Vec::with_capacity(6 + payload.len());
+        raw.extend_from_slice(&((2 + payload.len()) as u32).to_be_bytes());
+        raw.extend_from_slice(&3122u16.to_be_bytes());
+        raw.extend_from_slice(&payload);
+
+        let displayed = to_display(&raw);
+        assert_eq!(displayed, displayed.trim());
+        let parsed = parse_expr(&displayed).unwrap();
+        assert!(!parsed.is_corrupted());
+        assert_eq!(parsed.header_id(), Ok(3122));
+        assert_eq!(parsed.bytes(), raw.as_slice());
     }
 
     #[test]
